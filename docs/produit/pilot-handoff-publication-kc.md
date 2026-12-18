@@ -15,7 +15,7 @@ Attendu : `ready_for_kc_publication_review: true`, empreintes ×6 **complete**, 
 ## Campagne relecture
 
 1. Ordre des six fiches : **`vague1-publication-operateur.md`** (table + guides S5.2).
-2. Empreintes paquet (journal E-15 ×6) : `python3 scripts/pilot_vague1_publication_packet_index.py` — doit coller à l’écran `2026-12-17`.
+2. Table imprimable : `python3 scripts/pilot_vague1_publication_relector_brief.py` (> brief.md) ; JSON empreintes : `pilot_vague1_publication_packet_index.py`.
 3. Fiche datée `ck.inflation.ea_energy_aat_neig_services_2025_2026` : règle **`vague1-revue-dated.md`** (hors journal E-15).
 4. SD ADR-0024 : option A documentée ; 2 `transcription_gaps` stables sur **contribution** — décision avant ou pendant revue.
 5. Après chaque `validated` KC : `bash scripts/pilot_ipch_readonly_suite.sh`.
