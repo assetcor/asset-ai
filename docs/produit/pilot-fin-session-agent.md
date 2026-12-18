@@ -2,7 +2,7 @@
 
 L’outillage **lecture seule** et les garde-fous (**verify**, **ecarts**, dry-run, docs) sont livrés.  
 **17/12/2026** : gate E-15 **levée** (journal 6/6, cycle daté + écran `2026-12-17` en place).  
-Outillage pilote + **commit initial `f979caa`** livrés (pytest **1039/16**, `pilot_release_check.sh`). Suite humaine : **`pilot-handoff-publication-kc.md`** (`validated` KC) ; push remote sur demande ; surveillance `expires_on` **2027-01-19**.
+Outillage pilote + **commit initial `f979caa`** livrés (pytest **1041/16**, `pilot_release_check.sh`). Suite humaine : **`pilot-handoff-publication-kc.md`** (`validated` KC) ; push remote sur demande ; surveillance `expires_on` **2027-01-19**.
 
 ## Vérifier l’état (2–3 min)
 
@@ -25,6 +25,6 @@ bash scripts/pilot_vague1_publication_preflight.sh   # avant validated KC
 
 ## Pytest
 
-- **`pilot_pytest_full.sh`** (18/12) : **1039 passed, 16 skipped** (~39 min) — `ecarts.json` E-15. Quick ≈ **1038/16** (sans e2e six dry-run).
+- **`pilot_pytest_full.sh`** (18/12) : **1041 passed, 16 skipped** (~39 min) — `ecarts.json` E-15. Quick ≈ **1040/16** (sans e2e six dry-run).
 
 Rapports : `agent-session-pilote-dec2026.md`, `pilote-outillage-bilan-dec2026.md`.

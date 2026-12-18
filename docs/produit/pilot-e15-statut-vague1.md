@@ -6,7 +6,7 @@ Lecture seule ; aucune date ni décision inventée par l’agent.
 
 | Indicateur | État (17/12/2026) |
 |------------|-------------------|
-| Suite pytest | `pilot_pytest_full.sh` ; ecarts **1039 pass / 16 skip** (18/12/2026) ; `pilot_ecarts_e15_check.sh` |
+| Suite pytest | `pilot_pytest_full.sh` ; ecarts **1041 pass / 16 skip** (18/12/2026) ; `pilot_ecarts_e15_check.sh` |
 | Parcours pilote H–Z | `pilot_ipch_readonly_suite.sh` **OK** |
 | Outillage E-15 | **Levé** — gate 0, journal 6/6, phase `clear` |
 

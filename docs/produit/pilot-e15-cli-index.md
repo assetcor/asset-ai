@@ -39,8 +39,8 @@
 | `pilot_e15_review_step.sh` | oui | Une fiche : prepare + append (`--dry-run` d’abord) |
 | `pilot_e15_suggest_task_ids.py` | non | Six `task_id` pour `review_step` |
 | `pilot_e15_human_closure_check.sh` | oui | Checks + progress + gate ; si code 0, affiche `ecart_code_hint` |
-| `pilot_pytest_full.sh` | oui | Suite complète (~1039/16) ; `.pytest-full-last.log` + `EXIT:…` ; `--no-log` |
-| `pilot_pytest_quick.sh` | oui | Sans e2e six dry-run (~1038/16) ; `.pytest-quick-last.log` |
+| `pilot_pytest_full.sh` | oui | Suite complète (~1041/16) ; `.pytest-full-last.log` + `EXIT:…` ; `--no-log` |
+| `pilot_pytest_quick.sh` | oui | Sans e2e six dry-run (~1040/16) ; `.pytest-quick-last.log` |
 | `pilot_post_e15_e2e_key.sh` | oui | Sous-ensemble e2e post-E-15 (~8 tests) |
 | `pilot_vague1_publication_preflight.py` | oui | JSON gates KC ; code 1 si blockers |
 | `pilot_vague1_publication_preflight.sh` | oui | Option `--with-readonly` |

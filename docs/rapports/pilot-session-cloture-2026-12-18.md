@@ -19,7 +19,7 @@ Outillage opérateur **lecture seule** livré et vérifié : corpus post-E-15 (j
 |----------|----------|
 | `pilot_ipch_readonly_suite.sh` | OK |
 | `pilot_ecarts_e15_check.sh` | OK |
-| `pilot_pytest_full.sh` | **1039 passed, 16 skipped** (~39 min) |
+| `pilot_pytest_full.sh` | **1041 passed, 16 skipped** (~39 min) |
 | `pilot_release_check.sh` | OK |
 
 ## Écarts
@@ -31,7 +31,7 @@ Outillage opérateur **lecture seule** livré et vérifié : corpus post-E-15 (j
 
 - **`pilot_vague1_publication_preflight`** : CLI + contrat ; `ready_for_kc_publication_review` sur corpus post-E-15.
 - **`pilot_release_check.sh`** : readonly + ecarts + preflight.
-- Compteurs officiels **1039/16** (full, 18/12) ; `pilot_pytest_*` logs + `EXIT` ; handoff **`pilot-handoff-publication-kc.md`**.
+- Compteurs officiels **1041/16** (full, 18/12) ; `pilot_pytest_*` logs + `EXIT` ; handoff **`pilot-handoff-publication-kc.md`**.
 
 ## Questions ouvertes (humain)
 

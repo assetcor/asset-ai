@@ -90,7 +90,7 @@
     {
       "id": "E-15",
       "spec": "Pilote IPCH : revue humaine des six fiches ; fiche datée KC-06",
-      "code": "Outillage H–Z + E-15 + vague1 (dashboard, dry-run, ADR-0024 template, publication_preflight, release_check) ; 1039 pass / 16 skip (pilot_pytest_full, corpus déposé 18/12/2026 ; quick sans six dry-run) ; dated_fiche import_ready ; levée outillage E-15 ; journal 6/6 ; gate 0 ; publishable false ; aucune fiche validated (pilote) ; cycle daté 17/12 + écran 2026-12-17",
+      "code": "Outillage H–Z + E-15 + vague1 (dashboard, dry-run, ADR-0024 template, publication_preflight, release_check) ; 1041 pass / 16 skip (pilot_pytest_full, corpus déposé 18/12/2026 ; quick sans six dry-run) ; dated_fiche import_ready ; levée outillage E-15 ; journal 6/6 ; gate 0 ; publishable false ; aucune fiche validated (pilote) ; cycle daté 17/12 + écran 2026-12-17",
       "treatment": "code_aligne"
     }
   ]

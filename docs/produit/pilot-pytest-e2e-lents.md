@@ -10,9 +10,9 @@
 | `tests/e2e/test_pilot_vague1_review_step_deposited.py` | ~1 min | une fiche |
 | `tests/e2e/test_pilot_ipch_readonly_suite_deposited.py` | ~2 min | suite quotidienne IPCH |
 
-Suite complète : `bash scripts/pilot_pytest_full.sh` (~**25–40 min**, **1039/16**) — écrit `.pytest-full-last.log` et `EXIT:…`. Long blocage possible ~6 % (1er e2e lourd).
+Suite complète : `bash scripts/pilot_pytest_full.sh` (~**25–40 min**, **1041/16**) — écrit `.pytest-full-last.log` et `EXIT:…`. Long blocage possible ~6 % (1er e2e lourd).
 
-**Quick officiel** : `bash scripts/pilot_pytest_quick.sh` (~**1038/16**) — `.pytest-quick-last.log`. Référence écart **E-15** : toujours le **full**.
+**Quick officiel** : `bash scripts/pilot_pytest_quick.sh` (~**1040/16**) — `.pytest-quick-last.log`. Référence écart **E-15** : toujours le **full**.
 
 `--no-log` : sortie directe (CI) ; sinon le script **propage le code retour** pytest (contrairement à `pytest | tee | tail`).
 

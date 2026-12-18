@@ -11,7 +11,7 @@ bash scripts/pilot_ecarts_e15_check.sh
 bash scripts/pilot_pytest_quick.sh    # ou full si release
 ```
 
-Attendu : readonly **OK**, ecarts **OK**, `pilot_release_check.sh` **OK** ; compteurs `ecarts.json` (**1039/16** full).
+Attendu : readonly **OK**, ecarts **OK**, `pilot_release_check.sh` **OK** ; compteurs `ecarts.json` (**1041/16** full).
 
 ## Ne pas committer
 

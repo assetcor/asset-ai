@@ -6,7 +6,7 @@ Résumé : gate E-15 **levée** (`journal 6/6`, `human_blockers_remaining` false
 
 Fichiers créés ou modifiés (session 17/12) : voir `docs/rapports/pilot-dated-cycle-2026-12-17.md`, `scripts/pilot_rebuild_deposited_screen.py`, `hicp_pilot.py` (`pilot_governance`, pins, écran).
 
-Tests : `pilot_ipch_readonly_suite.sh` **OK** ; `pilot_ecarts_e15_check.sh` **OK** ; ecarts E-15 **1039 pass / 16 skip** (`pilot_pytest_full`, 18/12/2026).
+Tests : `pilot_ipch_readonly_suite.sh` **OK** ; `pilot_ecarts_e15_check.sh` **OK** ; ecarts E-15 **1041 pass / 16 skip** (`pilot_pytest_full`, 18/12/2026).
 
 Critères d'acceptation :
 

@@ -16,6 +16,6 @@ Correctifs notables :
 
 **Addendum (publication preflight)** : quick **1031/16** en **1365 s** (~23 min) ; full **1032/16** en **1486 s** (~25 min).
 
-**Addendum (release_check + scripts)** : full **1039/16** en **2314 s** (~39 min) après correctif bash macOS. ecarts E-15 = **1039/16**. Routine : `pilot_release_check.sh`.
+**Addendum (packet index)** : full **1041/16** en **2331 s** (~39 min). (~39 min) après correctif bash macOS. ecarts E-15 = **1041/16**. Routine : `pilot_release_check.sh`.
 
 Suite humaine : **`docs/produit/vague1-publication-operateur.md`**.

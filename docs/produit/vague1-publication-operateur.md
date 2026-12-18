@@ -10,7 +10,7 @@ Lecture seule côté agent : **seul un relecteur humain** pose le statut **`vali
 | Paramètre daté | `expires_on` **2027-01-19**, source 17/12 | `dated_parametre_ipch.json`, `pilot_vague1_dated_expiry_hint.py` |
 | Gate E-15 | Journal **6/6**, `review_queue_remaining: 0` | `pilot_e15_post_dated_verify.sh` → phase **clear** |
 | File revue | Vide (replay journal) | `pilot_vague1_priorities.py` |
-| Outillage / tests | `ecarts.json` E-15 **1039/16** | `pilot_release_check.sh`, `pilot_ecarts_e15_check.sh` |
+| Outillage / tests | `ecarts.json` E-15 **1041/16** | `pilot_release_check.sh`, `pilot_ecarts_e15_check.sh` |
 
 ```bash
 export PYTHONPATH=src ASSET_IA_CORPUS_ROOT=~/Documents/asset-ia-corpus

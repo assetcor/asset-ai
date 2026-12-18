@@ -2,7 +2,7 @@
 
 Étape : après extension outillage vague 1 (e2e dry-run, dashboard, ADR-0024 template).
 
-Résumé : **1054** collectés. **18/12/2026** — `pilot_pytest_full.sh` **1039 passed, 16 skipped** en **2314 s** (~39 min ; 1er e2e lent ~6 %). Réf. ecarts E-15 = **1039/16**. Quick ≈ full −1 e2e `six_dry_run`. Scripts `pilot_release_check.sh`, logs + `EXIT` dans `.pytest-*-last.log`.
+Résumé : **1057** collectés. **18/12/2026** — `pilot_pytest_full.sh` **1041 passed, 16 skipped** en **2331 s** (~39 min). Réf. ecarts E-15 = **1041/16** (packet index + release_check). Quick ≈ full −1 e2e `six_dry_run`. Scripts `pilot_release_check.sh`, logs + `EXIT` dans `.pytest-*-last.log`.
 
 ```bash
 export PYTHONPATH=src ASSET_IA_CORPUS_ROOT=~/Documents/asset-ia-corpus

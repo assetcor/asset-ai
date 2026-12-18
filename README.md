@@ -26,12 +26,12 @@ Socle de gouvernance, moteur AQE (couches 0 à 2), module 1 (dépôt immuable + 
 
 Les décisions de la partie 8.3 restent ouvertes : `docs/decisions/README.md`. Rapports : `docs/rapports/`.
 
-Pilote IPCH (corpus déposé hors dépôt, `ASSET_IA_CORPUS_ROOT`) : priorités `bash scripts/pilot_prochaines_actions.sh` ; index `docs/produit/pilot-produit-index.md` ; routine `bash scripts/pilot_ipch_readonly_suite.sh` ; handoff KC `docs/produit/pilot-handoff-publication-kc.md` ; détail `vague1-publication-operateur.md`. Écart **E-15** : gate levée, pytest **1039/16** (`pilot_pytest_full`, 18/12/2026) — `docs/specs/ecarts.json`.
+Pilote IPCH (corpus déposé hors dépôt, `ASSET_IA_CORPUS_ROOT`) : priorités `bash scripts/pilot_prochaines_actions.sh` ; index `docs/produit/pilot-produit-index.md` ; routine `bash scripts/pilot_ipch_readonly_suite.sh` ; handoff KC `docs/produit/pilot-handoff-publication-kc.md` ; détail `vague1-publication-operateur.md`. Écart **E-15** : gate levée, pytest **1041/16** (`pilot_pytest_full`, 18/12/2026) — `docs/specs/ecarts.json`.
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -e ".[dev]"
 export PYTHONPATH=src
 export ASSET_IA_CORPUS_ROOT=~/Documents/asset-ia-corpus   # e2e pilote IPCH
-bash scripts/pilot_pytest_full.sh                          # 1039/16 (~25–40 min) ; quick ~1038/16
+bash scripts/pilot_pytest_full.sh                          # 1041/16 (~25–40 min) ; quick ~1038/16
 ```

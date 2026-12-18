@@ -34,6 +34,6 @@ Vérification : `bash scripts/pilot_prochaines_actions.sh` (dashboard + lien doc
 ## Rappel
 
 - Fiche datée : **hors** append des six `under_review` ; `pilot_review_decision.py` sur cette clé → `fiche hors revue active` (normal).
-- Pytest release : **terminé** — **1039/16** full dans `ecarts.json` (18/12/2026).
+- Pytest release : **terminé** — **1041/16** full dans `ecarts.json` (18/12/2026).
 
 Index : `pilot-produit-index.md`.

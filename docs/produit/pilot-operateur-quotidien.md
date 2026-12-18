@@ -27,8 +27,8 @@ Guide : `vague1-publication-operateur.md`.
 ## Avant tag / release
 
 ```bash
-bash scripts/pilot_pytest_quick.sh    # ~1038/16 ; ignorer six dry-run e2e
-bash scripts/pilot_pytest_full.sh     # ~1039/16 (~25–40 min)
+bash scripts/pilot_pytest_quick.sh    # ~1040/16 ; ignorer six dry-run e2e
+bash scripts/pilot_pytest_full.sh     # ~1041/16 (~25–40 min)
 ```
 
 Logs : `.pytest-quick-last.log`, `.pytest-full-last.log` (ne pas enchaîner `| tail` seul). e2e : `pilot-pytest-e2e-lents.md`. Collecte : **1048** tests (`pytest --collect-only -q`).

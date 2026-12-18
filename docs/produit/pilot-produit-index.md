@@ -56,7 +56,7 @@ Lecture opérateur : `scripts/README.md`, index CLI `pilot-e15-cli-index.md`.
 | `docs/specs/ecarts.json` | E-15 et autres écarts |
 | `pilot_ecarts_e15_check.sh` | Garde champ `code` E-15 |
 | `pilot-pytest-e2e-lents.md` | e2e longs |
-| `docs/rapports/pilot-pytest-compteurs-dec2026.md` | **1039/16** full (18/12) |
+| `docs/rapports/pilot-pytest-compteurs-dec2026.md` | **1041/16** full (18/12) |
 | `docs/rapports/pilot-pytest-quick-2026-12-18.md` | Rapport mesure quick + correctifs e2e |
 
 Rapports agent : `pilot-e15-rapports-index.md`, `docs/rapports/pilot-revue-index-operateur-dec2026.md` (hub relecture), `docs/rapports/pilot-revue-synthese-fiches1-6-sd-dated-dec2026.md`, `docs/rapports/pilot-revue-prochaines-etapes-dec2026.md`, `docs/rapports/vague1-outillage-revue-dec2026.md`, `docs/rapports/pilote-outillage-bilan-dec2026.md`.
