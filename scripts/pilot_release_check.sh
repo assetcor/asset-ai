@@ -26,6 +26,7 @@ fi
 bash "${ROOT}/scripts/pilot_ipch_readonly_suite.sh"
 bash "${ROOT}/scripts/pilot_ecarts_e15_check.sh"
 bash "${ROOT}/scripts/pilot_vague1_publication_preflight.sh"
+python3 "${ROOT}/scripts/pilot_vague1_publication_packet_index.py" >/dev/null
 
 if [[ "${WITH_E2E_KEY}" -eq 1 ]]; then
   bash "${ROOT}/scripts/pilot_post_e15_e2e_key.sh"
