@@ -2,7 +2,7 @@
 
 L’outillage **lecture seule** et les garde-fous (**verify**, **ecarts**, dry-run, docs) sont livrés.  
 **17/12/2026** : gate E-15 **levée** (journal 6/6, cycle daté + écran `2026-12-17` en place).  
-Les **« continue »** sans instruction métier **ne relancent plus** l’outillage pilote (gate levée, pytest **1039/16**, `pilot_release_check.sh`). Suite : handoff **`pilot-handoff-publication-kc.md`**, `validated` humain, ou **`pilot-premier-commit-git.md`** sur ordre explicite ; surveillance `expires_on` **2027-01-19**.
+Outillage pilote + **commit initial `f979caa`** livrés (pytest **1039/16**, `pilot_release_check.sh`). Suite humaine : **`pilot-handoff-publication-kc.md`** (`validated` KC) ; push remote sur demande ; surveillance `expires_on` **2027-01-19**.
 
 ## Vérifier l’état (2–3 min)
 

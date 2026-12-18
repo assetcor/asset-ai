@@ -14,7 +14,7 @@ Vérification : `bash scripts/pilot_prochaines_actions.sh` (dashboard + lien doc
 | 5 | **Revue KC-06 à six** | Journal **6/6**, file vide | **Terminé** (déc. 2026) ; pas de nouvel append sauf nouvelle version paquet | `notes/pilot_review_journal.jsonl` |
 | 6 | **Gate E-15 outillage** | Phase **clear**, post-datée OK | **Terminé** (`ecarts.json` E-15 `code_aligne`) | `pilot-e15-apres-saisie-datee.md` |
 | 7 | **Publication KC (six fiches)** | `publication_preflight` **OK** ; **aucune** `validated` KC | Relecture S5.2 + `validated` humain fiche par fiche | **`pilot-handoff-publication-kc.md`** → `vague1-publication-operateur.md` |
-| 8 | **Premier commit git** | Dépôt `ai` sans commits | Sur ordre explicite ; checklist | **`pilot-premier-commit-git.md`** |
+| 8 | **Premier commit git** | **`f979caa`** sur `main` (18/12/2026) | **Terminé** ; remote / push si besoin | **`pilot-premier-commit-git.md`** |
 
 ## Ordre recommandé (cycle daté 17/12 — fait)
 

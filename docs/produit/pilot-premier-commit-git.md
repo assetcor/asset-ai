@@ -27,4 +27,6 @@ Une ligne « pourquoi » : socle Asset IA + outillage pilote IPCH post-cycle 17/
 - Publication vague 1 : **`vague1-publication-operateur.md`** (humain uniquement).
 - Prochain cycle Eurostat : **~2027-01-19** (`pilot-prochaines-actions-humaines.md`).
 
+**Fait (18/12/2026)** : `f979caa` — *Initial commit: Asset IA platform and IPCH pilot tooling.* Aucun remote configuré par défaut.
+
 L’agent ne crée un commit **que** sur ordre explicite.
