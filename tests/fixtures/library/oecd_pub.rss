@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>OECD Publications</title>
+    <language>en</language>
+    <item>
+      <title>Fixture OECD economic outlook note</title>
+      <link>https://www.oecd.org/publications/fixture-9999</link>
+      <guid>https://www.oecd.org/publications/fixture-9999</guid>
+      <pubDate>Thu, 15 Jan 2026 00:00:00 GMT</pubDate>
+      <author>Fixture Author</author>
+      <description>Fixture abstract. Not an OECD publication.</description>
+    </item>
+  </channel>
+</rss>

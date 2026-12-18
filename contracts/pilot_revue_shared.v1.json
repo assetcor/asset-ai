@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_revue_shared.v1.json",
+  "title": "Champs revue partagés preflight / orchestrateur pilote IPCH",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "publishable",
+    "in_review",
+    "review_packets",
+    "review_journal",
+    "review_journal_hints"
+  ],
+  "properties": {
+    "publishable": { "type": "boolean" },
+    "in_review": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "review_packets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/review_packet" }
+    },
+    "review_journal": { "$ref": "#/$defs/review_journal" },
+    "review_journal_hints": { "$ref": "#/$defs/review_journal_hints" }
+  },
+  "$defs": {
+    "review_packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_key",
+        "status",
+        "packet_hash",
+        "screen_digest",
+        "aligned_with_screen"
+      ],
+      "properties": {
+        "canonical_key": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "minLength": 1 },
+        "packet_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "screen_digest": {
+          "anyOf": [
+            { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            { "type": "null" }
+          ]
+        },
+        "aligned_with_screen": {
+          "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+        }
+      }
+    },
+    "review_journal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "present", "line_count", "entries"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "present": { "type": "boolean" },
+        "line_count": { "type": "integer", "minimum": 0 },
+        "entries": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/journal_entry_summary" }
+        }
+      }
+    },
+    "journal_entry_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item_id", "decision", "task_id", "recorded_at"],
+      "properties": {
+        "item_id": { "type": "string", "minLength": 1 },
+        "decision": { "enum": ["complements", "rejeter", "valider"] },
+        "task_id": { "type": "string", "minLength": 1 },
+        "recorded_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "review_journal_hints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stale_item_ids", "historical_item_ids"],
+      "properties": {
+        "stale_item_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "historical_item_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

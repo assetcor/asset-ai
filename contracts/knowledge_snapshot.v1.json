@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/knowledge_snapshot.v1.json",
+  "title": "KnowledgeSnapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "counts",
+    "review_backlog",
+    "revalidation_open",
+    "revalidation_queue",
+    "contested_share"
+  ],
+  "properties": {
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate",
+        "contested",
+        "deprecated",
+        "rejected",
+        "under_review",
+        "validated"
+      ],
+      "properties": {
+        "candidate": { "type": "integer", "minimum": 0 },
+        "under_review": { "type": "integer", "minimum": 0 },
+        "validated": { "type": "integer", "minimum": 0 },
+        "contested": { "type": "integer", "minimum": 0 },
+        "deprecated": { "type": "integer", "minimum": 0 },
+        "rejected": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "review_backlog": { "type": "integer", "minimum": 0 },
+    "revalidation_open": { "type": "integer", "minimum": 0 },
+    "revalidation_queue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item_id", "queue_id", "trigger", "packet_hash"],
+        "properties": {
+          "item_id": { "type": "string", "minLength": 1 },
+          "queue_id": { "type": "string", "minLength": 1 },
+          "trigger": { "type": "string", "minLength": 1 },
+          "packet_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "contested_share": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["found", "expected", "share"],
+      "properties": {
+        "found": { "type": "integer", "minimum": 0 },
+        "expected": { "type": "integer", "minimum": 1 },
+        "share": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

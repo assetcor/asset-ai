@@ -1,0 +1,1 @@
+../../akb/migrations/0002_aqe_registry.sql

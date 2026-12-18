@@ -1,0 +1,15 @@
+{
+  "method_id": "aqe.placeholder.identity",
+  "task_id": "task-0041",
+  "inputs": {
+    "object_id": "doc-2026-000123",
+    "version": "1",
+    "as_of": "2026-11-16T00:00:00Z",
+    "value": "1.25",
+    "unit": "1"
+  },
+  "expected": {
+    "value": "1.25",
+    "unit": "1"
+  }
+}

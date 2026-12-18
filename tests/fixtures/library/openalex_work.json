@@ -1,0 +1,58 @@
+{
+  "id": "https://openalex.org/W0000000001",
+  "doi": "https://doi.org/10.5555/12345678",
+  "title": "Toward a Unified Theory of High-Energy Metaphysics: Silly String Theory",
+  "display_name": "Toward a Unified Theory of High-Energy Metaphysics: Silly String Theory",
+  "type": "article",
+  "language": "en",
+  "publication_date": "2008-08-13",
+  "publication_year": 2008,
+  "ids": {
+    "openalex": "https://openalex.org/W0000000001",
+    "doi": "https://doi.org/10.5555/12345678"
+  },
+  "authorships": [
+    {
+      "author": {
+        "id": "https://openalex.org/A0000000001",
+        "display_name": "Josiah Carberry"
+      }
+    }
+  ],
+  "primary_location": {
+    "doi": "https://doi.org/10.5555/12345678",
+    "landing_page_url": "https://doi.org/10.5555/12345678",
+    "license": "cc-by",
+    "version": "publishedVersion",
+    "source": {
+      "display_name": "Journal of Psychoceramics",
+      "type": "journal"
+    }
+  },
+  "locations": [
+    {
+      "doi": "https://doi.org/10.5555/12345678",
+      "landing_page_url": "https://doi.org/10.5555/12345678",
+      "license": "cc-by",
+      "version": "publishedVersion",
+      "source": {"display_name": "Journal of Psychoceramics", "type": "journal"}
+    },
+    {
+      "doi": null,
+      "landing_page_url": "http://arxiv.org/abs/0706.12345",
+      "license": null,
+      "version": "submittedVersion",
+      "source": {"display_name": "arXiv", "type": "repository"}
+    },
+    {
+      "doi": "https://doi.org/10.3386/w99999",
+      "landing_page_url": "https://www.nber.org/papers/w99999",
+      "license": null,
+      "version": "submittedVersion",
+      "source": {
+        "display_name": "National Bureau of Economic Research",
+        "type": "repository"
+      }
+    }
+  ]
+}

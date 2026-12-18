@@ -1,0 +1,57 @@
+{
+  "family": "B",
+  "question": "Entre janvier 2025 et septembre 2026, quelles ont été les contributions de l'énergie, de l'alimentation-alcool-tabac, des biens industriels hors énergie et des services à l'inflation (IPCH) de la zone euro ?",
+  "period_start": "2025-01-01",
+  "period_end": "2026-09-30",
+  "cutoff_rule": "septembre 2026 inclus ; date de récupération enregistrée ; octobre (estimation rapide) exclu ou marqué provisoire",
+  "scope": "zone euro à composition évolutive (EA20 jusqu'en décembre 2025, EA21 depuis janvier 2026) ; IPCH ; contributions en points et taux annuel",
+  "series": {
+    "kinds": ["taux_annuel", "contributions_points"],
+    "area": "euro_area_evolving",
+    "ea20_until": "2025-12",
+    "ea21_from": "2026-01"
+  },
+  "classification": {
+    "rule": "même version ECOICOP / ventilation pour 2025 et 2026",
+    "on_break": "signaler toute rupture lue dans les métadonnées des jeux déposés ; ne pas lisser"
+  },
+  "components": {
+    "detail": [
+      "energie",
+      "alimentation_alcool_tabac",
+      "biens_industriels_hors_energie",
+      "services"
+    ],
+    "biens_hors_energie": {
+      "label": "biens hors énergie (alimentation, alcool, tabac + biens industriels hors énergie)",
+      "formula": "alimentation_alcool_tabac + biens_industriels_hors_energie",
+      "excludes": ["energie", "services"],
+      "note": "Agrégat d'affichage seulement ; le détail des deux composantes reste obligatoire. Jamais « biens industriels » seul. Ce n'est pas la somme des trois postes hors énergie."
+    },
+    "ipch_hors_energie": {
+      "label": "contribution des composantes non énergétiques",
+      "formula": "alimentation_alcool_tabac + biens_industriels_hors_energie + services",
+      "excludes": ["energie"],
+      "note": "Somme des trois contributions non énergétiques. Ce n'est pas l'inflation hors énergie d'Eurostat. Ne pas appeler cet agrégat « biens »."
+    }
+  },
+  "register_mode": "descriptif",
+  "causality": "aucune causalité affirmée",
+  "data_deposit": {
+    "channel": "manuel",
+    "store": "source_data",
+    "http": false,
+    "required_labels": ["source", "retrieved_on", "content_hash"],
+    "refuse_without_labels": true,
+    "file_kinds": ["taux_annuels", "poids", "contributions"]
+  },
+  "aqe_control": {
+    "kind": "differentiel_contributions",
+    "compare": "contributions_recalculees_aqe vs contributions_publiees",
+    "expected_gap": "arrondi uniquement"
+  },
+  "audience": "lecteur interne, analyste macro ; pas le grand public cherchant un conseil d'investissement",
+  "client": "aucun, pilote",
+  "form": "note courte ponctuelle",
+  "a08": "analyse économique générale, aucune recommandation sur un instrument, aucune personnalisation"
+}

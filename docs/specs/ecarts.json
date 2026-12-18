@@ -1,0 +1,97 @@
+{
+  "schema_version": "1",
+  "as_of": "2026-11-18",
+  "note": "Écarts code ↔ spécification. Tous sont listés ; aucun n'est silencieux. Le Word reste la lecture ; ce fichier est l'état d'implémentation.",
+  "gaps": [
+    {
+      "id": "E-01",
+      "spec": "Annexe B : noms 00_guide_maitre_*.md et akb_module*.md en minuscules",
+      "code": "Guide exporté en 00_guide_maitre_p*.md ; modules conservés en AKB_Module*.md (liens existants)",
+      "treatment": "documente"
+    },
+    {
+      "id": "E-02",
+      "spec": "M4 7.1 valid_from / valid_to sur tables versionnées",
+      "code": "gov_objects n'a que created_at ; rejeu S10.5 s'en sert",
+      "treatment": "decision_humaine"
+    },
+    {
+      "id": "E-03",
+      "spec": "Index vectoriel Mistral Embed / pgvector (V-LB-02)",
+      "code": "Recherche FTS ; avertissement V-LB-02 ; pas de vector(1024)",
+      "treatment": "documente"
+    },
+    {
+      "id": "E-04",
+      "spec": "Guide 7.5 gains Premium 0–25 %",
+      "code": "hypothese_non_mesuree ; conclude INSUFFICIENT_DATA",
+      "treatment": "code_aligne"
+    },
+    {
+      "id": "E-05",
+      "spec": "Appels modèles via passerelle, versions fournisseurs",
+      "code": "Passerelle refuse ; TASK_CAP 0 (ADR-0004, V-AR-01)",
+      "treatment": "documente"
+    },
+    {
+      "id": "E-06",
+      "spec": "PITR / sauvegardes hébergées V-GV-03",
+      "code": "Restauration moteur locale S10.2 ; pas de db-push",
+      "treatment": "decision_humaine"
+    },
+    {
+      "id": "E-07",
+      "spec": "Thème Research et vague 1 CK (V-LB-11, V-KN-07)",
+      "code": "theme.json null ; parcours C d'exemple = interne_brouillon",
+      "treatment": "decision_humaine"
+    },
+    {
+      "id": "E-08",
+      "spec": "Source Bitcoin observée V-GV-09",
+      "code": "fixture_btc24h is_test ; HTTP refusé",
+      "treatment": "documente"
+    },
+    {
+      "id": "E-09",
+      "spec": "M4 P-GV-* encore « Proposé » dans l'extrait Word",
+      "code": "Socle (journal, manifeste, prévisions, garde) implémenté",
+      "treatment": "documente"
+    },
+    {
+      "id": "E-10",
+      "spec": "Canal d'alerte e-mail V-GV-07",
+      "code": "journal d'incidents ADR-0015 ; pas d'e-mail",
+      "treatment": "code_aligne"
+    },
+    {
+      "id": "E-11",
+      "spec": "Rétention ADR-0013",
+      "code": "Pas de purge en V1 ; alerte storage_occupancy si plafond mesuré (ADR-0013)",
+      "treatment": "code_aligne"
+    },
+    {
+      "id": "E-12",
+      "spec": "ADR-0003 langage AQE",
+      "code": "Python 3.9 signé ADR-0003 ; montée avant lib de calcul ADR-0018",
+      "treatment": "code_aligne"
+    },
+    {
+      "id": "E-13",
+      "spec": "subject_map et db-push Play",
+      "code": "Play non modifié ; pas de db-push",
+      "treatment": "code_aligne"
+    },
+    {
+      "id": "E-14",
+      "spec": "AGENTS.md court, renvoi docs/specs (GV-25)",
+      "code": "AGENTS.md invariants + méthode ; specs dans docs/specs",
+      "treatment": "code_aligne"
+    },
+    {
+      "id": "E-15",
+      "spec": "Pilote IPCH : revue humaine des six fiches ; fiche datée KC-06",
+      "code": "Outillage H–Z + E-15 + vague1 (dashboard, dry-run, ADR-0024 template, publication_preflight, release_check) ; 1039 pass / 16 skip (pilot_pytest_full, corpus déposé 18/12/2026 ; quick sans six dry-run) ; dated_fiche import_ready ; levée outillage E-15 ; journal 6/6 ; gate 0 ; publishable false ; aucune fiche validated (pilote) ; cycle daté 17/12 + écran 2026-12-17",
+      "treatment": "code_aligne"
+    }
+  ]
+}

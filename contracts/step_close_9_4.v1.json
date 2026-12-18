@@ -1,0 +1,55 @@
+{
+  "schema_version": "1",
+  "items": [
+    {
+      "id": 1,
+      "check": "Tous les livrables de l’étape existent",
+      "scope": "Livrable"
+    },
+    {
+      "id": 2,
+      "check": "Les critères d’acceptation passent et les tests sont versionnés",
+      "scope": "Critère"
+    },
+    {
+      "id": 3,
+      "check": "Chaque piège listé a un contrôle ou un test, ou une note de non-application",
+      "scope": "Piège"
+    },
+    {
+      "id": 4,
+      "check": "Aucun point « À vérifier » n’a été comblé par une hypothèse",
+      "scope": "Point"
+    },
+    {
+      "id": 5,
+      "check": "Aucun secret ni donnée de joueur dans le code, les journaux, les tests",
+      "scope": "Fichier"
+    },
+    {
+      "id": 6,
+      "check": "Chaque nouvelle table a son contrôle de lignes et sa politique",
+      "scope": "Table"
+    },
+    {
+      "id": 7,
+      "check": "Les migrations existantes sont intactes",
+      "scope": "Migration"
+    },
+    {
+      "id": 8,
+      "check": "Les messages et enveloppes sont validés par schéma",
+      "scope": "Message"
+    },
+    {
+      "id": 9,
+      "check": "La spécification est à jour",
+      "scope": "Document"
+    },
+    {
+      "id": 10,
+      "check": "Le rapport de fin d’étape est rédigé",
+      "scope": "Rapport"
+    }
+  ]
+}

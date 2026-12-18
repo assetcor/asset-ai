@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_adr_0024_worksheet_record.v1.json",
+  "title": "Worksheet ADR-0024 enregistrée (corpus notes/)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "adr_id",
+    "decision",
+    "recorded_at",
+    "rationale",
+    "canonical_key",
+    "transcription_gap_count_at_decision"
+  ],
+  "properties": {
+    "adr_id": { "const": "ADR-0024" },
+    "decision": {
+      "type": "string",
+      "enum": ["accept_for_pilot", "correct_sd_deposit"]
+    },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "rationale": { "type": "string", "minLength": 1 },
+    "canonical_key": { "type": "string", "minLength": 1 },
+    "transcription_gap_count_at_decision": { "type": "integer", "minimum": 0 },
+    "transcription_gaps_at_decision": { "type": "array" }
+  }
+}

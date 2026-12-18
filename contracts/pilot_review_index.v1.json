@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_review_index.v1.json",
+  "title": "Index revue pilote IPCH (CLI pilot_review_index)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["in_review", "review_packets", "publishable", "dated_blocked"],
+  "properties": {
+    "in_review": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "review_packets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/review_packet" }
+    },
+    "publishable": { "type": "boolean" },
+    "dated_blocked": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/blocked_row" }
+    }
+  },
+  "$defs": {
+    "blocked_row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonical_key", "block"],
+      "properties": {
+        "canonical_key": { "type": "string", "minLength": 1 },
+        "block": { "type": "string", "minLength": 1 }
+      }
+    },
+    "review_packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_key",
+        "status",
+        "packet_hash",
+        "screen_digest",
+        "aligned_with_screen"
+      ],
+      "properties": {
+        "canonical_key": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "minLength": 1 },
+        "packet_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "screen_digest": {
+          "anyOf": [
+            { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            { "type": "null" }
+          ]
+        },
+        "aligned_with_screen": {
+          "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+        }
+      }
+    }
+  }
+}

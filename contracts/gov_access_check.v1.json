@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/gov_access_check.v1.json",
+  "title": "GovAccessCheck",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["actor", "object_id", "action"],
+  "properties": {
+    "actor": { "type": "string", "minLength": 1 },
+    "object_id": { "type": "string", "minLength": 1 },
+    "action": { "type": "string", "minLength": 1 }
+  }
+}

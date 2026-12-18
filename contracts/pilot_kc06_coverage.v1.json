@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_kc06_coverage.v1.json",
+  "title": "Couverture KC-06 fiches pilote IPCH",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dated_canonical_key",
+    "dated_kc06_ready",
+    "in_review",
+    "rows"
+  ],
+  "properties": {
+    "dated_canonical_key": { "type": "string", "pattern": "^ck\\." },
+    "dated_kc06_ready": { "type": "boolean" },
+    "in_review": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^ck\\." }
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "canonical_key",
+          "status",
+          "kc06_ready",
+          "sources",
+          "evidence_count",
+          "supporting_count"
+        ],
+        "properties": {
+          "canonical_key": { "type": "string", "pattern": "^ck\\." },
+          "status": { "type": "string" },
+          "kc06_ready": { "type": "boolean" },
+          "sources": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "evidence_count": { "type": "integer", "minimum": 0 },
+          "supporting_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    }
+  }
+}

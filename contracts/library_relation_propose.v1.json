@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/library_relation_propose.v1.json",
+  "title": "LibraryRelationPropose",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["from_id", "to_id", "relation", "note", "passages"],
+  "properties": {
+    "from_id": { "type": "string", "minLength": 1 },
+    "to_id": { "type": "string", "minLength": 1 },
+    "relation": {
+      "enum": [
+        "uses",
+        "cites",
+        "confirms",
+        "partially_confirms",
+        "contradicts",
+        "not_comparable",
+        "replicates",
+        "fails_to_replicate",
+        "updates",
+        "supersedes",
+        "derived_from"
+      ]
+    },
+    "note": { "type": "string", "minLength": 1 },
+    "passages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["passage_id", "quote"],
+        "properties": {
+          "passage_id": { "type": "string", "minLength": 1 },
+          "quote": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "question": { "type": "string", "minLength": 1 },
+    "causes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["periode", "donnees", "definitions", "methode", "population"],
+      "properties": {
+        "periode": { "type": "string" },
+        "donnees": { "type": "string" },
+        "definitions": { "type": "string" },
+        "methode": { "type": "string" },
+        "population": { "type": "string" }
+      }
+    }
+  }
+}

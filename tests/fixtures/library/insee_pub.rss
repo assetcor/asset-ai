@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>INSEE Publications</title>
+    <language>fr</language>
+    <item>
+      <title>Fixture INSEE Insee Premiere</title>
+      <link>https://www.insee.fr/fr/statistiques/fixture-9999</link>
+      <guid>https://www.insee.fr/fr/statistiques/fixture-9999</guid>
+      <pubDate>Thu, 15 Jan 2026 00:00:00 GMT</pubDate>
+      <author>INSEE</author>
+      <description>Resume de fixture. Pas une publication INSEE.</description>
+    </item>
+  </channel>
+</rss>

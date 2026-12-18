@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_vague1_sd_decision_hint.v1.json",
+  "title": "Indicateur décision SD transcription vague 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "adr_id",
+    "adr_doc",
+    "operator_doc",
+    "procedures_doc",
+    "worksheet_cli",
+    "canonical_key",
+    "status",
+    "transcription_gap_count",
+    "transcription_gaps",
+    "differential_matches_pinned_controle",
+    "operator_options"
+  ],
+  "properties": {
+    "adr_id": { "const": "ADR-0024" },
+    "adr_doc": { "type": "string", "minLength": 1 },
+    "operator_doc": { "type": "string", "minLength": 1 },
+    "procedures_doc": { "type": "string", "minLength": 1 },
+    "worksheet_cli": { "type": "string", "minLength": 1 },
+    "canonical_key": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["clear", "decision_pending"] },
+    "transcription_gap_count": { "type": "integer", "minimum": 0 },
+    "transcription_gaps": { "type": "array" },
+    "differential_matches_pinned_controle": { "type": "boolean" },
+    "operator_options": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "string",
+        "enum": ["accept_for_pilot", "correct_sd_deposit"]
+      }
+    },
+    "corpus_worksheet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "decision", "recorded_at"],
+      "properties": {
+        "path": { "const": "notes/adr_0024_worksheet.json" },
+        "decision": {
+          "type": "string",
+          "enum": ["accept_for_pilot", "correct_sd_deposit"]
+        },
+        "recorded_at": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}

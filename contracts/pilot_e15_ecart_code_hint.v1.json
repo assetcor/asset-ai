@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_e15_ecart_code_hint.v1.json",
+  "title": "Suggestion champ code écart E-15",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "ecart_id",
+    "target_file",
+    "gate_clear",
+    "progress",
+    "suggested_code"
+  ],
+  "properties": {
+    "ecart_id": { "const": "E-15" },
+    "target_file": { "const": "docs/specs/ecarts.json" },
+    "gate_clear": { "type": "boolean" },
+    "progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dated_fiche_import_ready",
+        "review_decisions_pending",
+        "journal_line_count",
+        "stale_item_ids_count",
+        "human_actions_count",
+        "human_blockers_remaining",
+        "publishable",
+        "strict_preflight_ok"
+      ],
+      "properties": {
+        "dated_fiche_import_ready": { "type": "boolean" },
+        "review_decisions_pending": { "type": "integer", "minimum": 0 },
+        "journal_line_count": { "type": "integer", "minimum": 0 },
+        "stale_item_ids_count": { "type": "integer", "minimum": 0 },
+        "human_actions_count": { "type": "integer", "minimum": 0 },
+        "human_blockers_remaining": { "type": "boolean" },
+        "publishable": { "type": "boolean" },
+        "strict_preflight_ok": { "type": "boolean" }
+      }
+    },
+    "suggested_code": { "type": "string", "minLength": 1 }
+  }
+}

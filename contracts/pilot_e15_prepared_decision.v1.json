@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_e15_prepared_decision.v1.json",
+  "title": "Décision préparée pour la prochaine action revue",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["next_action", "decision_message"],
+  "properties": {
+    "next_action": { "type": "object" },
+    "decision_message": { "type": "object" },
+    "journal_dry_run_ok": { "type": "boolean", "const": true }
+  }
+}

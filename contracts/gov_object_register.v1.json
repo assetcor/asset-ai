@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/gov_object_register.v1.json",
+  "title": "GovObjectRegister",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["object_id", "object_type", "data_class", "provenance"],
+  "properties": {
+    "object_id": { "type": "string", "minLength": 1 },
+    "object_type": { "type": "string", "minLength": 1 },
+    "data_class": {
+      "enum": ["public", "interne", "confidentiel", "donnees_joueurs"]
+    },
+    "provenance": { "type": "object" },
+    "status": { "type": "string", "minLength": 1 },
+    "version_label": { "type": "string", "minLength": 1 }
+  }
+}

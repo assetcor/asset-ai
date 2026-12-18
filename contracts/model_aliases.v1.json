@@ -1,0 +1,15 @@
+{
+  "schema_version": "1",
+  "note": "Identifiants fournisseur non confirmes (guide, V-AR-01). status doit valoir confirme avant tout appel.",
+  "aliases": {
+    "classification": { "status": "a_verifier", "provider": null, "model_id": null },
+    "extraction": { "status": "a_verifier", "provider": null, "model_id": null },
+    "document_reading": { "status": "a_verifier", "provider": null, "model_id": null },
+    "analysis": { "status": "a_verifier", "provider": null, "model_id": null },
+    "interpretation": { "status": "a_verifier", "provider": null, "model_id": null },
+    "drafting": { "status": "a_verifier", "provider": null, "model_id": null },
+    "critical_review": { "status": "a_verifier", "provider": null, "model_id": null },
+    "embedding": { "status": "a_verifier", "provider": null, "model_id": null },
+    "ocr": { "status": "a_verifier", "provider": null, "model_id": null }
+  }
+}

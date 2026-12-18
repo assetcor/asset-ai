@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/investigation_complete.v1.json",
+  "title": "InvestigationComplete",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["plan_id", "study"],
+  "properties": {
+    "plan_id": { "type": "string", "minLength": 1 },
+    "study": { "type": "object" },
+    "relations": { "type": "array", "items": { "type": "object" } },
+    "fiches": { "type": "array", "items": { "type": "object" } }
+  }
+}

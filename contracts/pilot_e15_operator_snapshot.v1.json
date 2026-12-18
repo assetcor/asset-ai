@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_e15_operator_snapshot.v1.json",
+  "title": "Snapshot opérateur E-15 (produit + corpus)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["dated_fiche_product", "corpus", "playbook_phase"],
+  "properties": {
+    "dated_fiche_product": { "type": "object" },
+    "playbook_phase": { "type": "object" },
+    "corpus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "e15_status",
+        "human_actions",
+        "e15_progress",
+        "next_action",
+        "gate_blocker"
+      ],
+      "properties": {
+        "e15_status": { "type": "object" },
+        "human_actions": { "type": "object" },
+        "e15_progress": { "type": "object" },
+        "next_action": { "type": "object" },
+        "gate_blocker": { "type": "object" }
+      }
+    }
+  }
+}

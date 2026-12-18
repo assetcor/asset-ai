@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_review_journal_summary.v1.json",
+  "title": "Résumé journal revue pilote IPCH",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["path", "present", "line_count", "entries"],
+  "properties": {
+    "path": { "type": "string", "minLength": 1 },
+    "present": { "type": "boolean" },
+    "line_count": { "type": "integer", "minimum": 0 },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item_id", "decision", "task_id", "recorded_at"],
+        "properties": {
+          "item_id": { "type": "string", "minLength": 1 },
+          "decision": { "enum": ["complements", "rejeter", "valider"] },
+          "task_id": { "type": "string", "minLength": 1 },
+          "recorded_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_e15_next_action.v1.json",
+  "title": "Prochaine action humaine E-15",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["action", "remaining_count", "human_blockers_remaining"],
+  "properties": {
+    "action": {
+      "anyOf": [{ "type": "null" }, { "type": "object" }]
+    },
+    "remaining_count": { "type": "integer", "minimum": 0 },
+    "human_blockers_remaining": { "type": "boolean" }
+  }
+}

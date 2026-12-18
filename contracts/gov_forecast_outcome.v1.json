@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/gov_forecast_outcome.v1.json",
+  "title": "GovForecastOutcome",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["forecast_id", "observed_at", "observed", "data_source"],
+  "properties": {
+    "forecast_id": { "type": "string", "minLength": 1 },
+    "observed_at": { "type": "string", "minLength": 1 },
+    "observed": { "type": "object" },
+    "data_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "as_of"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "as_of": { "type": "string", "minLength": 1 },
+        "snapshot_id": { "type": "string", "minLength": 1 },
+        "hash": { "type": "string", "minLength": 1 },
+        "revised": { "type": "boolean" }
+      }
+    }
+  }
+}

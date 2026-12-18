@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/response_render_result.v1.json",
+  "title": "ResponseRenderResult",
+  "description": "Chaque citation est une vue fiche (knowledge_item_view) plus as_fact, validée à l'exécution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["citations", "warnings", "html"],
+  "properties": {
+    "citations": { "type": "array", "items": { "type": "object" } },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "html": { "type": "string", "minLength": 1 },
+    "figures": { "type": "array", "items": { "type": "object" } },
+    "template": { "enum": ["concept", "quantitative"] }
+  }
+}

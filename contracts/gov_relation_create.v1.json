@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/gov_relation_create.v1.json",
+  "title": "GovRelationCreate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["from_id", "to_id", "relation"],
+  "properties": {
+    "from_id": { "type": "string", "minLength": 1 },
+    "to_id": { "type": "string", "minLength": 1 },
+    "relation": { "type": "string", "minLength": 1 }
+  }
+}

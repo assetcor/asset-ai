@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pilot_vague1_publication_preflight.v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "operator_doc",
+    "ready_for_kc_publication_review",
+    "blockers",
+    "e15_phase",
+    "publishable",
+    "dated_expiry_severity",
+    "dated_expires_on",
+    "sd_transcription_gap_count",
+    "six_fiches",
+    "kc_validated_count",
+    "kc_pending_validation_keys"
+  ],
+  "properties": {
+    "operator_doc": { "type": "string" },
+    "ready_for_kc_publication_review": { "type": "boolean" },
+    "blockers": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "e15_phase": { "type": "string" },
+    "publishable": { "type": "boolean" },
+    "dated_expiry_severity": { "type": "string" },
+    "dated_expires_on": { "type": ["string", "null"] },
+    "sd_transcription_gap_count": { "type": "integer", "minimum": 0 },
+    "kc_validated_count": { "type": "integer", "minimum": 0 },
+    "kc_pending_validation_keys": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "six_fiches": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order",
+          "canonical_key",
+          "status",
+          "kc06_ready",
+          "kc_ready_for_review"
+        ],
+        "properties": {
+          "order": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "canonical_key": { "type": "string" },
+          "status": { "type": "string" },
+          "kc06_ready": { "type": "boolean" },
+          "kc_ready_for_review": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

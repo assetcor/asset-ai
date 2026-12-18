@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_e15_human_actions.v1.json",
+  "title": "Actions humaines dérivées du statut E-15",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["human_blockers_remaining", "actions"],
+  "properties": {
+    "human_blockers_remaining": { "type": "boolean" },
+    "actions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/action" }
+    }
+  },
+  "$defs": {
+    "action": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "enum": ["dated_fiche", "review_decision", "journal_stale"]
+        },
+        "canonical_key": { "type": "string", "minLength": 1 },
+        "missing_fields": {
+          "type": "array",
+          "items": {
+            "enum": ["expires_on", "source", "recorded_at"]
+          }
+        },
+        "item_id": { "type": "string", "minLength": 1 }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "const": "dated_fiche" } } },
+          "then": {
+            "required": ["canonical_key", "missing_fields"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": { "enum": ["review_decision", "journal_stale"] }
+            }
+          },
+          "then": { "required": ["item_id"] }
+        }
+      ]
+    }
+  }
+}

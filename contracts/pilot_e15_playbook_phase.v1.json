@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_e15_playbook_phase.v1.json",
+  "title": "Phase playbook E-15 pilote IPCH",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "phase",
+    "human_blockers_remaining",
+    "dated_fiche_import_ready",
+    "remaining_count",
+    "playbook_doc",
+    "operator_hint"
+  ],
+  "properties": {
+    "phase": {
+      "enum": ["clear", "dated_fiche", "review_decision", "journal_stale"]
+    },
+    "human_blockers_remaining": { "type": "boolean" },
+    "dated_fiche_import_ready": { "type": "boolean" },
+    "next_action": {
+      "anyOf": [{ "type": "null" }, { "type": "object" }]
+    },
+    "remaining_count": { "type": "integer", "minimum": 0 },
+    "playbook_doc": { "type": "string", "minLength": 1 },
+    "operator_hint": { "type": "string", "minLength": 1 }
+  }
+}

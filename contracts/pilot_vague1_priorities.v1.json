@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_vague1_priorities.v1.json",
+  "title": "Priorités revue vague 1 IPCH",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dated",
+    "e15_outillage",
+    "sd_transcription_gap_count",
+    "review_queue",
+    "theme_rules_deferred"
+  ],
+  "properties": {
+    "dated": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonical_key", "kc06_ready"],
+      "properties": {
+        "canonical_key": { "type": "string", "pattern": "^ck\\." },
+        "kc06_ready": { "type": "boolean" },
+        "expires_on": { "type": "string", "format": "date" },
+        "recorded_at": { "type": "string", "format": "date-time" },
+        "days_until_expires_on": { "type": "integer" },
+        "expires_on_alert": { "type": "boolean" },
+        "expires_on_past_due": { "type": "boolean" }
+      }
+    },
+    "e15_outillage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "human_blockers_remaining",
+        "journal_line_count",
+        "review_decisions_pending"
+      ],
+      "properties": {
+        "human_blockers_remaining": { "type": "boolean" },
+        "journal_line_count": { "type": "integer", "minimum": 0 },
+        "review_decisions_pending": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "sd_transcription_gap_count": { "type": "integer", "minimum": 0 },
+    "review_queue": {
+      "type": "array",
+      "minItems": 0,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["order", "canonical_key", "kc06_ready"],
+        "properties": {
+          "order": { "type": "integer", "minimum": 1 },
+          "canonical_key": { "type": "string", "pattern": "^ck\\." },
+          "kc06_ready": { "type": "boolean" },
+          "review_notes": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "theme_rules_deferred": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["canonical_key", "kc06_ready", "defer_reason"],
+        "properties": {
+          "canonical_key": { "type": "string", "pattern": "^ck\\." },
+          "kc06_ready": { "type": "boolean" },
+          "defer_reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

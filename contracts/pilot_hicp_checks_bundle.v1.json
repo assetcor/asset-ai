@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_hicp_checks_bundle.v1.json",
+  "title": "Bundle nommé pilot_hicp_checks (rebuild unique)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "verify",
+    "preflight",
+    "e15_status",
+    "human_actions",
+    "e15_progress",
+    "next_action"
+  ],
+  "properties": {
+    "verify": { "type": "object" },
+    "preflight": { "type": "object" },
+    "e15_status": { "type": "object" },
+    "human_actions": { "type": "object" },
+    "e15_progress": { "type": "object" },
+    "next_action": { "type": "object" }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "report_fields": ["cause", "effect", "correction", "prevention"],
+  "levels": [
+    {
+      "id": "critique",
+      "reaction": "Arrêter les écritures concernées, alerter, enquêter, restaurer, consigner",
+      "kinds": ["journal_broken", "data_leak", "exposed_key"]
+    },
+    {
+      "id": "eleve",
+      "reaction": "Alerte, diagnostic dans la journée, correction ou repli",
+      "kinds": ["missing_heartbeat", "source_down", "cost_overrun", "storage_occupancy"]
+    },
+    {
+      "id": "moyen",
+      "reaction": "Journal, correction à la prochaine étape",
+      "kinds": ["api_limit", "document_wrongly_rejected"]
+    }
+  ]
+}

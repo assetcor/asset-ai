@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/0706.12345v2</id>
+    <title>Toward a Unified Theory of High-Energy Metaphysics: Silly String Theory</title>
+    <published>2008-01-10T12:00:00Z</published>
+    <updated>2008-06-01T12:00:00Z</updated>
+    <summary>Working paper later issued as a journal article.</summary>
+    <author>
+      <name>Josiah Carberry</name>
+    </author>
+    <link href="http://arxiv.org/abs/0706.12345v2" rel="alternate" type="text/html"/>
+    <link title="doi" href="http://dx.doi.org/10.5555/12345678" rel="related"/>
+    <arxiv:primary_category term="q-fin.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <arxiv:doi>10.5555/12345678</arxiv:doi>
+    <arxiv:journal_ref>Journal of Psychoceramics 5 (2008)</arxiv:journal_ref>
+  </entry>
+</feed>

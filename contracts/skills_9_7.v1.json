@@ -1,0 +1,15 @@
+{
+  "schema_version": "1",
+  "skills": [
+    {"id": "skill.migration_base", "audience": "ia_de_code", "step": "S0.3"},
+    {"id": "skill.nouvel_adaptateur_source", "audience": "ia_de_code", "step": "S0.3"},
+    {"id": "skill.nouvelle_methode_aqe", "audience": "ia_de_code", "step": "S2.1"},
+    {"id": "skill.plan_recherche", "audience": "agent", "step": "S7.7"},
+    {"id": "skill.ingestion_document", "audience": "agent", "step": "S7.7"},
+    {"id": "skill.enregistrement_etude", "audience": "agent", "step": "S7.7"},
+    {"id": "skill.proposition_fiche", "audience": "agent", "step": "S7.7"},
+    {"id": "skill.revue_fiche", "audience": "agent", "step": "S7.7"},
+    {"id": "skill.lecture_rapport_asset_play", "audience": "agent", "step": "S7.7"},
+    {"id": "skill.restitution", "audience": "agent", "step": "S7.7"}
+  ]
+}

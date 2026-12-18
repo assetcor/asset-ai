@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/library_validation_result.v1.json",
+  "title": "LibraryValidationResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["accepted", "controls"],
+  "properties": {
+    "accepted": { "type": "boolean" },
+    "controls": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "object_id": { "type": "string" },
+    "closed_queue_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "revalidation_queued": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item_id", "queue_id", "trigger", "packet_hash"],
+        "properties": {
+          "item_id": { "type": "string", "minLength": 1 },
+          "queue_id": { "type": "string", "minLength": 1 },
+          "trigger": { "type": "string", "minLength": 1 },
+          "packet_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "passage_id": { "type": "string" },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "cause"],
+      "properties": {
+        "code": {
+          "enum": [
+            "INPUT_INVALID",
+            "PRECONDITION_FAILED",
+            "INSUFFICIENT_DATA",
+            "NON_CONVERGENCE",
+            "OUT_OF_DOMAIN",
+            "AMBIGUOUS_INPUT"
+          ]
+        },
+        "cause": { "type": "string", "minLength": 1 },
+        "alternative": { "type": "string" }
+      }
+    }
+  }
+}

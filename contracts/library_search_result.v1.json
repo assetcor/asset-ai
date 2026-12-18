@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/library_search_result.v1.json",
+  "title": "LibrarySearchResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["coverage", "results", "warnings"],
+  "properties": {
+    "request_id": { "type": "string", "minLength": 1 },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sources_queried", "last_harvest", "candidates", "vector_index"],
+      "properties": {
+        "sources_queried": { "type": "array", "items": { "type": "string" } },
+        "last_harvest": { "type": ["string", "null"] },
+        "candidates": { "type": "integer", "minimum": 0 },
+        "vector_index": { "type": "string", "minLength": 1 }
+      }
+    },
+    "results": { "type": "array", "items": { "type": "object" } },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "1",
+  "task_cap": "0",
+  "period_cap": "0",
+  "fallback": {
+    "task": "refuse",
+    "period": "refuse"
+  },
+  "daily_api_caps": {
+    "openalex": null
+  },
+  "kinds": ["hosting", "storage", "ocr", "model", "external"],
+  "note": "Plafonds 0 tant que V-AR-01. Quota OpenAlex lu au registre, pas en dur."
+}

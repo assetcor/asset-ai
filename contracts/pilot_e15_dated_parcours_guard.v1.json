@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_e15_dated_parcours_guard.v1.json",
+  "title": "Garde parcours K / post-datée (fiche produit)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["parcours_ready", "skip_reason"],
+  "properties": {
+    "parcours_ready": { "type": "boolean" },
+    "skip_reason": { "anyOf": [{ "type": "null" }, { "type": "string", "minLength": 1 }] }
+  }
+}

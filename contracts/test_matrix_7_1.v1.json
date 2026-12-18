@@ -1,0 +1,211 @@
+{
+  "schema_version": "1",
+  "note": "Guide 7.1. Couverture constatée : test = id dans tests/ ; src = id dans src/ seulement ; gap = déclaré.",
+  "rows": [
+    {
+      "source": "AQE",
+      "controls": "Préconditions, codes typés",
+      "acceptance": "Cas de référence, propriétés, différentiels, non-régression",
+      "where": "aqe/tests"
+    },
+    {
+      "source": "Module 1",
+      "controls": "CK-01 à CK-12",
+      "acceptance": "T1 à T12",
+      "where": "M1 section 11"
+    },
+    {
+      "source": "Module 2",
+      "controls": "CK-LB-01 à CK-LB-13",
+      "acceptance": "T-LB-01 à T-LB-16",
+      "where": "M2 section 13"
+    },
+    {
+      "source": "Module 3",
+      "controls": "KC-01 à KC-18",
+      "acceptance": "T-KN-01 à T-KN-16",
+      "where": "M3 section 13"
+    },
+    {
+      "source": "Module 4",
+      "controls": "GC-01 à GC-18",
+      "acceptance": "T-GV-01 à T-GV-16",
+      "where": "M4 section 17"
+    },
+    {
+      "source": "Bout en bout",
+      "controls": "Contrôles cumulés",
+      "acceptance": "Parcours A à F ; parcours H à N pilote IPCH ; K datée si expires_on",
+      "where": "tests/e2e"
+    }
+  ],
+  "aqe_folders": {
+    "golden": "present",
+    "property": "vide",
+    "differential": "vide",
+    "regression": "vide"
+  },
+  "ids": {
+    "T1": {"status": "file", "path": "tests/test_ap_report.py", "note": "S3.1–S3.3 ; id non recopié dans le fichier"},
+    "T2": {"status": "file", "path": "tests/test_ap_report.py", "note": "S3.1–S3.3"},
+    "T3": {"status": "file", "path": "tests/test_ap_report.py", "note": "S3.1–S3.3"},
+    "T4": {"status": "test", "path": "tests/test_ap_compare.py"},
+    "T5": {"status": "test", "path": "tests/test_ap_compare.py"},
+    "T6": {"status": "gap", "note": "Non établi sous 30 sujets : pas d’id T6 dans tests/"},
+    "T7": {"status": "test", "path": "tests/test_ap_promotion.py"},
+    "T8": {"status": "test", "path": "tests/test_ap_entry.py"},
+    "T9": {"status": "gap", "note": "Restitution Indicatif par agent : pas d’id T9"},
+    "T10": {"status": "file", "path": "tests/test_ap_search.py", "note": "S3.7"},
+    "T11": {"status": "test", "path": "tests/test_ap_entry.py"},
+    "T12": {"status": "test", "path": "tests/test_ap_entry.py"},
+    "T-LB-01": {"status": "gap", "note": "rapport S4.2 ; pas d’id dans tests/"},
+    "T-LB-02": {"status": "gap", "note": "rapport S4.2 ; pas d’id dans tests/"},
+    "T-LB-03": {"status": "gap", "note": "rapport S4.2 ; pas d’id dans tests/"},
+    "T-LB-04": {"status": "gap", "note": "rapport S4.12 ; pas d’id dans tests/"},
+    "T-LB-05": {"status": "gap", "note": "rapport S4.11 ; pas d’id dans tests/"},
+    "T-LB-06": {"status": "gap", "note": "rapport S4.3/S4.11 ; pas d’id dans tests/"},
+    "T-LB-07": {"status": "gap", "note": "rapport S4.9 ; pas d’id dans tests/"},
+    "T-LB-08": {"status": "test", "path": "tests/test_s101_security.py"},
+    "T-LB-09": {"status": "gap", "note": "rapport S4.3/S4.13 ; pas d’id dans tests/"},
+    "T-LB-10": {"status": "gap", "note": "rapport S4.5 ; pas d’id dans tests/"},
+    "T-LB-11": {"status": "gap", "note": "rapport S4.5 ; pas d’id dans tests/"},
+    "T-LB-12": {"status": "test", "path": "tests/test_validation_gates.py"},
+    "T-LB-13": {"status": "gap", "note": "rapport S4.8 ; pas d’id dans tests/"},
+    "T-LB-14": {"status": "gap", "note": "rapport S4.7 ; pas d’id dans tests/"},
+    "T-LB-15": {"status": "gap", "note": "V-LB-02 ; pas d’embedding"},
+    "T-LB-16": {"status": "gap", "note": "rapport S4.13 ; pas d’id dans tests/"},
+    "T-KN-01": {"status": "gap", "note": "rapport S5.1/S5.2 ; pas d’id dans tests/"},
+    "T-KN-02": {"status": "gap", "note": "rapport S5.1 ; pas d’id dans tests/"},
+    "T-KN-03": {"status": "gap", "note": "rapport S5.1/S5.2 ; pas d’id dans tests/"},
+    "T-KN-04": {"status": "gap", "note": "rapport S5.1/S5.2 ; pas d’id dans tests/"},
+    "T-KN-05": {"status": "gap", "note": "rapport S5.6 ; pas d’id dans tests/"},
+    "T-KN-06": {"status": "test", "path": "tests/test_knowledge_revalidation.py"},
+    "T-KN-07": {"status": "src", "path": "src/asset_ia/akb/knowledge/interface.py"},
+    "T-KN-08": {"status": "gap", "note": "rapport S5.5 ; pas d’id dans tests/ ni src/"},
+    "T-KN-09": {"status": "test", "path": "tests/test_knowledge_deprecate.py"},
+    "T-KN-10": {"status": "gap", "note": "rapport S5.4 ; pas d’id dans tests/"},
+    "T-KN-11": {"status": "gap", "note": "rapport S5.4 ; pas d’id dans tests/"},
+    "T-KN-12": {"status": "gap", "note": "rapport S5.4 ; pas d’id dans tests/"},
+    "T-KN-13": {"status": "src", "path": "src/asset_ia/response/cite.py"},
+    "T-KN-14": {"status": "gap", "note": "rapport S5.8 ; pas d’id dans tests/"},
+    "T-KN-15": {"status": "src", "path": "src/asset_ia/akb/knowledge/interface.py"},
+    "T-KN-16": {"status": "src", "path": "src/asset_ia/akb/knowledge/interface.py"},
+    "T-GV-01": {"status": "gap", "note": "préfixe d’objet : pas d’id T-GV-01"},
+    "T-GV-02": {"status": "src", "path": "src/asset_ia/governance/journal.py"},
+    "T-GV-03": {"status": "src", "path": "src/asset_ia/governance/journal.py"},
+    "T-GV-04": {"status": "gap", "note": "contour modèle : pas d’id T-GV-04"},
+    "T-GV-05": {"status": "src", "path": "src/asset_ia/security/review.py"},
+    "T-GV-06": {"status": "gap", "note": "composant non autorisé : pas d’id T-GV-06"},
+    "T-GV-07": {"status": "test", "path": "tests/test_s105_replay.py"},
+    "T-GV-08": {"status": "src", "path": "src/asset_ia/governance/forecasts.py"},
+    "T-GV-09": {"status": "src", "path": "src/asset_ia/governance/forecasts.py"},
+    "T-GV-10": {"status": "src", "path": "src/asset_ia/governance/forecasts.py"},
+    "T-GV-11": {"status": "gap", "note": "V-LB-02 embedding"},
+    "T-GV-12": {"status": "src", "path": "src/asset_ia/governance/watch.py"},
+    "T-GV-13": {"status": "gap", "note": "relecture conditions source : pas d’id"},
+    "T-GV-14": {"status": "src", "path": "src/asset_ia/security/review.py"},
+    "T-GV-15": {"status": "test", "path": "tests/test_s77_skills.py"},
+    "T-GV-16": {"status": "test", "path": "tests/test_validation_gates.py"},
+    "parcours-A": {"status": "test", "path": "tests/e2e/test_parcours_a.py"},
+    "parcours-B": {"status": "test", "path": "tests/e2e/test_parcours_b.py"},
+    "parcours-C": {"status": "test", "path": "tests/e2e/test_parcours_c.py"},
+    "parcours-D": {"status": "test", "path": "tests/e2e/test_parcours_d.py"},
+    "parcours-E": {"status": "test", "path": "tests/e2e/test_parcours_e.py"},
+    "parcours-F": {"status": "test", "path": "tests/e2e/test_parcours_f.py"},
+    "parcours-H": {
+      "status": "test",
+      "path": "tests/e2e/test_parcours_hicp_surveillance.py",
+      "note": "skip si ASSET_IA_CORPUS_ROOT absent"
+    },
+    "parcours-I": {
+      "status": "test",
+      "path": "tests/e2e/test_parcours_hicp_review_index.py",
+      "note": "skip si corpus déposé absent"
+    },
+    "parcours-J": {
+      "status": "test",
+      "path": "tests/e2e/test_parcours_j_hicp_review_decision.py",
+      "note": "skip si corpus déposé absent ; pas de dispatch"
+    },
+    "parcours-K": {
+      "status": "test",
+      "path": "tests/e2e/test_parcours_k_hicp_dated_import.py",
+      "note": "skip si dated_fiche_parcours_ready false ou corpus absent ; rebuild daté : tests/test_pilot_dated_rebuild.py"
+    },
+    "parcours-L": {
+      "status": "test",
+      "path": "tests/e2e/test_parcours_l_hicp_journal_status.py",
+      "note": "skip si corpus déposé absent"
+    },
+    "parcours-M": {
+      "status": "test",
+      "path": "tests/e2e/test_parcours_m_hicp_preflight.py",
+      "note": "skip si corpus déposé absent"
+    },
+    "parcours-N": {
+      "status": "test",
+      "path": "tests/e2e/test_parcours_n_hicp_verify_screen.py",
+      "note": "skip si corpus déposé absent"
+    },
+    "parcours-O": {
+      "status": "test",
+      "path": "tests/e2e/test_parcours_o_hicp_checks.py",
+      "note": "skip si corpus déposé absent"
+    },
+    "parcours-P": {
+      "status": "test",
+      "path": "tests/e2e/test_parcours_p_hicp_orchestrator_preflight.py",
+      "note": "skip si corpus déposé absent"
+    },
+    "parcours-Q": {
+      "status": "test",
+      "path": "tests/e2e/test_parcours_q_hicp_indicators_preflight.py",
+      "note": "skip si corpus déposé absent"
+    },
+    "parcours-R": {
+      "status": "test",
+      "path": "tests/e2e/test_parcours_r_hicp_revue_shared_build.py",
+      "note": "skip si corpus déposé absent"
+    },
+    "parcours-S": {
+      "status": "test",
+      "path": "tests/e2e/test_parcours_s_hicp_journal_dry_run.py",
+      "note": "skip si corpus déposé absent ; pas d'écriture journal"
+    },
+    "parcours-T": {
+      "status": "test",
+      "path": "tests/e2e/test_parcours_t_hicp_checks_contracts.py",
+      "note": "skip si corpus déposé absent"
+    },
+    "parcours-U": {
+      "status": "test",
+      "path": "tests/e2e/test_parcours_u_hicp_preflight_strict_cli.py",
+      "note": "skip si corpus déposé absent ; journal vide"
+    },
+    "parcours-V": {
+      "status": "test",
+      "path": "tests/e2e/test_parcours_v_hicp_journal_preflight.py",
+      "note": "skip si corpus déposé absent"
+    },
+    "parcours-W": {
+      "status": "test",
+      "path": "tests/e2e/test_parcours_w_hicp_revue_triangulation.py",
+      "note": "skip si corpus déposé absent"
+    },
+    "parcours-X": {
+      "status": "test",
+      "path": "tests/e2e/test_parcours_x_hicp_human_precheck_pipeline.py",
+      "note": "skip si corpus déposé absent ; pas d'écriture journal"
+    },
+    "parcours-Y": {
+      "status": "test",
+      "path": "tests/e2e/test_parcours_y_hicp_deposited_invariants.py",
+      "note": "skip si corpus déposé absent ; journal vide"
+    },
+    "parcours-Z": {
+      "status": "test",
+      "path": "tests/e2e/test_parcours_z_hicp_verify_pristine.py",
+      "note": "skip si corpus déposé absent ; journal vide"
+    }
+  }
+}

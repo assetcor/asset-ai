@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/library_retraction_alert.v1.json",
+  "title": "LibraryRetractionAlert",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["document_id", "update_kind", "alert_source"],
+  "properties": {
+    "document_id": { "type": "string", "minLength": 1 },
+    "update_kind": {
+      "enum": ["correction", "retractation", "retrait_de_version"]
+    },
+    "alert_source": { "type": "string", "minLength": 1 },
+    "version_id": { "type": "string", "minLength": 1 },
+    "note": { "type": "string", "minLength": 1 }
+  }
+}

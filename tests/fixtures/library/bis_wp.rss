@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>BIS Working Papers</title>
+    <language>en</language>
+    <item>
+      <title>Fixture BIS working paper on bank capital</title>
+      <link>https://www.bis.org/publ/work9999.htm</link>
+      <guid>https://www.bis.org/publ/work9999.htm</guid>
+      <pubDate>Thu, 15 Jan 2026 00:00:00 GMT</pubDate>
+      <author>Fixture Author</author>
+      <description>Fixture abstract. Not a BIS publication.</description>
+    </item>
+  </channel>
+</rss>

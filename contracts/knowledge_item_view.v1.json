@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/knowledge_item_view.v1.json",
+  "title": "KnowledgeItemView",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "canonical_key",
+    "item_id",
+    "status",
+    "item_type",
+    "nature",
+    "version_id",
+    "version_label",
+    "title_fr",
+    "title_en",
+    "canonical_language",
+    "created_at",
+    "statement",
+    "warnings",
+    "validation_level",
+    "proposer",
+    "reviewer",
+    "controls",
+    "aliases",
+    "source_gate",
+    "packet_digest",
+    "checklist"
+  ],
+  "properties": {
+    "canonical_key": { "type": "string", "minLength": 1 },
+    "item_id": { "type": "string", "minLength": 1 },
+    "status": {
+      "enum": [
+        "candidate",
+        "under_review",
+        "validated",
+        "contested",
+        "deprecated",
+        "rejected"
+      ]
+    },
+    "item_type": { "type": "string", "minLength": 1 },
+    "nature": { "type": "string", "minLength": 1 },
+    "version_id": { "type": "string", "minLength": 1 },
+    "version_label": { "type": "string", "minLength": 1 },
+    "title_fr": { "type": "string" },
+    "title_en": { "type": "string" },
+    "canonical_language": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "minLength": 1 },
+    "translation_stale": { "type": "boolean" },
+    "title_en_is_translation": { "type": "boolean" },
+    "source_updated": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["document_id", "evidence_version", "current_version"],
+      "properties": {
+        "document_id": { "type": ["string", "null"] },
+        "evidence_version": { "type": ["string", "null"] },
+        "current_version": { "type": ["string", "null"] }
+      }
+    },
+    "contest_reason": { "type": "string", "minLength": 1 },
+    "deprecation_reason": { "type": "string", "minLength": 1 },
+    "replacement": { "type": "string", "minLength": 1 },
+    "statement": { "type": "string" },
+    "change_reason": { "type": "string", "minLength": 1 },
+    "impact": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "review_note": { "type": "string", "minLength": 1 },
+    "limits": { "type": ["string", "null"] },
+    "uncertainties": { "type": "string", "minLength": 1 },
+    "scope": { "type": "object" },
+    "last_verified_on": { "type": ["string", "null"] },
+    "expires_on": { "type": ["string", "null"] },
+    "declared_cases": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "declared_method": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "method_id": { "type": "string", "minLength": 1 },
+        "method_version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["language", "alias", "kind"],
+        "properties": {
+          "language": { "type": "string" },
+          "alias": { "type": "string" },
+          "kind": { "type": "string" }
+        }
+      }
+    },
+    "validation_level": { "type": "string", "minLength": 1 },
+    "proposer": { "type": "string", "minLength": 1 },
+    "reviewer": { "type": ["string", "null"] },
+    "controls": { "type": "array" },
+    "source_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sources", "kc06_ready"],
+      "properties": {
+        "sources": { "type": "array", "items": { "type": "string" } },
+        "kc06_ready": { "type": "boolean" }
+      }
+    },
+    "packet_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "checklist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provenance",
+        "qualite_source",
+        "coherence",
+        "reproductibilite",
+        "limites",
+        "date_validite",
+        "separation_faits"
+      ],
+      "properties": {
+        "provenance": { "type": "boolean" },
+        "qualite_source": { "type": "boolean" },
+        "coherence": { "type": "boolean" },
+        "reproductibilite": { "type": "boolean" },
+        "limites": { "type": "boolean" },
+        "date_validite": { "type": "boolean" },
+        "separation_faits": { "type": "boolean" }
+      }
+    },
+    "cited_digest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "decided_at": { "type": "string", "minLength": 1 },
+    "decision": { "type": "string", "minLength": 1 },
+    "dissent": { "type": "string", "minLength": 1 },
+    "evidence": { "type": "array" },
+    "relations": { "type": "array" },
+    "divergences": { "type": "array" },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "revalidation_alerts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["queue_id", "trigger", "packet_hash"],
+        "properties": {
+          "queue_id": { "type": "string", "minLength": 1 },
+          "trigger": { "type": "string", "minLength": 1 },
+          "packet_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    }
+  }
+}

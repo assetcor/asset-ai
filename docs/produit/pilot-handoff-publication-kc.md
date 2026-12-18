@@ -1,0 +1,28 @@
+# Handoff agent → relecteur KC (vague 1, déc. 2026)
+
+Chaîne **outillage** close côté agent. Prochaine étape **métier humaine** uniquement.
+
+## Vert technique (re-vérif ~5 min)
+
+```bash
+export PYTHONPATH=src ASSET_IA_CORPUS_ROOT=~/Documents/asset-ia-corpus
+bash scripts/pilot_release_check.sh
+# optionnel ~5 min : bash scripts/pilot_release_check.sh --with-e2e-key
+```
+
+Attendu : `ready_for_kc_publication_review: true`, ecarts **1039/16**, `publishable` false.
+
+## Campagne relecture
+
+1. Ordre des six fiches : **`vague1-publication-operateur.md`** (table + guides S5.2).
+2. Fiche datée `ck.inflation.ea_energy_aat_neig_services_2025_2026` : règle **`vague1-revue-dated.md`** (hors journal E-15).
+3. SD ADR-0024 : option A documentée ; 2 `transcription_gaps` stables sur **contribution** — décision avant ou pendant revue.
+4. Après chaque `validated` KC : `bash scripts/pilot_ipch_readonly_suite.sh`.
+
+## Hors scope agent (sauf ordre explicite)
+
+- Poser `validated` en base KC
+- Append journal pilote, `expires_on`, correction SD corpus
+- Premier commit git : **`pilot-premier-commit-git.md`**
+
+Surveillance calendaire : **expires_on 2027-01-19** (`pilot_vague1_dated_expiry_hint.py`).

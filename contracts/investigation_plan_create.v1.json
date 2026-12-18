@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/investigation_plan_create.v1.json",
+  "title": "InvestigationPlanCreate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["question", "objective", "sources", "terms", "contradiction"],
+  "properties": {
+    "question": { "type": "string", "minLength": 1 },
+    "objective": { "type": "string", "minLength": 1 },
+    "sources": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "terms": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "inclusion": { "type": "string" },
+    "exclusion": { "type": "string" },
+    "contradiction": { "type": "object" }
+  }
+}

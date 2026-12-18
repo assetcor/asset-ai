@@ -1,0 +1,64 @@
+{
+  "schema_version": "1",
+  "source": "docs/specs/00_guide_maitre_annexes.md",
+  "expected": [
+    {
+      "guide_name": "00_guide_maitre_*.md (un fichier par partie)",
+      "origin": "Ce guide",
+      "files": [
+        "00_guide_maitre_p0.md",
+        "00_guide_maitre_p1.md",
+        "00_guide_maitre_p2.md",
+        "00_guide_maitre_p3.md",
+        "00_guide_maitre_p4.md",
+        "00_guide_maitre_p5.md",
+        "00_guide_maitre_p6.md",
+        "00_guide_maitre_p7.md",
+        "00_guide_maitre_p8.md",
+        "00_guide_maitre_p9.md",
+        "00_guide_maitre_annexes.md"
+      ]
+    },
+    {
+      "guide_name": "aqe_catalogue_de_reference.md",
+      "origin": "Catalogue AQE",
+      "files": ["AQE_Catalogue_de_reference.md"]
+    },
+    {
+      "guide_name": "aqe_reference_catalog_en.md",
+      "origin": "Catalogue AQE",
+      "files": ["AQE_Reference_Catalog_EN.md"]
+    },
+    {
+      "guide_name": "akb_module1_asset_play_reports.md",
+      "origin": "Module 1",
+      "files": ["AKB_Module1_Asset_Play_Reports.md"]
+    },
+    {
+      "guide_name": "akb_module2_research_library.md",
+      "origin": "Module 2",
+      "files": ["AKB_Module2_Research_Library.md"]
+    },
+    {
+      "guide_name": "akb_module3_core_knowledge.md",
+      "origin": "Module 3",
+      "files": ["AKB_Module3_Core_Knowledge.md"]
+    },
+    {
+      "guide_name": "akb_module4_governance_indexing.md",
+      "origin": "Module 4",
+      "files": ["AKB_Module4_Governance_Indexing.md"]
+    }
+  ],
+  "extras": [
+    "AQE_Partie_A_et_J.md",
+    "AQE_Famille_1.md",
+    "gabarit_prompt_etape.md",
+    "gabarit_audit_lecture_seule.md",
+    "gabarit_rapport_etape.md",
+    "registre-v.md",
+    "registre-v.json",
+    "ecarts.json",
+    "README.md"
+  ]
+}

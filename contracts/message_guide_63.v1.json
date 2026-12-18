@@ -1,0 +1,78 @@
+{
+  "schema_version": "1",
+  "note": "Tableau Guide 6.3. extras = types du dépôt hors tableau, déclarés, pas silencieux.",
+  "guide_6_3": [
+    "orchestrator.task.create",
+    "orchestrator.task.status",
+    "aqe.compute.request",
+    "aqe.compute.result",
+    "sourcedata.dataset.request",
+    "sourcedata.dataset.result",
+    "validation.check.request",
+    "validation.check.result",
+    "response.render.request",
+    "response.render.result",
+    "library.search.request",
+    "library.search.result",
+    "library.document.register",
+    "library.study.register",
+    "library.relation.propose",
+    "library.validation.request",
+    "library.validation.result",
+    "library.retraction.alert",
+    "knowledge.get",
+    "knowledge.search",
+    "knowledge.propose",
+    "knowledge.review.assign",
+    "knowledge.review.decision",
+    "knowledge.contest",
+    "knowledge.deprecate",
+    "knowledge.revalidation.alert",
+    "gov.object.register",
+    "gov.relation.create",
+    "gov.run.start",
+    "gov.run.finish",
+    "gov.event.log",
+    "gov.manifest.create",
+    "gov.access.check",
+    "gov.external_call.guard",
+    "gov.forecast.record",
+    "gov.forecast.outcome",
+    "gov.source.health",
+    "gov.index.reindex"
+  ],
+  "extras": [
+    {
+      "type": "investigation.plan.create",
+      "why": "S7.3 ; absent du tableau 6.3"
+    },
+    {
+      "type": "investigation.complete",
+      "why": "S7.3 ; absent du tableau 6.3"
+    },
+    {
+      "type": "knowledge.get.result",
+      "why": "réponse de knowledge.get ; le tableau 6.3 ne liste que la demande"
+    },
+    {
+      "type": "knowledge.search.result",
+      "why": "réponse de knowledge.search ; le tableau 6.3 ne liste que la demande"
+    },
+    {
+      "type": "knowledge.metrics",
+      "why": "mesures module 3 §13 ; absent du tableau 6.3"
+    },
+    {
+      "type": "knowledge.metrics.result",
+      "why": "réponse de knowledge.metrics"
+    },
+    {
+      "type": "knowledge.surveillance.tick",
+      "why": "battement surveillance M4 §8 ; absent du tableau 6.3"
+    },
+    {
+      "type": "knowledge.surveillance.tick.result",
+      "why": "réponse de knowledge.surveillance.tick"
+    }
+  ]
+}

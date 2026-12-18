@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_review_checklist.v1.json",
+  "title": "Checklist revue pilote IPCH",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "provenance",
+    "qualite_source",
+    "coherence",
+    "reproductibilite",
+    "limites",
+    "date_validite",
+    "separation_faits"
+  ],
+  "properties": {
+    "provenance": { "type": "boolean" },
+    "qualite_source": { "type": "boolean" },
+    "coherence": { "type": "boolean" },
+    "reproductibilite": { "type": "boolean" },
+    "limites": { "type": "boolean" },
+    "date_validite": { "type": "boolean" },
+    "separation_faits": { "type": "boolean" }
+  }
+}

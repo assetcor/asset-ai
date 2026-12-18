@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/knowledge_review_assign.v1.json",
+  "title": "KnowledgeReviewAssign",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["item_id"],
+  "properties": {
+    "item_id": { "type": "string", "minLength": 1 },
+    "reviewer": { "type": "string", "minLength": 1 }
+  }
+}

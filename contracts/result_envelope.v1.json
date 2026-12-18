@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/result_envelope.v1.json",
+  "title": "ResultEnvelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "method_id",
+    "method_version",
+    "inputs_used",
+    "assumptions",
+    "checks",
+    "warnings",
+    "limitations",
+    "alternatives",
+    "robustness",
+    "confidence_status",
+    "run_id",
+    "task_id",
+    "data_class"
+  ],
+  "anyOf": [
+    { "required": ["result"] },
+    { "required": ["error"] }
+  ],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "method_id": { "type": "string", "minLength": 1 },
+    "method_version": { "type": "string", "minLength": 1 },
+    "knowledge_ref": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "version", "status_at_run"],
+      "properties": {
+        "key": { "type": "string" },
+        "version": { "type": "string" },
+        "status_at_run": {
+          "enum": [
+            "none",
+            "candidate",
+            "under_review",
+            "validated",
+            "contested",
+            "deprecated",
+            "rejected"
+          ]
+        },
+        "revalidation_alerts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["queue_id", "trigger", "packet_hash"],
+            "properties": {
+              "queue_id": { "type": "string", "minLength": 1 },
+              "trigger": { "type": "string", "minLength": 1 },
+              "packet_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+            }
+          }
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": ["unit"],
+      "properties": {
+        "value": {},
+        "unit": { "type": "string", "minLength": 1 }
+      }
+    },
+    "inputs_used": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["object_id", "version", "as_of"],
+        "properties": {
+          "object_id": { "type": "string" },
+          "version": { "type": "string" },
+          "hash": { "type": "string" },
+          "source": { "type": "string" },
+          "as_of": { "type": "string" }
+        }
+      }
+    },
+    "parameters_used": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ck_key", "version"],
+        "properties": {
+          "ck_key": { "type": "string" },
+          "version": { "type": "string" },
+          "expires_on": { "type": ["string", "null"] },
+          "as_of": { "type": "string" },
+          "value": {}
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "verified"],
+        "properties": {
+          "text": { "type": "string" },
+          "verified": { "type": "boolean" }
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check_id", "outcome"],
+        "properties": {
+          "check_id": { "type": "string" },
+          "outcome": { "enum": ["passed", "failed", "not_applicable"] }
+        }
+      }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["method_id", "reason"],
+        "properties": {
+          "method_id": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "trace": { "type": "array" },
+    "robustness": { "type": "object" },
+    "confidence_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "components"],
+      "properties": {
+        "status": { "enum": ["eleve", "moyen", "faible", "non_calculable"] },
+        "components": { "type": "object" }
+      }
+    },
+    "run_id": { "type": "string" },
+    "manifest_id": { "type": "string" },
+    "task_id": { "type": "string" },
+    "data_class": {
+      "enum": ["public", "interne", "confidentiel", "donnees_joueurs"]
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "cause"],
+      "properties": {
+        "code": {
+          "enum": [
+            "INPUT_INVALID",
+            "PRECONDITION_FAILED",
+            "INSUFFICIENT_DATA",
+            "NON_CONVERGENCE",
+            "OUT_OF_DOMAIN",
+            "AMBIGUOUS_INPUT"
+          ]
+        },
+        "cause": { "type": "string", "minLength": 1 },
+        "alternative": { "type": "string" }
+      }
+    }
+  }
+}

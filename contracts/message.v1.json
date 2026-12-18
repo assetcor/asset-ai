@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/message.v1.json",
+  "title": "AgentMessage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "message_type",
+    "schema_version",
+    "message_id",
+    "task_id",
+    "sent_at",
+    "sender",
+    "payload"
+  ],
+  "properties": {
+    "message_type": { "type": "string", "minLength": 1 },
+    "schema_version": { "const": "1" },
+    "message_id": { "type": "string", "minLength": 1 },
+    "task_id": { "type": "string", "minLength": 1 },
+    "run_id": { "type": "string", "minLength": 1 },
+    "sent_at": { "type": "string", "format": "date-time" },
+    "sender": { "type": "string", "minLength": 1 },
+    "payload": { "type": "object" },
+    "interpretation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "text"],
+      "properties": {
+        "kind": { "const": "interpretation" },
+        "text": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

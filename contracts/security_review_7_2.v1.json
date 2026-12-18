@@ -1,0 +1,75 @@
+{
+  "schema_version": "1",
+  "items": [
+    {
+      "id": 1,
+      "point": "Toutes les tables ont le contrôle de lignes activé et une politique",
+      "control": "Test automatique qui échoue sinon"
+    },
+    {
+      "id": 2,
+      "point": "Aucune clé de service côté client",
+      "control": "Analyse du code client et des variables"
+    },
+    {
+      "id": 3,
+      "point": "Aucun secret dans le dépôt, les journaux, les prompts",
+      "control": "Analyse de secrets à chaque modification"
+    },
+    {
+      "id": 4,
+      "point": "Chaque composant n’a que ses droits (moindre privilège)",
+      "control": "Test de la matrice de droits"
+    },
+    {
+      "id": 5,
+      "point": "Le journal d’événements est append-only et chaîné",
+      "control": "T-GV-02, T-GV-03"
+    },
+    {
+      "id": 6,
+      "point": "La garde bloque les classes de données non autorisées",
+      "control": "T-GV-05"
+    },
+    {
+      "id": 7,
+      "point": "Un texte lu ne déclenche aucun outil",
+      "control": "T-LB-08"
+    },
+    {
+      "id": 8,
+      "point": "Les agents n’ont aucun accès aux tables du jeu",
+      "control": "Test d’accès"
+    },
+    {
+      "id": 9,
+      "point": "La recherche applique les droits avant le classement",
+      "control": "T-GV-14"
+    },
+    {
+      "id": 10,
+      "point": "Les fichiers PDF sont traités avec limites de taille et de temps",
+      "control": "Test de PDF volumineux ou malformé"
+    },
+    {
+      "id": 11,
+      "point": "Les messages sont validés par schéma",
+      "control": "Tests de contrat"
+    },
+    {
+      "id": 12,
+      "point": "Les rapports d’essai ne sont jamais exposés comme publiés",
+      "control": "Test d’affichage"
+    },
+    {
+      "id": 13,
+      "point": "Les journaux ne contiennent pas de données de joueurs",
+      "control": "Analyse des journaux"
+    },
+    {
+      "id": 14,
+      "point": "Les sauvegardes existent et ont été restaurées au moins une fois",
+      "control": "Procédure testée"
+    }
+  ]
+}

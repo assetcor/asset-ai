@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/gov_event_log.v1.json",
+  "title": "GovEventLog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["actor", "action", "object_id"],
+  "properties": {
+    "actor": { "type": "string", "minLength": 1 },
+    "action": { "type": "string", "minLength": 1 },
+    "object_id": { "type": "string", "minLength": 1 },
+    "details": { "type": "object" }
+  }
+}

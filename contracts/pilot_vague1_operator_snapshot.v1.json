@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_vague1_operator_snapshot.v1.json",
+  "title": "Snapshot opérateur vague 1 (KC-06, lecture seule)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["priorities", "dated_expiry", "sd_decision", "human_attention"],
+  "properties": {
+    "priorities": { "type": "object" },
+    "dated_expiry": { "type": "object" },
+    "sd_decision": { "type": "object" },
+    "human_attention": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "dated_expiry:missing",
+          "dated_expiry:alert",
+          "dated_expiry:past_due",
+          "sd_adr_0024:decision_pending",
+          "sd_adr_0024:accepted_for_pilot",
+          "e15_journal:pending"
+        ]
+      }
+    }
+  }
+}

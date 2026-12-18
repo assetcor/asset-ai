@@ -1,0 +1,122 @@
+{
+  "schema_version": "1",
+  "source": "docs/specs/00_guide_maitre_annexes.md",
+  "terms": [
+    {
+      "term": "AKB",
+      "definition": "Asset Knowledge Base : mémoire documentaire et analytique, en quatre modules"
+    },
+    {
+      "term": "AQE",
+      "definition": "Asset Quant Engine : moteur de calcul quantitatif, déterministe"
+    },
+    {
+      "term": "Enveloppe de résultat",
+      "definition": "Structure commune de toute sortie de calcul : résultat, méthode, entrées, hypothèses, contrôles, limites, robustesse, confiance"
+    },
+    {
+      "term": "Fiche (AQE)",
+      "definition": "Description standard d’un outil, d’une méthode ou d’un moteur en treize champs"
+    },
+    {
+      "term": "Fiche de connaissance (Core Knowledge)",
+      "definition": "Unité de connaissance structurée, versionnée, avec une clé canonique"
+    },
+    {
+      "term": "Clé canonique",
+      "definition": "Identifiant stable et lisible d’une fiche de connaissance"
+    },
+    {
+      "term": "Niveau du résultat",
+      "definition": "Établi, Indicatif, Non établi : le calcul est-il recalculé sur la copie ?"
+    },
+    {
+      "term": "Statut de connaissance",
+      "definition": "Candidate, Under review, Validated, Contested, Deprecated, Rejected"
+    },
+    {
+      "term": "Confiance (confidence_status)",
+      "definition": "Statut discret de robustesse d’un résultat, publié avec ses composantes"
+    },
+    {
+      "term": "Copie (Asset Play)",
+      "definition": "Photographie du jeu à une heure précise, base des études d’un rapport"
+    },
+    {
+      "term": "Sujet",
+      "definition": "Un joueur désigné par un identifiant dans la copie"
+    },
+    {
+      "term": "Protocole",
+      "definition": "Paramètres d’un rapport fixés avant la lecture (fenêtres, seuils)"
+    },
+    {
+      "term": "Document canonique",
+      "definition": "Fiche unique d’un travail publié sur plusieurs sites"
+    },
+    {
+      "term": "Passage",
+      "definition": "Unité de texte cohérente liée à une page et à une section"
+    },
+    {
+      "term": "Tier (T1 à T5)",
+      "definition": "Niveau de fiabilité attendu d’une source"
+    },
+    {
+      "term": "Classe de licence",
+      "definition": "libre, public_protege, restreint, interne"
+    },
+    {
+      "term": "Classe de données",
+      "definition": "public, interne, confidentiel, donnees_joueurs"
+    },
+    {
+      "term": "Exécution (run)",
+      "definition": "Enregistrement d’un appel de modèle, d’AQE ou de pipeline"
+    },
+    {
+      "term": "Manifeste d’analyse",
+      "definition": "Liste figée des versions d’objets utilisées par une analyse"
+    },
+    {
+      "term": "Requête « à la date de »",
+      "definition": "Requête qui retrouve les versions disponibles à une date"
+    },
+    {
+      "term": "Append-only",
+      "definition": "Journal où l’on ajoute sans jamais modifier ni supprimer"
+    },
+    {
+      "term": "Chaînage d’empreintes",
+      "definition": "Chaque ligne contient l’empreinte de la précédente"
+    },
+    {
+      "term": "Garde d’appels externes",
+      "definition": "Contrôle qui bloque l’envoi de données d’une classe non autorisée"
+    },
+    {
+      "term": "Passerelle de modèles",
+      "definition": "Point unique d’appel des modèles, avec garde, version, coût, journal"
+    },
+    {
+      "term": "Skill",
+      "definition": "Procédure courte et versionnée qu’un agent charge à la demande"
+    },
+    {
+      "term": "Porte de qualité",
+      "definition": "Contrôle qui conditionne le passage d’un objet à un état supérieur"
+    },
+    {
+      "term": "Point-in-time",
+      "definition": "Donnée telle qu’elle était disponible à une date donnée"
+    },
+    {
+      "term": "Battement (heartbeat)",
+      "definition": "Signal qu’une tâche planifiée s’est exécutée"
+    },
+    {
+      "term": "ADR",
+      "definition": "Fichier qui consigne une décision d’architecture : contexte, options, décision, conséquences"
+    }
+  ]
+}

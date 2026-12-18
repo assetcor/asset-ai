@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/gateway_request.v1.json",
+  "title": "GatewayRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "component",
+    "model_alias",
+    "inputs",
+    "output_schema",
+    "skill_id",
+    "skill_version"
+  ],
+  "properties": {
+    "task_id": { "type": "string", "minLength": 1 },
+    "component": { "type": "string", "minLength": 1 },
+    "model_alias": { "type": "string", "minLength": 1 },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["object_id", "data_class"],
+        "properties": {
+          "object_id": { "type": "string", "minLength": 1 },
+          "data_class": {
+            "enum": ["public", "interne", "confidentiel", "donnees_joueurs"]
+          }
+        }
+      }
+    },
+    "output_schema": { "type": "object" },
+    "skill_id": { "type": "string", "minLength": 1 },
+    "skill_version": { "type": "string", "minLength": 1 }
+  }
+}

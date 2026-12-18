@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "guide_order": [
+    "base",
+    "politiques",
+    "journal",
+    "registres",
+    "adaptateurs",
+    "agents"
+  ],
+  "extra_steps": [
+    {
+      "id": "fichiers",
+      "after": "registres",
+      "why": "Guide 7.3 : fichiers à part, empreintes dans le dump et les tables"
+    }
+  ],
+  "frequency": null,
+  "hosted_restore": false,
+  "open": ["V-GV-03"]
+}

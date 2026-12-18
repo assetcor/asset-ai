@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/knowledge_propose.v1.json",
+  "title": "KnowledgePropose",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "canonical_key",
+    "item_type",
+    "nature",
+    "title_fr",
+    "title_en",
+    "statement"
+  ],
+  "properties": {
+    "canonical_key": { "type": "string", "minLength": 1 },
+    "item_type": { "type": "string", "minLength": 1 },
+    "nature": { "type": "string", "minLength": 1 },
+    "title_fr": { "type": "string", "minLength": 1 },
+    "title_en": { "type": "string", "minLength": 1 },
+    "statement": { "type": "string", "minLength": 1 },
+    "limits": { "type": "string" },
+    "uncertainties": { "type": "string" },
+    "scope": { "type": "object" },
+    "type_payload": { "type": "object" },
+    "expires_on": { "type": "string" },
+    "validation_level": { "type": "string" },
+    "version_label": { "type": "string" }
+  }
+}

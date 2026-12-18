@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_operator_dashboard.v1.json",
+  "title": "Tableau de bord opérateur pilote IPCH (E-15 + vague 1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["e15", "vague1", "review_queue_head", "dashboard_attention", "operator_docs"],
+  "properties": {
+    "e15": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "phase",
+        "playbook_doc",
+        "human_blockers_remaining",
+        "e15_progress",
+        "next_action"
+      ],
+      "properties": {
+        "phase": { "type": "string", "minLength": 1 },
+        "playbook_doc": { "type": "string", "minLength": 1 },
+        "operator_hint": { "type": "string" },
+        "human_blockers_remaining": { "type": "boolean" },
+        "e15_progress": { "type": "object" },
+        "next_action": { "type": "object" }
+      }
+    },
+    "vague1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "human_attention",
+        "review_queue_count",
+        "dated_expiry_severity",
+        "sd_decision_status",
+        "sd_transcription_gap_count",
+        "next_action"
+      ],
+      "properties": {
+        "human_attention": { "type": "array", "items": { "type": "string" } },
+        "review_queue_count": { "type": "integer", "minimum": 0 },
+        "dated_expiry_severity": {
+          "type": "string",
+          "enum": ["ok", "alert", "past_due", "missing"]
+        },
+        "sd_decision_status": {
+          "type": "string",
+          "enum": ["clear", "decision_pending"]
+        },
+        "sd_transcription_gap_count": { "type": "integer", "minimum": 0 },
+        "next_action": { "type": "object" }
+      }
+    },
+    "review_queue_head": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["aligned", "e15_canonical_key", "vague1_canonical_key"],
+      "properties": {
+        "aligned": { "type": "boolean" },
+        "e15_canonical_key": { "type": ["string", "null"] },
+        "vague1_canonical_key": { "type": ["string", "null"] }
+      }
+    },
+    "dashboard_attention": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "operator_docs": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  }
+}

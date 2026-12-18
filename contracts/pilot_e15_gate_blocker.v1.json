@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_e15_gate_blocker.v1.json",
+  "title": "Indicateur gate E-15 — blocage humain (stderr code 4)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["progress", "next_action"],
+  "properties": {
+    "progress": { "type": "object" },
+    "next_action": { "type": "object" }
+  }
+}

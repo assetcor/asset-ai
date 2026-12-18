@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/gov_forecast_record.v1.json",
+  "title": "GovForecastRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "target",
+    "variable_definition",
+    "horizon_hours",
+    "due_at",
+    "prediction_kind",
+    "prediction",
+    "baseline",
+    "method_refs",
+    "inputs_manifest_id",
+    "model_info",
+    "limits",
+    "created_by"
+  ],
+  "properties": {
+    "target": { "type": "string", "minLength": 1 },
+    "variable_definition": { "type": "string", "minLength": 1 },
+    "horizon_hours": { "type": "integer", "minimum": 1 },
+    "due_at": { "type": "string", "minLength": 1 },
+    "prediction_kind": { "enum": ["valeur", "intervalle", "probabilite", "signal"] },
+    "prediction": { "type": "object" },
+    "baseline": { "type": "object" },
+    "method_refs": { "type": "array", "items": { "type": "object" } },
+    "inputs_manifest_id": { "type": "string", "minLength": 1 },
+    "model_info": { "type": "object" },
+    "limits": { "type": "string", "minLength": 1 },
+    "created_by": { "type": "string", "minLength": 1 }
+  }
+}

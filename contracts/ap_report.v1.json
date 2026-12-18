@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/ap_report.v1.json",
+  "title": "AssetPlayReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "report_id",
+    "type",
+    "version_label",
+    "structure_version",
+    "kind",
+    "status",
+    "language",
+    "snapshot",
+    "protocol",
+    "parts",
+    "results",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "report_id": { "type": "string", "pattern": "^apr-[a-z0-9]+-[0-9]{8}-v[0-9]+$" },
+    "type": { "const": "AAI" },
+    "version_label": { "type": "string", "minLength": 1 },
+    "structure_version": { "const": "12-parties-1" },
+    "kind": { "enum": ["essai", "publie"] },
+    "status": { "enum": ["brouillon", "essai", "publie", "remplace", "retire"] },
+    "language": { "enum": ["fr", "en"] },
+    "reference_report_id": { "type": "string", "pattern": "^apr-[a-z0-9]+-[0-9]{8}-v[0-9]+$" },
+    "protocol_id": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "minLength": 1 },
+    "sent_at": { "type": "string" },
+    "hash": { "type": "string" },
+    "snapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["snapshot_id", "taken_at", "trades", "subjects", "fees_excluded", "after_cutoff_excluded", "simulated"],
+      "properties": {
+        "snapshot_id": { "type": "string", "pattern": "^apc-[0-9]{8}-[0-9]{4,}$" },
+        "taken_at": { "type": "string", "minLength": 1 },
+        "period_start": { "type": "string" },
+        "period_end": { "type": "string" },
+        "trades": { "type": "integer", "minimum": 0 },
+        "subjects": { "type": "integer", "minimum": 0 },
+        "fees_excluded": { "type": "integer", "minimum": 0 },
+        "after_cutoff_excluded": { "type": "integer", "minimum": 0 },
+        "portfolios": { "type": "integer", "minimum": 0 },
+        "capital_bench_subjects": { "type": "integer", "minimum": 0 },
+        "simulated": { "const": true }
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["windows_days", "after_lot_days", "publish_threshold_subjects", "round_trip_hours", "quantile", "tie_rule"],
+      "properties": {
+        "windows_days": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "type": "integer", "minimum": 1 }
+        },
+        "window_trades": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "after_lot_days": { "type": "integer", "minimum": 1 },
+        "publish_threshold_subjects": { "type": "integer", "minimum": 1 },
+        "round_trip_hours": { "type": "integer", "minimum": 1 },
+        "quantile": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["method", "type"],
+          "properties": {
+            "method": { "const": "percentile_cont" },
+            "type": { "const": 7 }
+          }
+        },
+        "tie_rule": { "const": "keep" }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title"],
+        "properties": {
+          "id": { "type": "integer", "minimum": 1, "maximum": 12 },
+          "title": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "minItems": 18,
+      "maxItems": 18,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "level", "unit", "n", "statement", "allowed_reading", "forbidden_reading"],
+        "properties": {
+          "key": {
+            "enum": [
+              "volume",
+              "trades_par_sujet",
+              "ecarts",
+              "memes_sujets",
+              "lots",
+              "instantane",
+              "groupes",
+              "cash",
+              "apres_lot",
+              "duree",
+              "banc_capital",
+              "gains_realisables",
+              "reactions",
+              "risque",
+              "rang",
+              "signal_bitcoin",
+              "medianes_collectives",
+              "deplacement_hebdo"
+            ]
+          },
+          "level": { "enum": ["etabli", "indicatif", "non_etabli"] },
+          "unit": { "enum": ["trade", "sujet", "couple", "lot", "portefeuille", "rapport", "groupe"] },
+          "n": { "type": "integer", "minimum": 0 },
+          "statement": { "type": "string", "minLength": 1 },
+          "allowed_reading": { "type": "string", "minLength": 1 },
+          "forbidden_reading": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string" },
+          "value": { "type": "object" }
+        }
+      }
+    }
+  }
+}

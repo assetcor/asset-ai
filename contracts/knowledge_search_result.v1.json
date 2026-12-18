@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/knowledge_search_result.v1.json",
+  "title": "KnowledgeSearchResult",
+  "description": "Chaque élément de results est une vue fiche complète (knowledge_item_view.v1.json), validée à l'exécution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["results", "warnings"],
+  "properties": {
+    "results": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "warnings": { "type": "array", "items": { "type": "string" } }
+  }
+}

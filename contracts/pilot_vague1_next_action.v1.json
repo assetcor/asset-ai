@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_vague1_next_action.v1.json",
+  "title": "Prochaine revue vague 1 (KC-06)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["action", "review_queue_remaining", "sd_decision_pending"],
+  "properties": {
+    "action": {
+      "type": ["object", "null"],
+      "additionalProperties": true
+    },
+    "review_queue_remaining": { "type": "integer", "minimum": 0 },
+    "sd_decision_pending": { "type": "boolean" },
+    "sd_adr_doc": { "type": ["string", "null"] }
+  }
+}

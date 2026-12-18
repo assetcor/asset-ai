@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/library_document_register.v1.json",
+  "title": "LibraryDocumentRegister",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "source_id",
+    "title",
+    "language",
+    "published_on",
+    "version_published_on",
+    "license_class",
+    "doc_type",
+    "extraction_method"
+  ],
+  "properties": {
+    "source_id": { "type": "string", "minLength": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "language": { "type": "string", "minLength": 1 },
+    "published_on": { "type": "string", "format": "date" },
+    "version_published_on": { "type": "string", "format": "date" },
+    "license_class": {
+      "type": "string",
+      "enum": ["libre", "public_protege", "restreint", "interne"]
+    },
+    "doc_type": { "type": "string", "minLength": 1 },
+    "extraction_method": {
+      "type": "string",
+      "enum": ["api_metadata", "texte_natif", "ocr", "manuel"]
+    },
+    "authors": { "type": "array", "items": { "type": "string" } },
+    "organization": { "type": "string" },
+    "abstract": { "type": "string" },
+    "external_ids": { "type": "object" },
+    "access_conditions": { "type": "string" },
+    "peer_reviewed": { "type": "boolean" },
+    "version_label": { "type": "string", "minLength": 1 }
+  }
+}

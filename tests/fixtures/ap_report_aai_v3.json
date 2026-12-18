@@ -1,0 +1,248 @@
+{
+  "schema_version": "1",
+  "report_id": "apr-aai-20261021-v3",
+  "type": "AAI",
+  "version_label": "v3",
+  "structure_version": "12-parties-1",
+  "kind": "essai",
+  "status": "essai",
+  "language": "fr",
+  "reference_report_id": "apr-aai-20261020-v3",
+  "protocol_id": "aai-v3-windows-1",
+  "created_at": "2026-10-21T10:17:00Z",
+  "snapshot": {
+    "snapshot_id": "apc-20261021-1017",
+    "taken_at": "2026-10-21T08:17:12Z",
+    "period_start": "2026-03-30",
+    "period_end": "2026-10-21",
+    "trades": 730,
+    "subjects": 10,
+    "fees_excluded": 21,
+    "after_cutoff_excluded": 31,
+    "portfolios": 19,
+    "capital_bench_subjects": 20,
+    "simulated": true
+  },
+  "protocol": {
+    "windows_days": [51, 51, 51, 53],
+    "window_trades": [129, 98, 278, 225],
+    "after_lot_days": 7,
+    "publish_threshold_subjects": 30,
+    "round_trip_hours": 24,
+    "quantile": { "method": "percentile_cont", "type": 7 },
+    "tie_rule": "keep"
+  },
+  "parts": [
+    { "id": 1, "title": "Decisions" },
+    { "id": 2, "title": "Temps entre deux decisions" },
+    { "id": 3, "title": "Population" },
+    { "id": 4, "title": "Lots" },
+    { "id": 5, "title": "Apres un lot clos" },
+    { "id": 6, "title": "Durees" },
+    { "id": 7, "title": "Dernier instantane" },
+    { "id": 8, "title": "Cours et Bitcoin" },
+    { "id": 9, "title": "Groupes" },
+    { "id": 10, "title": "Du 20 au 21 octobre" },
+    { "id": 11, "title": "Niveau de chaque resultat" },
+    { "id": 12, "title": "Dehors" }
+  ],
+  "results": [
+    {
+      "key": "volume",
+      "level": "etabli",
+      "unit": "trade",
+      "n": 730,
+      "statement": "730 trades, achats 69,7 %, ventes 30,3 %",
+      "allowed_reading": "decrit cette copie",
+      "forbidden_reading": "activite habituelle des joueurs",
+      "value": { "buys": 509, "sells": 221 }
+    },
+    {
+      "key": "trades_par_sujet",
+      "level": "etabli",
+      "unit": "sujet",
+      "n": 10,
+      "statement": "Moyenne 73, mediane 9, maximum 497",
+      "allowed_reading": "decrit cette copie",
+      "forbidden_reading": "la moyenne decrit l'activite habituelle",
+      "value": { "mean": 73, "median": 9, "max": 497 }
+    },
+    {
+      "key": "ecarts",
+      "level": "etabli",
+      "unit": "sujet",
+      "n": 10,
+      "statement": "0 jour calendaire, et 31 secondes",
+      "allowed_reading": "decrit cette copie",
+      "forbidden_reading": "rythme general des joueurs",
+      "value": { "calendar_days": 0, "median_seconds": 31, "round_trip_pairs": 53 }
+    },
+    {
+      "key": "memes_sujets",
+      "level": "etabli",
+      "unit": "sujet",
+      "n": 10,
+      "statement": "Population 129 puis 5. Sujet present 129 puis 235",
+      "allowed_reading": "decrit les fenetres de cette copie",
+      "forbidden_reading": "populations comparables",
+      "value": {
+        "present_03": 3,
+        "absent_03": 4,
+        "subjects_03": 7,
+        "present_04": 3,
+        "new_04": 3,
+        "subjects_04": 6
+      }
+    },
+    {
+      "key": "lots",
+      "level": "etabli",
+      "unit": "couple",
+      "n": 163,
+      "statement": "146 couples, 214 lots clos dans 77 couples, 17 exclus",
+      "allowed_reading": "decrit cette copie",
+      "forbidden_reading": "le livre actuel relit le passe",
+      "value": {
+        "complete": 146,
+        "excluded": 17,
+        "closed_slices": 214,
+        "pairs_with_closed": 77,
+        "pairs_without_closed": 69,
+        "open_slices": 344
+      }
+    },
+    {
+      "key": "instantane",
+      "level": "etabli",
+      "unit": "portefeuille",
+      "n": 10,
+      "statement": "3 lignes, plus grosse ligne 84,4 % du cout",
+      "allowed_reading": "cout, pas valeur de marche",
+      "forbidden_reading": "historique de portefeuille",
+      "value": { "open_lines_median": 3, "largest_line_share": "0.844" }
+    },
+    {
+      "key": "groupes",
+      "level": "etabli",
+      "unit": "groupe",
+      "n": 20,
+      "statement": "Ligue 20, clan 4, rien de publie",
+      "allowed_reading": "decrit cette copie",
+      "forbidden_reading": "mediane collective",
+      "value": { "league_max": 20, "clan_members": 4 }
+    },
+    {
+      "key": "cash",
+      "level": "indicatif",
+      "unit": "portefeuille",
+      "n": 19,
+      "statement": "Mediane 100 % sur 19 portefeuilles",
+      "allowed_reading": "instantane de cette copie",
+      "forbidden_reading": "allocation cible",
+      "value": { "all_cash": 10, "mixed": 7, "zero_cash": 2 }
+    },
+    {
+      "key": "apres_lot",
+      "level": "indicatif",
+      "unit": "lot",
+      "n": 194,
+      "statement": "74 lots sur 194. Mediane des sujets 31,0 %",
+      "allowed_reading": "compte sur cette copie",
+      "forbidden_reading": "effet causal apres cloture",
+      "value": { "followed": 74, "eligible": 194, "censored": 20 }
+    },
+    {
+      "key": "duree",
+      "level": "indicatif",
+      "unit": "lot",
+      "n": 4,
+      "statement": "+7,75 jours sur 4 sujets. Hypothese non confirmee",
+      "allowed_reading": "ecart observe sur 4 sujets",
+      "forbidden_reading": "effet de disposition etabli",
+      "value": { "gain_lots": 81, "loss_lots": 121, "flat_lots": 12, "gap_days": "7.75" }
+    },
+    {
+      "key": "banc_capital",
+      "level": "indicatif",
+      "unit": "sujet",
+      "n": 20,
+      "statement": "Erreur mediane 0. Egalite, pas une superiorite",
+      "allowed_reading": "egalite contre trois references",
+      "forbidden_reading": "meilleure prevision",
+      "value": { "median_error": 0, "days": 28, "start": "2026-09-24", "end": "2026-10-21" }
+    },
+    {
+      "key": "gains_realisables",
+      "level": "non_etabli",
+      "unit": "lot",
+      "n": 0,
+      "statement": "Cours des positions non vendues manquant",
+      "reason": "cours des positions ouvertes absent",
+      "allowed_reading": "absence de chiffre",
+      "forbidden_reading": "gain latent calcule"
+    },
+    {
+      "key": "reactions",
+      "level": "non_etabli",
+      "unit": "trade",
+      "n": 23,
+      "statement": "0 cours a 24 heures. 1 heure et 7 jours fermes",
+      "reason": "serie de cours trop courte avant les decisions",
+      "allowed_reading": "absence de reaction etablie",
+      "forbidden_reading": "les joueurs reagissent aux cours",
+      "value": { "prior": 23, "prior_buys": 4, "prior_sells": 19, "within_24h": 0 }
+    },
+    {
+      "key": "risque",
+      "level": "non_etabli",
+      "unit": "portefeuille",
+      "n": 0,
+      "statement": "Volatilite, drawdown, exposition",
+      "reason": "historique de valeur de marche manquant",
+      "allowed_reading": "absence de chiffre",
+      "forbidden_reading": "profil de risque des joueurs"
+    },
+    {
+      "key": "rang",
+      "level": "non_etabli",
+      "unit": "sujet",
+      "n": 0,
+      "statement": "Aucun historique date",
+      "reason": "rangs non copies avec vintage",
+      "allowed_reading": "absence de chiffre",
+      "forbidden_reading": "evolution du classement"
+    },
+    {
+      "key": "signal_bitcoin",
+      "level": "non_etabli",
+      "unit": "trade",
+      "n": 49,
+      "statement": "7 points de cours, 1 semaine, seuil de 8",
+      "reason": "7 points de cours sur 1 semaine, seuil de 8",
+      "allowed_reading": "seuil non atteint",
+      "forbidden_reading": "signal bitcoin",
+      "value": { "buys": 33, "sells": 16, "max_subject_trades": 28, "price_weeks": 1 }
+    },
+    {
+      "key": "medianes_collectives",
+      "level": "non_etabli",
+      "unit": "sujet",
+      "n": 10,
+      "statement": "Seuil de 30 sujets",
+      "reason": "effectif inferieur au seuil de publication de 30",
+      "allowed_reading": "chiffre non publie",
+      "forbidden_reading": "comportement collectif"
+    },
+    {
+      "key": "deplacement_hebdo",
+      "level": "non_etabli",
+      "unit": "rapport",
+      "n": 2,
+      "statement": "Le rapport du 21 octobre ne mesure pas une semaine",
+      "reason": "comparaison a un rapport du 20 octobre, pas a une semaine",
+      "allowed_reading": "huit trades ajoutes avant 10:17",
+      "forbidden_reading": "variation hebdomadaire",
+      "value": { "previous_trades": 722, "added": 8 }
+    }
+  ]
+}

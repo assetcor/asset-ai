@@ -1,0 +1,50 @@
+{
+  "schema_version": "1",
+  "cases": [
+    {
+      "id": "v_point",
+      "situation": "Un point « À vérifier » intervient dans l’étape",
+      "question": "Quelle est la réponse, ou où la chercher ?"
+    },
+    {
+      "id": "adr_open",
+      "situation": "L’étape suppose une décision de la partie 8.3 non prise",
+      "question": "Quelle option retenir ?"
+    },
+    {
+      "id": "spec_ambiguous",
+      "situation": "La spécification est ambiguë ou contradictoire",
+      "question": "Quelle lecture est la bonne ?"
+    },
+    {
+      "id": "code_vs_spec",
+      "situation": "Le code existant contredit la spécification",
+      "question": "Qui a raison, le code ou la spécification ?"
+    },
+    {
+      "id": "missing_api",
+      "situation": "Une API, un schéma ou une variable est introuvable",
+      "question": "Où se trouve-t-elle ?"
+    },
+    {
+      "id": "touch_play",
+      "situation": "Une étape demande de toucher l’application Asset Play",
+      "question": "Cette modification est-elle autorisée ?"
+    },
+    {
+      "id": "irreversible",
+      "situation": "Une action est irréversible (suppression, migration destructive)",
+      "question": "Confirmes-tu ?"
+    },
+    {
+      "id": "golden_mismatch",
+      "situation": "Un test de référence ne se reproduit pas",
+      "question": "Le cas de référence est-il juste ?"
+    },
+    {
+      "id": "player_data_external",
+      "situation": "Une donnée de joueur serait envoyée à un fournisseur externe",
+      "question": "Autorisation explicite ?"
+    }
+  ]
+}

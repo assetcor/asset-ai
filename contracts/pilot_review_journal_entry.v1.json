@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_review_journal_entry.v1.json",
+  "title": "Entrée journal décision revue pilote IPCH",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "item_id",
+    "decision",
+    "checklist",
+    "packet_hash",
+    "task_id",
+    "recorded_at",
+    "actor"
+  ],
+  "properties": {
+    "item_id": { "type": "string", "minLength": 1 },
+    "decision": { "enum": ["complements", "rejeter", "valider"] },
+    "checklist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provenance",
+        "qualite_source",
+        "coherence",
+        "reproductibilite",
+        "limites",
+        "date_validite",
+        "separation_faits"
+      ],
+      "properties": {
+        "provenance": { "type": "boolean" },
+        "qualite_source": { "type": "boolean" },
+        "coherence": { "type": "boolean" },
+        "reproductibilite": { "type": "boolean" },
+        "limites": { "type": "boolean" },
+        "date_validite": { "type": "boolean" },
+        "separation_faits": { "type": "boolean" }
+      }
+    },
+    "packet_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "task_id": { "type": "string", "minLength": 1 },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "actor": { "const": "validation" }
+  }
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <entry>
+    <id>http://arxiv.org/abs/hep-ex/0307015v1</id>
+    <title>Multi-Electron Production at High Transverse Momenta in ep Collisions at HERA</title>
+    <published>2007-02-27T16:02:02-05:00</published>
+    <updated>2007-06-25T17:09:59-04:00</updated>
+    <summary>
+      Multi-electron production is studied at high electron transverse momentum
+      in positron- and electron-proton collisions using the H1 detector at HERA.
+    </summary>
+    <author>
+      <name>H1 Collaboration</name>
+    </author>
+    <link href="http://arxiv.org/abs/hep-ex/0307015v1" rel="alternate" type="text/html"/>
+    <arxiv:primary_category term="hep-ex" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+</feed>

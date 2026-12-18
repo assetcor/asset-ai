@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_vague1_dated_expiry_hint.v1.json",
+  "title": "Indicateur échéance fiche datée vague 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "canonical_key",
+    "operator_doc",
+    "dated_import_ready",
+    "kc06_ready",
+    "severity",
+    "operator_checklist"
+  ],
+  "properties": {
+    "canonical_key": { "type": "string", "minLength": 1 },
+    "operator_doc": { "type": "string", "minLength": 1 },
+    "dated_import_ready": { "type": "boolean" },
+    "kc06_ready": { "type": "boolean" },
+    "expires_on": { "type": "string", "format": "date" },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "days_until_expires_on": { "type": "integer" },
+    "severity": {
+      "type": "string",
+      "enum": ["ok", "alert", "past_due", "missing"]
+    },
+    "operator_checklist": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/knowledge_contest.v1.json",
+  "title": "KnowledgeContest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["item_id", "reason", "packet_hash"],
+  "properties": {
+    "item_id": { "type": "string", "minLength": 1 },
+    "packet_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "reason": { "type": "string", "minLength": 1 },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["target_id"],
+        "properties": {
+          "target_id": { "type": "string", "minLength": 1 },
+          "target_version": { "type": "string", "minLength": 1 },
+          "role": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

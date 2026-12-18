@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/gov_manifest_create.v1.json",
+  "title": "GovManifestCreate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["task_id", "as_of", "items", "models"],
+  "properties": {
+    "task_id": { "type": "string", "minLength": 1 },
+    "as_of": { "type": "string", "minLength": 1 },
+    "items": { "type": "array", "items": { "type": "object" } },
+    "models": { "type": "array", "items": { "type": "object" } },
+    "methods": { "type": "array", "items": { "type": "object" } },
+    "skills": { "type": "array", "items": { "type": "object" } }
+  }
+}

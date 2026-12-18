@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/library_validation_request.v1.json",
+  "title": "LibraryValidationRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["controls", "citation"],
+  "properties": {
+    "controls": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "enum": ["CK-LB-09", "CK-LB-10"] }
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passage_id", "quote"],
+      "properties": {
+        "passage_id": { "type": "string", "minLength": 1 },
+        "quote": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

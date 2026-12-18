@@ -1,0 +1,9 @@
+{
+  "provenance": true,
+  "qualite_source": true,
+  "coherence": true,
+  "reproductibilite": false,
+  "limites": true,
+  "date_validite": true,
+  "separation_faits": true
+}

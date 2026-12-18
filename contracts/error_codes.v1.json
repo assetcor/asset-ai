@@ -1,0 +1,47 @@
+{
+  "schema_version": "1",
+  "codes": [
+    {
+      "code": "INPUT_INVALID",
+      "when": "Entrée hors type, unité, bornes ou format",
+      "response": "Corriger l’entrée",
+      "retry": "never",
+      "example": "Identifiant au mauvais préfixe"
+    },
+    {
+      "code": "PRECONDITION_FAILED",
+      "when": "Une hypothèse bloquante échoue",
+      "response": "Méthode alternative proposée",
+      "retry": "never",
+      "example": "Racine unitaire non écartée"
+    },
+    {
+      "code": "INSUFFICIENT_DATA",
+      "when": "Échantillon ou historique trop court",
+      "response": "Méthode moins exigeante ou intervalle élargi",
+      "retry": "after_data",
+      "example": "GARCH sur moins d’observations que le seuil"
+    },
+    {
+      "code": "NON_CONVERGENCE",
+      "when": "Solveur, YTM, vol implicite, MCMC non convergés",
+      "response": "Autre solveur, bornes, multi-start",
+      "retry": "bounded",
+      "example": "Limite de débit d’une API (attente)"
+    },
+    {
+      "code": "OUT_OF_DOMAIN",
+      "when": "Hors domaine de validité",
+      "response": "Refus avec borne de plausibilité citée",
+      "retry": "never",
+      "example": "Gordon avec g supérieur ou égal à r ; constante expirée"
+    },
+    {
+      "code": "AMBIGUOUS_INPUT",
+      "when": "Entrée interprétable de plusieurs façons",
+      "response": "Demander la précision ; aucun défaut silencieux",
+      "retry": "after_clarification",
+      "example": "Base de jours non précisée"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/gov_external_call_guard.v1.json",
+  "title": "GovExternalCallGuard",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["provider", "data_classes"],
+  "properties": {
+    "provider": { "type": "string", "minLength": 1 },
+    "data_classes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": ["public", "interne", "confidentiel", "donnees_joueurs"]
+      }
+    }
+  }
+}

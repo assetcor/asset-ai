@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_hicp_indicators.v1.json",
+  "title": "Bloc pilot_hicp des indicateurs Guide 7.6",
+  "oneOf": [
+    { "$ref": "#/$defs/ok" },
+    { "$ref": "#/$defs/error" }
+  ],
+  "$defs": {
+    "ok": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "publishable",
+        "screen_digests_aligned",
+        "in_review_count",
+        "revalidation_open",
+        "dated_fiche_blocked",
+        "review_packets",
+        "review_journal",
+        "review_journal_hints",
+        "e15_status",
+        "human_actions",
+        "e15_progress",
+        "next_action"
+      ],
+      "properties": {
+        "status": { "const": "ok" },
+        "publishable": { "type": "boolean" },
+        "screen_digests_aligned": { "type": "boolean" },
+        "in_review_count": { "type": "integer", "minimum": 0 },
+        "revalidation_open": { "type": "integer", "minimum": 0 },
+        "dated_fiche_blocked": { "type": "boolean" },
+        "review_packets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/review_packet" }
+        },
+        "review_journal": { "$ref": "#/$defs/review_journal" },
+        "review_journal_hints": { "$ref": "#/$defs/review_journal_hints" },
+        "e15_status": { "type": "object" },
+        "human_actions": { "type": "object" },
+        "e15_progress": { "type": "object" },
+        "next_action": { "type": "object" }
+      }
+    },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "cause"],
+      "properties": {
+        "status": {
+          "enum": [
+            "INPUT_INVALID",
+            "PRECONDITION_FAILED",
+            "INSUFFICIENT_DATA",
+            "NON_CONVERGENCE",
+            "OUT_OF_DOMAIN",
+            "AMBIGUOUS_INPUT"
+          ]
+        },
+        "cause": { "type": "string", "minLength": 1 }
+      }
+    },
+    "review_packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonical_key",
+        "status",
+        "packet_hash",
+        "screen_digest",
+        "aligned_with_screen"
+      ],
+      "properties": {
+        "canonical_key": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "minLength": 1 },
+        "packet_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "screen_digest": {
+          "anyOf": [
+            { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+            { "type": "null" }
+          ]
+        },
+        "aligned_with_screen": {
+          "anyOf": [{ "type": "boolean" }, { "type": "null" }]
+        }
+      }
+    },
+    "review_journal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "present", "line_count", "entries"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "present": { "type": "boolean" },
+        "line_count": { "type": "integer", "minimum": 0 },
+        "entries": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/journal_entry_summary" }
+        }
+      }
+    },
+    "journal_entry_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item_id", "decision", "task_id", "recorded_at"],
+      "properties": {
+        "item_id": { "type": "string", "minLength": 1 },
+        "decision": { "enum": ["complements", "rejeter", "valider"] },
+        "task_id": { "type": "string", "minLength": 1 },
+        "recorded_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "review_journal_hints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stale_item_ids", "historical_item_ids"],
+      "properties": {
+        "stale_item_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "historical_item_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

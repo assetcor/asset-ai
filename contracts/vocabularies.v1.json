@@ -1,0 +1,53 @@
+{
+  "schema_version": "1",
+  "rule": "GV-14 : un statut d'un axe n'est jamais relu comme le statut d'un autre axe",
+  "axes": {
+    "knowledge.status": [
+      "candidate",
+      "under_review",
+      "validated",
+      "contested",
+      "deprecated",
+      "rejected"
+    ],
+    "library.verification_status": [
+      "importe_non_verifie",
+      "metadonnees_verifiees",
+      "contenu_verifie",
+      "retire"
+    ],
+    "library.study_status": [
+      "en_cours",
+      "terminee",
+      "en_attente_validation",
+      "revisee",
+      "validee",
+      "contestee",
+      "obsolete"
+    ],
+    "play.report_status": [
+      "brouillon",
+      "essai",
+      "publie",
+      "remplace",
+      "retire"
+    ],
+    "aqe.confidence_status": [
+      "eleve",
+      "moyen",
+      "faible",
+      "non_calculable"
+    ],
+    "gov.run_status": [
+      "started",
+      "succeeded",
+      "failed",
+      "refused"
+    ],
+    "gov.source_health": [
+      "ok",
+      "degrade",
+      "en_panne"
+    ]
+  }
+}

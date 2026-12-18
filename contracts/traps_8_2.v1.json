@@ -1,0 +1,470 @@
+{
+  "schema_version": "1",
+  "note": "Guide 8.2 : 100 pièges critiques. gap = id non trouvé, pas une absence de parade ailleurs.",
+  "traps": [
+    {
+      "id": "GV-01",
+      "status": "src"
+    },
+    {
+      "id": "GV-02",
+      "status": "src"
+    },
+    {
+      "id": "GV-03",
+      "status": "test"
+    },
+    {
+      "id": "GV-04",
+      "status": "test"
+    },
+    {
+      "id": "GV-05",
+      "status": "src"
+    },
+    {
+      "id": "GV-06",
+      "status": "test"
+    },
+    {
+      "id": "GV-07",
+      "status": "test"
+    },
+    {
+      "id": "GV-08",
+      "status": "src"
+    },
+    {
+      "id": "F1-P01",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F1-P04",
+      "status": "test"
+    },
+    {
+      "id": "F1-P09",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F1-P13",
+      "status": "src"
+    },
+    {
+      "id": "F1-P21",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F10-P04",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F10-P09",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F10-P16",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F10-P19",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F10-P20",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F10-P30",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F10-P32",
+      "status": "test"
+    },
+    {
+      "id": "F10-P34",
+      "status": "test"
+    },
+    {
+      "id": "F11-P01",
+      "status": "src"
+    },
+    {
+      "id": "F11-P17",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F11-P24",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F12-P01",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F12-P17",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F12-P22",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F19-P02",
+      "status": "src"
+    },
+    {
+      "id": "F19-P17",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F19-P25",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F19-P28",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F20-P03",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F20-P20",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F2-P01",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F2-P06",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F2-P10",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F3-P01",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F3-P02",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F3-P03",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F3-P13",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F5-P09",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F5-P18",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F9-P01",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F9-P02",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F14-P05",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F14-P19",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "T-01",
+      "status": "test"
+    },
+    {
+      "id": "T-02",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "T-03",
+      "status": "src"
+    },
+    {
+      "id": "T-09",
+      "status": "test"
+    },
+    {
+      "id": "S-01",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "S-02",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "S-03",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "S-04",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "S-12",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "M-01",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "M-02",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "M-08",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "A-01",
+      "status": "test"
+    },
+    {
+      "id": "A-02",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "R-01",
+      "status": "test"
+    },
+    {
+      "id": "AP-01",
+      "status": "test"
+    },
+    {
+      "id": "AP-02",
+      "status": "test"
+    },
+    {
+      "id": "AP-03",
+      "status": "test"
+    },
+    {
+      "id": "AP-04",
+      "status": "test"
+    },
+    {
+      "id": "AP-05",
+      "status": "test"
+    },
+    {
+      "id": "LB-01",
+      "status": "test"
+    },
+    {
+      "id": "LB-02",
+      "status": "test"
+    },
+    {
+      "id": "LB-03",
+      "status": "test"
+    },
+    {
+      "id": "LB-04",
+      "status": "test"
+    },
+    {
+      "id": "KP-01",
+      "status": "test"
+    },
+    {
+      "id": "KP-02",
+      "status": "test"
+    },
+    {
+      "id": "KP-03",
+      "status": "test"
+    },
+    {
+      "id": "KP-04",
+      "status": "src"
+    },
+    {
+      "id": "KP-05",
+      "status": "test"
+    },
+    {
+      "id": "KP-06",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "KP-07",
+      "status": "test"
+    },
+    {
+      "id": "KP-08",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "KP-09",
+      "status": "test"
+    },
+    {
+      "id": "F6-P01",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F6-P09",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F6-P12",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F6-P18",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F4-P01",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F4-P06",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F4-P09",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F4-P10",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F7-P01",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F7-P16",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F8-P05",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F13-P01",
+      "status": "test"
+    },
+    {
+      "id": "F13-P12",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F15-P05",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F15-P21",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F16-P09",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F16-P12",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F16-P16",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F17-P01",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F17-P11",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    },
+    {
+      "id": "F18-P07",
+      "status": "gap",
+      "note": "id absent des tests/ et src/ ; parade du Word non taguée"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/orchestrator_task_status.v1.json",
+  "title": "OrchestratorTaskStatus",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["task"],
+  "properties": {
+    "task": { "type": "object" },
+    "envelope": { "type": ["object", "null"] },
+    "decision": { "type": "string" },
+    "coverage": { "type": "object" },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "error": { "type": "object" },
+    "question_to_user": { "type": "string" },
+    "response": { "type": "object" },
+    "check": { "type": "object" },
+    "manifest_id": { "type": "string" },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["object_id", "module", "score", "warnings"],
+        "properties": {
+          "object_id": { "type": "string", "minLength": 1 },
+          "module": { "type": "string", "minLength": 1 },
+          "score": { "type": "number" },
+          "status": { "type": "string" },
+          "title": { "type": "string" },
+          "warnings": { "type": "array", "items": { "type": "string" } },
+          "revalidation_alerts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["queue_id", "trigger", "packet_hash"],
+              "properties": {
+                "queue_id": { "type": "string", "minLength": 1 },
+                "trigger": { "type": "string", "minLength": 1 },
+                "packet_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

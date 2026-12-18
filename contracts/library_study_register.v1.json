@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/library_study_register.v1.json",
+  "title": "LibraryStudyRegister",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "question",
+    "objective",
+    "period_studied",
+    "producer",
+    "sources_used",
+    "methods",
+    "results",
+    "limits",
+    "uncertainties",
+    "evidence"
+  ],
+  "properties": {
+    "question": { "type": "string", "minLength": 1 },
+    "objective": { "type": "string", "minLength": 1 },
+    "period_studied": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": { "type": "string", "format": "date" },
+        "end": { "type": "string", "format": "date" }
+      }
+    },
+    "producer": { "type": "string", "minLength": 1 },
+    "sources_used": { "type": "array" },
+    "methods": { "type": "array" },
+    "aqe_envelopes": { "type": "array" },
+    "results": { "type": "object" },
+    "limits": { "type": "string", "minLength": 1 },
+    "uncertainties": { "type": "object" },
+    "evidence": { "type": "object" },
+    "version_label": { "type": "string", "minLength": 1 },
+    "supersedes": { "type": "string" }
+  }
+}

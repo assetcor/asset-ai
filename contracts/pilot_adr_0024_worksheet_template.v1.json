@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_adr_0024_worksheet_template.v1.json",
+  "title": "Sortie template worksheet ADR-0024",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["worksheet_template", "hint", "operator_note"],
+  "properties": {
+    "worksheet_template": { "type": "object" },
+    "hint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["adr_doc", "status", "operator_options"],
+      "properties": {
+        "adr_doc": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["clear", "decision_pending"] },
+        "operator_options": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["accept_for_pilot", "correct_sd_deposit"]
+          }
+        }
+      }
+    },
+    "operator_note": { "type": "string", "minLength": 1 }
+  }
+}

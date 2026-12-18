@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/gov_source_health.v1.json",
+  "title": "GovSourceHealth",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source_id", "health_status"],
+  "properties": {
+    "source_id": { "type": "string", "minLength": 1 },
+    "health_status": { "enum": ["ok", "degrade", "en_panne"] },
+    "last_success": { "type": "string", "minLength": 1 }
+  }
+}

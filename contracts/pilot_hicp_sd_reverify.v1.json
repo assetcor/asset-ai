@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_hicp_sd_reverify.v1.json",
+  "title": "Relecture SD pilote IPCH sur corpus déposé",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "communique_primary_present",
+    "transcription_gaps",
+    "differential_flagged_count",
+    "differential_matches_pinned_controle"
+  ],
+  "properties": {
+    "communique_primary_present": { "type": "boolean" },
+    "transcription_gaps": { "type": "array" },
+    "differential_flagged_count": { "type": "integer", "minimum": 0 },
+    "differential_matches_pinned_controle": { "type": "boolean" }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/dated_parametre_ipch.v1.json",
+  "title": "DatedParametreIpch",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["canonical_key", "expires_on", "source", "recorded_at"],
+  "properties": {
+    "canonical_key": {
+      "type": "string",
+      "const": "ck.inflation.ea_energy_aat_neig_services_2025_2026"
+    },
+    "expires_on": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+      ]
+    },
+    "source": { "type": ["string", "null"] },
+    "recorded_at": { "type": ["string", "null"] }
+  },
+  "if": {
+    "properties": { "expires_on": { "type": "string" } },
+    "required": ["expires_on"]
+  },
+  "then": {
+    "properties": {
+      "source": { "type": "string", "minLength": 1 },
+      "recorded_at": { "type": "string", "minLength": 1 }
+    },
+    "required": ["source", "recorded_at"]
+  }
+}

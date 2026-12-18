@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Eurostat Publications</title>
+    <language>en</language>
+    <item>
+      <title>Fixture Eurostat statistics explained article</title>
+      <link>https://ec.europa.eu/eurostat/statistics-explained/fixture-9999</link>
+      <guid>https://ec.europa.eu/eurostat/statistics-explained/fixture-9999</guid>
+      <pubDate>Thu, 15 Jan 2026 00:00:00 GMT</pubDate>
+      <author>Eurostat</author>
+      <description>Fixture abstract. Not a Eurostat publication.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/aqe_compute_result.v1.json",
+  "title": "AqeComputeResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["envelope"],
+  "properties": {
+    "envelope": { "type": "object" }
+  }
+}

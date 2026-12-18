@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/knowledge_review_decision.v1.json",
+  "title": "KnowledgeReviewDecision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["item_id", "decision", "checklist", "packet_hash"],
+  "properties": {
+    "item_id": { "type": "string", "minLength": 1 },
+    "packet_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "decision": {
+      "enum": ["valider", "rejeter", "complements", "contester", "deprecier"]
+    },
+    "checklist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provenance",
+        "qualite_source",
+        "coherence",
+        "reproductibilite",
+        "limites",
+        "date_validite",
+        "separation_faits"
+      ],
+      "properties": {
+        "provenance": { "type": "boolean" },
+        "qualite_source": { "type": "boolean" },
+        "coherence": { "type": "boolean" },
+        "reproductibilite": { "type": "boolean" },
+        "limites": { "type": "boolean" },
+        "date_validite": { "type": "boolean" },
+        "separation_faits": { "type": "boolean" }
+      }
+    },
+    "dissent": { "type": "string" }
+  }
+}

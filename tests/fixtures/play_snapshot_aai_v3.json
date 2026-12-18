@@ -1,0 +1,319 @@
+{
+  "exported_at": "2026-11-15T18:05:57.195Z",
+  "cohort_window_trades": [
+    129,
+    98,
+    278,
+    225
+  ],
+  "copy_finished_at": "2026-10-21T08:17:12.39516+00:00",
+  "disposition_gap": {
+    "max": 26,
+    "median": 7.75,
+    "min": -29,
+    "p25": -2.75,
+    "p75": 13.625,
+    "subjects": 4
+  },
+  "figures": {
+    "after_censored": 20,
+    "after_closed_lots": 214,
+    "after_eligible": 194,
+    "after_followed": 74,
+    "buy_count": 509,
+    "cash_all_cash": 10,
+    "cash_zero": 2,
+    "closed_days_median": 1.5,
+    "holding_flat_lots": 12,
+    "holding_gain_lots": 81,
+    "holding_loss_lots": 121,
+    "lot_closed_slices": 214,
+    "lot_complete": 146,
+    "lot_excluded": 17,
+    "lot_open_slices": 344,
+    "market_trades": 730,
+    "median_cash_share": 1,
+    "median_largest_line_share": 0.843922349096454,
+    "median_open_lines": 3,
+    "open_days_median": 63,
+    "reactions_24h": 0,
+    "reactions_prior": 23,
+    "sell_count": 221,
+    "subject_count": 10,
+    "trades_max": 497,
+    "trades_mean": 73,
+    "trades_median": 9,
+    "trades_min": 2,
+    "trades_p25": 3.25,
+    "trades_p75": 16.5
+  },
+  "narrative": {
+    "after_close_follow": {
+      "lot_share_pct": 38.144329896907216,
+      "subject_share_max_pct": 50,
+      "subject_share_mean_pct": 28.478392478766402,
+      "subject_share_median_pct": 30.9859154929577,
+      "subject_share_min_pct": 0,
+      "subject_share_p25_pct": 12.5,
+      "subject_share_p75_pct": 46.6814159292035
+    },
+    "btc_buys": 33,
+    "btc_detail": {
+      "closed_median_days": 19.25,
+      "closed_slices": 29,
+      "complete_pairs": 6,
+      "market_trades": 49,
+      "median_round_trips": 0.5,
+      "net_median": 0.136274395,
+      "open_median_days": 71.5,
+      "open_slices": 19,
+      "price_points": 7,
+      "price_weeks": 1,
+      "round_trip_pairs": 7,
+      "subjects": 6,
+      "subjects_with_round_trip": 3,
+      "trade_weeks": 17,
+      "trades_max": 28,
+      "trades_max_share_pct": 57.1,
+      "trades_median": 4,
+      "trades_min": 1
+    },
+    "btc_market_trades": 49,
+    "btc_price_points": 7,
+    "btc_price_weeks": 1,
+    "btc_sells": 16,
+    "cash_share_quartiles": {
+      "max_pct": 100,
+      "median_pct": 100,
+      "min_pct": 0,
+      "p25_pct": 1.17884729395174,
+      "p75_pct": 100,
+      "portfolio_count": 19
+    },
+    "cohort_anchor_subject_trades": [
+      129,
+      90,
+      235,
+      43
+    ],
+    "cohort_median_population": [
+      129,
+      49,
+      5,
+      14
+    ],
+    "cohort_pairs_table": [
+      {
+        "absents": 0,
+        "earlier_code": "01",
+        "later_code": "02",
+        "median_paired_earlier": 129,
+        "median_paired_later": 90,
+        "median_pop_earlier": 129,
+        "median_pop_later": 49,
+        "new": 1,
+        "pair_role": "adjacent",
+        "present": 1,
+        "rate_delta": -0.764705882352941
+      },
+      {
+        "absents": 0,
+        "earlier_code": "01",
+        "later_code": "03",
+        "median_paired_earlier": 129,
+        "median_paired_later": 235,
+        "median_pop_earlier": 129,
+        "median_pop_later": 5,
+        "new": 6,
+        "pair_role": "primary",
+        "present": 1,
+        "rate_delta": 2.07843137254902
+      },
+      {
+        "absents": 0,
+        "earlier_code": "01",
+        "later_code": "04",
+        "median_paired_earlier": 129,
+        "median_paired_later": 43,
+        "median_pop_earlier": 129,
+        "median_pop_later": 14,
+        "new": 5,
+        "pair_role": "primary",
+        "present": 1,
+        "rate_delta": -1.7180910099889
+      },
+      {
+        "absents": 0,
+        "earlier_code": "02",
+        "later_code": "03",
+        "median_paired_earlier": 49,
+        "median_paired_later": 122,
+        "median_pop_earlier": 49,
+        "median_pop_later": 5,
+        "new": 5,
+        "pair_role": "adjacent",
+        "present": 2,
+        "rate_delta": 1.43137254901961
+      },
+      {
+        "absents": 4,
+        "earlier_code": "03",
+        "later_code": "04",
+        "median_paired_earlier": 20,
+        "median_paired_later": 43,
+        "median_pop_earlier": 5,
+        "median_pop_later": 14,
+        "new": 3,
+        "pair_role": "adjacent",
+        "present": 3,
+        "rate_delta": -0.0203477617462079
+      }
+    ],
+    "cohort_windows_table": [
+      {
+        "market_trades": 129,
+        "median_rate": 2.52941176470588,
+        "median_trades": 129,
+        "period_days": 51,
+        "period_end": "2026-05-19",
+        "period_start": "2026-03-30",
+        "subject_count": 1,
+        "window_code": "01"
+      },
+      {
+        "market_trades": 98,
+        "median_rate": 0.96078431372549,
+        "median_trades": 49,
+        "period_days": 51,
+        "period_end": "2026-07-09",
+        "period_start": "2026-05-20",
+        "subject_count": 2,
+        "window_code": "02"
+      },
+      {
+        "market_trades": 278,
+        "median_rate": 0.0980392156862745,
+        "median_trades": 5,
+        "period_days": 51,
+        "period_end": "2026-08-29",
+        "period_start": "2026-07-10",
+        "subject_count": 7,
+        "window_code": "03"
+      },
+      {
+        "market_trades": 225,
+        "median_rate": 0.264150943396226,
+        "median_trades": 14,
+        "period_days": 53,
+        "period_end": "2026-10-21",
+        "period_start": "2026-08-30",
+        "subject_count": 6,
+        "window_code": "04"
+      }
+    ],
+    "groups_summary": {
+      "clan_max_members": 4,
+      "clan_rows": 1,
+      "league_max_members": 20,
+      "league_rows": 43,
+      "published": false
+    },
+    "habit_gap_hours": {
+      "max": 873.587620416667,
+      "median": 0.00850125000000002,
+      "min": 0.00146722222222222,
+      "p25": 0.005396875,
+      "p75": 0.0618038888888889
+    },
+    "holding_days_quartiles": {
+      "closed_days": {
+        "max": 67.5,
+        "median": 1.5,
+        "min": 0,
+        "p25": 0,
+        "p75": 10.5
+      },
+      "open_days": {
+        "max": 112,
+        "median": 63,
+        "min": 18,
+        "p25": 31.5,
+        "p75": 99
+      }
+    },
+    "holding_gain_shares": {
+      "median_lot_gain_pct": 41.2280701754386,
+      "median_notional_gain_pct": 29.8335806234255
+    },
+    "lots_summary": {
+      "complete_pairs": 146,
+      "incomplete_pairs": 17,
+      "pair_count": 163,
+      "sell_exceeds_buy_pairs": 12,
+      "with_closed_lot": 77,
+      "without_closed_lot": 69
+    },
+    "price_point_count": 393,
+    "price_symbol_count": 91,
+    "report_compare": {
+      "buy_share": {
+        "baseline": 0.6994459833795014,
+        "latest": 0.6972602739726027
+      },
+      "median_capital_change": {
+        "baseline": 0.0470577792134805,
+        "latest": 0.0514411912247853
+      },
+      "median_largest_line_share": {
+        "baseline": 0.855865425977494,
+        "latest": 0.843922349096454
+      },
+      "median_open_lines": {
+        "baseline": 2.5,
+        "latest": 3
+      },
+      "median_symbols_traded": {
+        "baseline": 3,
+        "latest": 3
+      },
+      "median_trades_per_subject": {
+        "baseline": 5,
+        "latest": 9
+      }
+    },
+    "report_compare_baseline_run_id": 3,
+    "report_first_market_trades": 722,
+    "report_first_median_trades": 5,
+    "report_latest_market_trades": 730,
+    "report_latest_median_trades": 9
+  },
+  "price_eligibility": {
+    "base_1h": 6,
+    "base_24h": 0,
+    "base_7d": 0,
+    "prior_strict": 23
+  },
+  "proof_v3": {
+    "indicatif": 4,
+    "non_établi": 7,
+    "établi": 7
+  },
+  "round_trips": {
+    "pair_count": 53,
+    "paired_trades": 106,
+    "subjects_with_pair": 6
+  },
+  "schema_version": "report-snapshot-v3",
+  "archive_counts": {
+    "fee_trades": 21,
+    "after_cutoff_excluded": 31,
+    "prior_buys": 4,
+    "prior_sells": 19
+  },
+  "validation_bench": {
+    "holdout_end": "2026-10-21",
+    "holdout_start": "2026-09-24",
+    "subject_count": 20,
+    "winner": "hold"
+  }
+}

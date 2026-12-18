@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/pilot_screen_verify.v1.json",
+  "title": "Résumé verify écran déposé pilote IPCH",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "screen_digests_aligned",
+    "in_review_count",
+    "publishable",
+    "review_journal_line_count"
+  ],
+  "properties": {
+    "screen_digests_aligned": { "type": "boolean" },
+    "in_review_count": { "type": "integer", "minimum": 0 },
+    "publishable": { "type": "boolean" },
+    "review_journal_line_count": { "type": "integer", "minimum": 0 }
+  }
+}

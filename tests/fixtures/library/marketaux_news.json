@@ -1,0 +1,25 @@
+{
+  "meta": {
+    "found": 1,
+    "returned": 1,
+    "limit": 1,
+    "page": 1
+  },
+  "data": [
+    {
+      "uuid": "00000000-0000-4000-8000-000000000001",
+      "title": "Fixture market headline on policy rates",
+      "description": "Fixture meta description. Not a real article.",
+      "keywords": "",
+      "snippet": "This snippet must not be stored as full text.",
+      "url": "https://example.test/fixture-headline",
+      "image_url": "https://example.test/image.png",
+      "language": "en",
+      "published_at": "2026-01-15T12:00:00.000000Z",
+      "source": "example.test",
+      "relevance_score": null,
+      "entities": [],
+      "similar": []
+    }
+  ]
+}

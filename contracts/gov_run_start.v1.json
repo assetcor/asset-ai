@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/gov_run_start.v1.json",
+  "title": "GovRunStart",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["task_id", "component", "inputs", "skill_id", "skill_version"],
+  "properties": {
+    "task_id": { "type": "string", "minLength": 1 },
+    "component": { "type": "string", "minLength": 1 },
+    "inputs": { "type": "array", "items": { "type": "string" } },
+    "skill_id": { "type": "string", "minLength": 1 },
+    "skill_version": { "type": "string", "minLength": 1 },
+    "model": { "type": "string" },
+    "model_version": { "type": "string" }
+  }
+}

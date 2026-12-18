@@ -1,0 +1,389 @@
+{
+  "schema_version": "1",
+  "as_of": "2026-11-18",
+  "note": "52 points du guide 8.1. Aucun point n'est comblé par une hypothèse. tranche = ADR validé ; traite = constat dans le code ou un rapport, sans nouvelle décision ; le reste reste ouvert.",
+  "points": [
+    {
+      "id": "V-01",
+      "status": "partiel",
+      "where": "Play / rapports S3.1",
+      "blocks": "S3.1-S3.7",
+      "source": "docs/decisions/ADR-0020-premier-rapport-research.md",
+      "question": "git log 21–24 oct. 2026 vide dans le clone Play ; auteur du 22 octobre introuvable."
+    },
+    {
+      "id": "V-02",
+      "status": "tranche",
+      "where": "Play analytics.subject_map",
+      "blocks": "S3.1-S3.7",
+      "source": "docs/decisions/ADR-0020-premier-rapport-research.md"
+    },
+    {
+      "id": "V-03",
+      "status": "partiel",
+      "where": "public.market_quote",
+      "blocks": "S3.1-S3.7",
+      "question": "Licences Finnhub / CoinGecko / Binance / Yahoo / Stooq non relues.",
+      "source": "docs/decisions/ADR-0020-premier-rapport-research.md"
+    },
+    {
+      "id": "V-04",
+      "status": "partiel",
+      "where": "fournisseur Play",
+      "blocks": "S3.1-S3.7",
+      "question": "Snapshots Play + historique fournisseurs ; licence historique à relire.",
+      "source": "docs/decisions/ADR-0020-premier-rapport-research.md"
+    },
+    {
+      "id": "V-05",
+      "status": "hors_clone",
+      "where": "projet Play",
+      "blocks": "S3.1-S3.7",
+      "source": "ADR-0001",
+      "question": "Plan, région et pgvector du Supabase Play (projet distinct)."
+    },
+    {
+      "id": "V-06",
+      "status": "traite",
+      "where": "pipeline Play",
+      "blocks": "S3.1-S3.7",
+      "source": "docs/rapports/S3.1-pipeline-asset-play.md"
+    },
+    {
+      "id": "V-07",
+      "status": "partiel",
+      "where": "documents Play",
+      "blocks": "S3.1-S3.7",
+      "question": "13 ans + compte actif ; durée chiffrée après suppression encore « délai raisonnable ».",
+      "source": "docs/decisions/ADR-0020-premier-rapport-research.md"
+    },
+    {
+      "id": "V-08",
+      "status": "tranche",
+      "where": "banc de capital",
+      "blocks": "S3.1-S3.7",
+      "source": "docs/rapports/S3.1-pipeline-asset-play.md"
+    },
+    {
+      "id": "V-09",
+      "status": "tranche",
+      "where": "validation_bench SQL",
+      "blocks": "S3.1-S3.7",
+      "source": "docs/decisions/ADR-0019-cadre-v1.md"
+    },
+    {
+      "id": "V-10",
+      "status": "traite",
+      "where": "analytics.* + JSON",
+      "blocks": "S3.1-S3.7",
+      "source": "docs/rapports/S3.1-pipeline-asset-play.md"
+    },
+    {
+      "id": "V-11",
+      "status": "traite",
+      "where": "pg_cron Play",
+      "blocks": "S3.1-S3.7",
+      "source": "docs/rapports/S3.1-pipeline-asset-play.md"
+    },
+    {
+      "id": "V-12",
+      "status": "traite",
+      "where": "percentile_cont type 7",
+      "blocks": "S3.1-S3.7",
+      "source": "docs/rapports/S3.1-pipeline-asset-play.md"
+    },
+    {
+      "id": "V-LB-01",
+      "status": "partiel",
+      "where": "tableau de bord AKB",
+      "blocks": "S1.1, S4.2",
+      "source": "ADR-0001, ADR-0002",
+      "question": "Extensions pgvector du projet AKB : non relues ici (voir V-GV-03)."
+    },
+    {
+      "id": "V-LB-02",
+      "status": "partiel",
+      "where": "doc Mistral Embed",
+      "blocks": "S4.5, S4.10",
+      "question": "Dimension et licence Embed ; FTS seulement tant que non lu.",
+      "source": "docs/decisions/ADR-0019-cadre-v1.md"
+    },
+    {
+      "id": "V-LB-03",
+      "status": "ouvert",
+      "where": "doc Supabase pgvector",
+      "blocks": "S4.2, S4.5",
+      "question": "halfvec est-il disponible sur le plan du projet AKB ?"
+    },
+    {
+      "id": "V-LB-04",
+      "status": "ouvert",
+      "where": "pages de conditions",
+      "blocks": "S1.7, S4.11, S7.2",
+      "question": "Relire les limites BCE, BRI, OCDE, Banque mondiale, Eurostat, INSEE, Banque de France avant tout appel."
+    },
+    {
+      "id": "V-LB-05",
+      "status": "partiel",
+      "where": "licences institutions",
+      "blocks": "S4.1, S4.11",
+      "source": "ADR-0011",
+      "question": "Conditions de copie du texte (extraits) par institution, au-delà de l'interdiction des sources restreintes."
+    },
+    {
+      "id": "V-LB-06",
+      "status": "traite",
+      "where": "NBER, SSRN, RePEc",
+      "blocks": "S4.1, S4.4",
+      "source": "guide 0.7 / phase 11 : hors V1, références seulement"
+    },
+    {
+      "id": "V-LB-07",
+      "status": "ouvert",
+      "where": "conditions arXiv",
+      "blocks": "S4.3",
+      "question": "Le durcissement annoncé au 1er octobre 2026 est-il en vigueur ? Relire la page officielle."
+    },
+    {
+      "id": "V-LB-08",
+      "status": "ouvert",
+      "where": "Semantic Scholar, Unpaywall, HAL, EDGAR",
+      "blocks": "S4.11",
+      "question": "Limites actuelles de chaque API avant moissonnage."
+    },
+    {
+      "id": "V-LB-09",
+      "status": "partiel",
+      "where": "juriste",
+      "blocks": "S4.1",
+      "question": "Avis TDM / droits d'auteur avant exposition publique.",
+      "source": "docs/decisions/ADR-0019-cadre-v1.md"
+    },
+    {
+      "id": "V-LB-10",
+      "status": "partiel",
+      "where": "utilisateur",
+      "blocks": "S4.9",
+      "question": "8 documents à déposer à la main ; aucun fichier de production ingéré.",
+      "source": "docs/produit/corpus-manquant.md"
+    },
+    {
+      "id": "V-LB-11",
+      "status": "tranche",
+      "where": "utilisateur",
+      "blocks": "S4.9, S9.1",
+      "source": "docs/decisions/ADR-0020-premier-rapport-research.md"
+    },
+    {
+      "id": "V-LB-12",
+      "status": "tranche",
+      "where": "utilisateur",
+      "blocks": "S4.4",
+      "source": "docs/decisions/ADR-0019-cadre-v1.md"
+    },
+    {
+      "id": "V-KN-01",
+      "status": "tranche",
+      "where": "utilisateur",
+      "blocks": "S5.2",
+      "source": "ADR-0005"
+    },
+    {
+      "id": "V-KN-02",
+      "status": "tranche",
+      "where": "utilisateur",
+      "blocks": "S5.3",
+      "source": "ADR-0012"
+    },
+    {
+      "id": "V-KN-03",
+      "status": "tranche",
+      "where": "utilisateur",
+      "blocks": "S5.1",
+      "source": "ADR-0007"
+    },
+    {
+      "id": "V-KN-04",
+      "status": "tranche",
+      "where": "utilisateur",
+      "blocks": "S5.2, S5.6",
+      "source": "docs/decisions/ADR-0019-cadre-v1.md"
+    },
+    {
+      "id": "V-KN-05",
+      "status": "traite",
+      "where": "AQE ↔ CK",
+      "blocks": "S6.1",
+      "source": "knowledge_ref dans l'enveloppe ; pas de copie du catalogue dans CK"
+    },
+    {
+      "id": "V-KN-06",
+      "status": "tranche",
+      "where": "ADR",
+      "blocks": "S6.5",
+      "source": "ADR-0010"
+    },
+    {
+      "id": "V-KN-07",
+      "status": "partiel",
+      "where": "utilisateur",
+      "blocks": "S5.5, S9.1",
+      "question": "Vague 1 : fiches encore candidate ; revue humaine requise.",
+      "source": "docs/decisions/ADR-0020-premier-rapport-research.md"
+    },
+    {
+      "id": "V-KN-08",
+      "status": "tranche",
+      "where": "utilisateur, juriste",
+      "blocks": "S5.1",
+      "source": "docs/decisions/ADR-0019-cadre-v1.md"
+    },
+    {
+      "id": "V-KN-09",
+      "status": "partiel",
+      "where": "tableau de bord",
+      "blocks": "S4.2",
+      "source": "ADR-0001, ADR-0002",
+      "question": "pgvector sur le projet AKB : non relu (V-GV-03)."
+    },
+    {
+      "id": "V-KN-10",
+      "status": "partiel",
+      "where": "utilisateur",
+      "blocks": "S5.5",
+      "question": "Règles du thème IPCH importées en candidate. La constante datée reste bloquée (expires_on absent). Format du reste du catalogue AQE non spécifié au-delà du Markdown.",
+      "source": "docs/decisions/ADR-0019-cadre-v1.md"
+    },
+    {
+      "id": "V-GV-01",
+      "status": "traite",
+      "where": "Cursor",
+      "blocks": "S0.3, S7.7",
+      "source": "AGENTS.md ; agents/skills ; S7.7"
+    },
+    {
+      "id": "V-GV-02",
+      "status": "tranche",
+      "where": "ADR-0004",
+      "blocks": "S0.2, S1.8, S4.7",
+      "source": "docs/decisions/ADR-0019-cadre-v1.md"
+    },
+    {
+      "id": "V-GV-03",
+      "status": "ouvert",
+      "where": "tableau de bord",
+      "blocks": "S1.1, S10.2",
+      "question": "PITR, pgvector/halfvec, palier du projet AKB ityvadgchtgwhkzgyyuq (eu-west-1, PG17) : relire le tableau de bord."
+    },
+    {
+      "id": "V-GV-04",
+      "status": "tranche",
+      "where": "utilisateur",
+      "blocks": "S1.5",
+      "source": "ADR-0005"
+    },
+    {
+      "id": "V-GV-05",
+      "status": "tranche",
+      "where": "utilisateur",
+      "blocks": "S0.2",
+      "source": "docs/decisions/ADR-0013-conservation.md"
+    },
+    {
+      "id": "V-GV-06",
+      "status": "partiel",
+      "where": "migrations 0001",
+      "blocks": "S1.4",
+      "source": "akb/migrations/0001_gov_socle.sql gov_append_only",
+      "question": "Les déclencheurs sont-ils actifs sur le plan hébergé (db-push non fait) ?"
+    },
+    {
+      "id": "V-GV-07",
+      "status": "tranche",
+      "where": "utilisateur",
+      "blocks": "S1.8",
+      "source": "docs/decisions/ADR-0015-canal-alerte.md"
+    },
+    {
+      "id": "V-GV-08",
+      "status": "tranche",
+      "where": "utilisateur",
+      "blocks": "S8.1, S8.4",
+      "source": "ADR-0017 (remplace 0014)"
+    },
+    {
+      "id": "V-GV-09",
+      "status": "partiel",
+      "where": "Source Data",
+      "blocks": "S8.2",
+      "question": "Quelle source de marché réelle à l'échéance Bitcoin ? Fixture tant que non choisie.",
+      "source": "docs/decisions/ADR-0019-cadre-v1.md"
+    },
+    {
+      "id": "V-AR-01",
+      "status": "partiel",
+      "where": "docs fournisseurs",
+      "blocks": "S1.6",
+      "question": "Identifiants et versions exacts des modèles à épingler ; passerelle refuse.",
+      "source": "docs/decisions/ADR-0019-cadre-v1.md"
+    },
+    {
+      "id": "V-AR-02",
+      "status": "tranche",
+      "where": "ADR-0003",
+      "blocks": "S2.1",
+      "source": "docs/decisions/ADR-0003-langage-aqe.md"
+    },
+    {
+      "id": "V-AR-03",
+      "status": "partiel",
+      "where": "catalogue G",
+      "blocks": "S2.5, S2.8, S6.3",
+      "question": "Constantes du rapport IPCH : docs/produit/constantes-hicp.json. Seuils réglementaires du catalogue (part de VT, χ², Bâle) encore non sourcés.",
+      "source": "docs/decisions/ADR-0019-cadre-v1.md"
+    },
+    {
+      "id": "V-AR-04",
+      "status": "traite",
+      "where": "registre AQE",
+      "blocks": "S6.1",
+      "source": "src/asset_ia/aqe/registry.py et aqe_registry SQL"
+    },
+    {
+      "id": "V-AR-05",
+      "status": "tranche",
+      "where": "ADR",
+      "blocks": "S7.1",
+      "source": "ADR-0004"
+    },
+    {
+      "id": "V-AR-06",
+      "status": "tranche",
+      "where": "ADR",
+      "blocks": "S6.5",
+      "source": "ADR-0010"
+    },
+    {
+      "id": "V-AR-07",
+      "status": "tranche",
+      "where": "ADR",
+      "blocks": "S5.1",
+      "source": "ADR-0007"
+    },
+    {
+      "id": "V-AR-08",
+      "status": "tranche",
+      "where": "Source Data",
+      "blocks": "S7.2",
+      "source": "docs/decisions/ADR-0013-conservation.md"
+    },
+    {
+      "id": "V-AR-09",
+      "status": "partiel",
+      "where": "juriste",
+      "blocks": "S4.1, S9.1",
+      "question": "Avis juridique écrit avant exposition publique.",
+      "source": "docs/decisions/ADR-0019-cadre-v1.md"
+    }
+  ]
+}

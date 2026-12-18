@@ -1,0 +1,23 @@
+{
+  "schema_version": "1",
+  "note": "Guide 8.3 : ADR 0001–0015. extras = décisions du dépôt hors tableau. unsigned = pas de fichier signé.",
+  "guide": [
+    {"id": "0001", "status": "tranche", "file": "ADR-0001-projet-supabase-dedie.md"},
+    {"id": "0002", "status": "tranche", "file": "ADR-0002-plan-region.md"},
+    {"id": "0003", "status": "tranche", "file": "ADR-0003-langage-aqe.md"},
+    {"id": "0004", "status": "tranche", "file": "ADR-0004-cadre-orchestration.md"},
+    {"id": "0005", "status": "tranche", "file": "ADR-0005-roles-humains.md"},
+    {"id": "0006", "status": "tranche", "file": "ADR-0006-registre-sources.md"},
+    {"id": "0007", "status": "tranche", "file": "ADR-0007-langue-canonique.md"},
+    {"id": "0008", "status": "tranche", "file": "ADR-0008-instructions-ia.md"},
+    {"id": "0009", "status": "tranche", "file": "ADR-0009-blocage-invariants.md"},
+    {"id": "0010", "status": "tranche", "file": "ADR-0010-statuts-execution-aqe.md"},
+    {"id": "0011", "status": "tranche", "file": "ADR-0011-licences-sources-depart.md"},
+    {"id": "0012", "status": "tranche", "file": "ADR-0012-revue-connaissances.md"},
+    {"id": "0013", "status": "tranche", "file": "ADR-0013-conservation.md"},
+    {"id": "0014", "status": "remplace", "file": "ADR-0014-premier-cas-bitcoin.md", "by": "0017"},
+    {"id": "0015", "status": "tranche", "file": "ADR-0015-canal-alerte.md"}
+  ],
+  "unsigned": [],
+  "extras": ["0016", "0017", "0018", "0019", "0020"]
+}

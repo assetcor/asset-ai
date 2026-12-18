@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/sourcedata_dataset_request.v1.json",
+  "title": "SourceDataDatasetRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "source_id": { "type": "string", "minLength": 1 },
+    "series_ref": { "type": "string", "minLength": 1 },
+    "frequency": { "type": "string", "minLength": 1 },
+    "unit": { "type": "string", "minLength": 1 },
+    "currency": { "type": "string", "minLength": 1 },
+    "as_of": { "type": "string", "minLength": 1 },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["period"],
+        "properties": {
+          "period": { "type": "string", "minLength": 1 },
+          "value": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "quality": { "type": "object" },
+    "snapshot_id": { "type": "string", "minLength": 1 }
+  }
+}

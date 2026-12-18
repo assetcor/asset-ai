@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/orchestrator_task_create.v1.json",
+  "title": "OrchestratorTaskCreate",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "mode": { "enum": ["automatique", "standard", "premium"] },
+    "question": { "type": "string", "minLength": 1 },
+    "key": { "type": "string", "minLength": 1 },
+    "compute": { "type": "object" },
+    "model_alias": { "type": "string", "minLength": 1 },
+    "context": { "type": "object" },
+    "parcours": { "enum": ["C"] },
+    "pilot_task": { "enum": ["hicp_surveillance"] },
+    "corpus_root": { "type": "string", "minLength": 1 }
+  },
+  "anyOf": [
+    { "required": ["compute"] },
+    { "required": ["key"] },
+    { "required": ["question"] },
+    { "required": ["model_alias"] },
+    { "required": ["pilot_task", "corpus_root"] }
+  ]
+}

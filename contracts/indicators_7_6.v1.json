@@ -1,0 +1,40 @@
+{
+  "schema_version": "1",
+  "domains": [
+    {
+      "domain": "tracabilite",
+      "indicator": "Part des objets publiés avec provenance ; part des exécutions enregistrées",
+      "target": "100 %"
+    },
+    {
+      "domain": "integrite",
+      "indicator": "Succès de la vérification de chaîne",
+      "target": "100 %"
+    },
+    {
+      "domain": "recherche",
+      "indicator": "Rappel sur le jeu de questions ; exactitude des citations",
+      "target": "Rappel mesuré ; citations 100 %"
+    },
+    {
+      "domain": "connaissance",
+      "indicator": "Fiches Validated avec au moins deux sources indépendantes ; âge depuis la dernière vérification ; arriéré de revue",
+      "target": "Suivi par type"
+    },
+    {
+      "domain": "prevision",
+      "indicator": "Prévisions évaluées dans les temps ; apport par rapport à la référence",
+      "target": "Couverture ; apport mesuré"
+    },
+    {
+      "domain": "exploitation",
+      "indicator": "Battements manquants ; retard d’index ; occupation de la base",
+      "target": "Zéro battement manquant ; seuils"
+    },
+    {
+      "domain": "cout",
+      "indicator": "Coût par tâche et par modèle",
+      "target": "Suivi continu"
+    }
+  ]
+}

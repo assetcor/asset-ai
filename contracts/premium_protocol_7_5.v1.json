@@ -1,0 +1,39 @@
+{
+  "schema_version": "1",
+  "advertised_gain": "hypothese_non_mesuree",
+  "steps": [1, 2, 3, 4, 5],
+  "report_types": [
+    {
+      "id": "entreprise",
+      "label": "analyse financière d’entreprise",
+      "question": "Analyse financiere d'entreprise (protocole 7.5, jeu de test)."
+    },
+    {
+      "id": "secteur",
+      "label": "étude sectorielle",
+      "question": "Etude sectorielle (protocole 7.5, jeu de test)."
+    },
+    {
+      "id": "macro",
+      "label": "analyse macroéconomique",
+      "question": "Analyse macroeconomique (protocole 7.5, jeu de test)."
+    },
+    {
+      "id": "contradiction",
+      "label": "confrontation d’études contradictoires",
+      "question": "Confrontation d'etudes contradictoires (protocole 7.5, jeu de test)."
+    },
+    {
+      "id": "scenarios",
+      "label": "étude prospective à scénarios",
+      "question": "Etude prospective a scenarios (protocole 7.5, jeu de test)."
+    }
+  ],
+  "criteria": [
+    {"id": "exactitude_sources", "percent": 30, "weight": "0.30"},
+    {"id": "profondeur", "percent": 25, "weight": "0.25"},
+    {"id": "contre_arguments", "percent": 15, "weight": "0.15"},
+    {"id": "calculs", "percent": 15, "weight": "0.15"},
+    {"id": "clarte", "percent": 15, "weight": "0.15"}
+  ]
+}

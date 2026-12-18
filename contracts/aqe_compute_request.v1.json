@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "contracts/aqe_compute_request.v1.json",
+  "title": "AqeComputeRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["inputs"],
+  "properties": {
+    "method_id": { "type": "string", "minLength": 1 },
+    "question_kind": { "type": "string", "minLength": 1 },
+    "inputs": { "type": "object" },
+    "data_class": {
+      "enum": ["public", "interne", "confidentiel", "donnees_joueurs"]
+    }
+  },
+  "anyOf": [
+    { "required": ["method_id"] },
+    { "required": ["question_kind"] }
+  ]
+}
