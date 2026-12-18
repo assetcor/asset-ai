@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pilot_vague1_publication_packet_index.v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "operator_doc",
+    "journal_path",
+    "screen_doc",
+    "complete",
+    "missing_keys",
+    "six_fiches"
+  ],
+  "properties": {
+    "operator_doc": { "type": "string" },
+    "journal_path": { "type": "string" },
+    "screen_doc": { "type": "string" },
+    "complete": { "type": "boolean" },
+    "missing_keys": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "six_fiches": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["order", "canonical_key", "e15_journal_packet_hash"],
+        "properties": {
+          "order": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "canonical_key": { "type": "string" },
+          "e15_journal_packet_hash": { "type": ["string", "null"] }
+        }
+      }
+    }
+  }
+}

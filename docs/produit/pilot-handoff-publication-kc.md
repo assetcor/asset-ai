@@ -15,14 +15,15 @@ Attendu : `ready_for_kc_publication_review: true`, ecarts **1039/16**, `publisha
 ## Campagne relecture
 
 1. Ordre des six fiches : **`vague1-publication-operateur.md`** (table + guides S5.2).
-2. Fiche datée `ck.inflation.ea_energy_aat_neig_services_2025_2026` : règle **`vague1-revue-dated.md`** (hors journal E-15).
-3. SD ADR-0024 : option A documentée ; 2 `transcription_gaps` stables sur **contribution** — décision avant ou pendant revue.
-4. Après chaque `validated` KC : `bash scripts/pilot_ipch_readonly_suite.sh`.
+2. Empreintes paquet (journal E-15 ×6) : `python3 scripts/pilot_vague1_publication_packet_index.py` — doit coller à l’écran `2026-12-17`.
+3. Fiche datée `ck.inflation.ea_energy_aat_neig_services_2025_2026` : règle **`vague1-revue-dated.md`** (hors journal E-15).
+4. SD ADR-0024 : option A documentée ; 2 `transcription_gaps` stables sur **contribution** — décision avant ou pendant revue.
+5. Après chaque `validated` KC : `bash scripts/pilot_ipch_readonly_suite.sh`.
 
 ## Hors scope agent (sauf ordre explicite)
 
 - Poser `validated` en base KC
 - Append journal pilote, `expires_on`, correction SD corpus
-- Premier commit git : **`pilot-premier-commit-git.md`**
+- Push remote / nouveau commit sans ordre
 
 Surveillance calendaire : **expires_on 2027-01-19** (`pilot_vague1_dated_expiry_hint.py`).

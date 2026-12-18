@@ -25,6 +25,7 @@ Lecture opérateur : `scripts/README.md`, index CLI `pilot-e15-cli-index.md`.
 | `vague1-publication-operateur.md` | Après E-15 : ordre et contrôles avant `validated` KC |
 | `pilot-premier-commit-git.md` | Premier commit du dépôt (hors corpus) sur ordre humain |
 | `scripts/pilot_vague1_publication_preflight.sh` | Gates avant campagne `validated` KC (JSON + exit code) |
+| `scripts/pilot_vague1_publication_packet_index.py` | Empreintes journal E-15 ×6 vs écran déposé |
 | `pilot-handoff-publication-kc.md` | Synthèse handoff relecteur après outillage vert |
 | `scripts/pilot_post_e15_e2e_key.sh` | Sous-ensemble e2e post-E-15 (~5 min) |
 | `scripts/pilot_release_check.sh` | Readonly + ecarts + preflight (avant KC / tag) |

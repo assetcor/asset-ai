@@ -44,6 +44,7 @@
 | `pilot_post_e15_e2e_key.sh` | oui | Sous-ensemble e2e post-E-15 (~8 tests) |
 | `pilot_vague1_publication_preflight.py` | oui | JSON gates KC ; code 1 si blockers |
 | `pilot_vague1_publication_preflight.sh` | oui | Option `--with-readonly` |
+| `pilot_vague1_publication_packet_index.py` | oui | Empreintes journal E-15 ×6 (relecteur KC) |
 | `pilot_release_check.sh` | oui | Readonly + ecarts + preflight ; `--with-e2e-key` optionnel |
 | `pilot_kc06_coverage.py` | oui | Vague 1 : `kc06_ready` par fiche (`pilot_kc06_coverage.v1.json`) |
 | `pilot_vague1_priorities.py` | oui | File revue vague 1 + contexte E-15/SD (`pilot_vague1_priorities.v1.json`) |
