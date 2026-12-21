@@ -49,7 +49,7 @@ Candidats thème (hors six) : `no_causality`, `no_recommendation` — `vague1-re
 2. Confirmer `packet_hash` = empreinte sur l’écran déposé et dans `pilot_review_journal.jsonl` pour cette clé (ligne `complements` du cycle E-15).
 3. Worksheet S5.2 : `python3 scripts/pilot_vague1_corpus_checklists_status.py` (chemins et 7/7 sur corpus déposé) ; recouper chaque `true` avec l’écran — corriger le JSON sur le corpus si besoin (`vague1-revue-checklists-corpus-etat.md`). **Pas** la fixture « tout false » réservée aux tests E-15.
 4. Si besoin d’échange : nouveau cycle `complements` + nouvelle version paquet ; **ne pas** valider sur une empreinte obsolète.
-5. Décision **`validated`** : acteur **validation** / KC (hors `pilot_review_decision.py` journal pilote, qui n’accepte que `complements` et `rejeter`).
+5. Décision **`validated`** : acteur **validation** / KC — enregistrement dans la **revue connaissances** (statut `ck_items.status`, spec `AKB_Module3_Core_Knowledge.md` §8.3), **hors** `pilot_review_decision.py` (journal pilote : `complements` | `rejeter` uniquement).
 6. Après chaque validation KC : revérifier `publishable` et l’absence de régression (`pilot_ipch_readonly_suite.sh`).
 
 ## Dry-run (file vide)
