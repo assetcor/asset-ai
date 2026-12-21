@@ -17,7 +17,7 @@ bash scripts/pilot_vague1_review_step.sh --task-id task-202612151411 --dry-run  
 # append réel (humain) : … --write
 ```
 
-Checklist par défaut : worksheet générique ; brouillon corpus #1 : `vague1-revue-fiche1-checklist-corpus.md` (`notes/pilot_checklist_complements_biens_hors_energie_label_2026-12-15.json`, **tous `false` jusqu’à signature**).
+Checklist : worksheets signées sur corpus — état et chemins : `vague1-revue-checklists-corpus-etat.md` ; fiche #1 : `vague1-revue-fiche1-checklist-corpus.md`.
 
 ## Dry-run des quatre règles (une commande)
 

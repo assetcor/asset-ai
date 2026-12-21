@@ -6,6 +6,9 @@ from pathlib import Path
 
 from asset_ia.contracts import validate
 from asset_ia.product.pilot_e15_operator_snapshot import operator_e15_snapshot
+from asset_ia.product.pilot_vague1_corpus_checklists import (
+    corpus_checklist_status_for_pilot,
+)
 from asset_ia.product.pilot_vague1_next_action import vague1_next_action_from_priorities
 from asset_ia.product.pilot_vague1_operator_snapshot import operator_vague1_snapshot
 
@@ -67,6 +70,7 @@ def operator_dashboard_payload(corpus_root: Path) -> dict:
     phase = playbook["phase"]
     blockers = progress["human_blockers_remaining"]
     vague1_tags = vague1["human_attention"]
+    corpus_chk = corpus_checklist_status_for_pilot(corpus_root)
     e15_next = e15["corpus"]["next_action"]
     vague1_next = vague1_next_action_from_priorities(pri, corpus_root=corpus_root)
     payload = {
@@ -80,6 +84,10 @@ def operator_dashboard_payload(corpus_root: Path) -> dict:
         },
         "vague1": {
             "human_attention": vague1_tags,
+            "corpus_checklists_s52": {
+                "all_present": corpus_chk["all_present"],
+                "all_all_true": corpus_chk["all_all_true"],
+            },
             "review_queue_count": len(pri["review_queue"]),
             "dated_expiry_severity": vague1["dated_expiry"]["severity"],
             "sd_decision_status": vague1["sd_decision"]["status"],

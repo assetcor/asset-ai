@@ -14,7 +14,7 @@ def test_ecarts_e15_code_documents_vague1_and_suite():
     row = next(item for item in data["gaps"] if item["id"] == "E-15")
     code = row["code"]
     assert "vague1" in code
-    assert "1041 pass / 16 skip" in code
+    assert "1049 pass / 16 skip" in code
     assert "journal 6/6" in code
     assert "levée outillage E-15" in code
     assert row["treatment"] == "code_aligne"

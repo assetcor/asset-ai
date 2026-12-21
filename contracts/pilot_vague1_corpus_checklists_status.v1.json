@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pilot_vague1_corpus_checklists_status.v1.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rows", "all_present", "all_all_true"],
+  "properties": {
+    "all_present": { "type": "boolean" },
+    "all_all_true": { "type": "boolean" },
+    "rows": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "order",
+          "canonical_key",
+          "expected_relative_path",
+          "present",
+          "relative_path",
+          "true_count",
+          "false_count",
+          "all_true"
+        ],
+        "properties": {
+          "order": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "canonical_key": { "type": "string" },
+          "expected_relative_path": { "type": ["string", "null"] },
+          "present": { "type": "boolean" },
+          "relative_path": { "type": ["string", "null"] },
+          "true_count": { "type": "integer", "minimum": 0, "maximum": 7 },
+          "false_count": { "type": "integer", "minimum": 0, "maximum": 7 },
+          "all_true": { "type": "boolean" }
+        }
+      }
+    }
+  }
+}

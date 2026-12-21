@@ -8,6 +8,9 @@ import sys
 from pathlib import Path
 
 from asset_ia.errors import AssetError
+from asset_ia.product.pilot_vague1_corpus_checklists import (
+    corpus_checklist_status_payload,
+)
 from asset_ia.product.pilot_vague1_publication_packets import publication_packet_index_payload
 from asset_ia.product.pilot_vague1_publication_preflight import publication_preflight_payload
 
@@ -37,6 +40,8 @@ def main() -> int:
         print(f"{error.code}: {error.cause}", file=sys.stderr)
         return 1
     hashes = {r["canonical_key"]: r["e15_journal_packet_hash"] for r in pkt["six_fiches"]}
+    chk = corpus_checklist_status_payload(root, pkt["six_fiches"])
+    chk_by_key = {r["canonical_key"]: r for r in chk["rows"]}
     lines = [
         "# Brief relecteur — vague 1 (généré, lecture seule)",
         "",
@@ -45,22 +50,30 @@ def main() -> int:
         f"- `dated_expires_on`: {pre.get('dated_expires_on')}",
         f"- Écran : `{pkt['screen_doc']}`",
         "",
-        "| # | Clé | Statut | KC-06 | Guide | Empreinte journal E-15 |",
-        "|---|-----|--------|-------|-------|-------------------------|",
+        "| # | Clé | Statut | KC-06 | Checklist corpus | Guide | Empreinte journal E-15 |",
+        "|---|-----|--------|-------|------------------|-------|-------------------------|",
     ]
     for row in pre["six_fiches"]:
         key = row["canonical_key"]
         guide = _GUIDES.get(key, "—")
         ph = hashes.get(key, "—")
+        cs = chk_by_key.get(key, {})
+        if not cs.get("present"):
+            chk_cell = "absente"
+        elif cs.get("all_true"):
+            chk_cell = "7/7 true"
+        else:
+            chk_cell = f"{cs.get('true_count', 0)}/{cs.get('true_count', 0) + cs.get('false_count', 0)} true"
         lines.append(
             f"| {row['order']} | `{key}` | {row['status']} | "
-            f"{'oui' if row['kc06_ready'] else 'non'} | `{guide}` | `{ph}` |"
+            f"{'oui' if row['kc06_ready'] else 'non'} | {chk_cell} | `{guide}` | `{ph}` |"
         )
     lines.extend(
         [
             "",
-            "Checklist S5.2 complète par fiche ; `validated` = acteur humain KC uniquement.",
-            "Réf. : `docs/produit/vague1-publication-operateur.md`",
+            "Checklist corpus : worksheet S5.2 seulement ; **≠** `validated` KC (humain).",
+            f"- Toutes présentes : **{chk['all_present']}** ; toutes 7/7 true : **{chk['all_all_true']}**",
+            "Réf. : `docs/produit/vague1-revue-checklists-corpus-etat.md`, `vague1-publication-operateur.md`",
         ]
     )
     sys.stdout.write("\n".join(lines) + "\n")

@@ -45,7 +45,9 @@
 | `pilot_vague1_publication_preflight.py` | oui | JSON gates KC ; code 1 si blockers |
 | `pilot_vague1_publication_preflight.sh` | oui | Option `--with-readonly` |
 | `pilot_vague1_publication_packet_index.py` | oui | Empreintes journal E-15 ×6 (relecteur KC) |
-| `pilot_vague1_publication_relector_brief.py` | oui | Table Markdown guides + statuts + empreintes (stdout) |
+| `pilot_vague1_publication_relector_brief.py` | oui | Brief Markdown (~1 min rebuild) : statuts, checklist corpus, empreintes |
+| `pilot_vague1_corpus_checklists_status.py` | oui | Worksheets S5.2 ×6 sans rebuild (`pilot_vague1_corpus_checklists_status.v1.json`) |
+| `pilot_vague1_corpus_checklists_status.sh` | oui | Wrapper du script ci-dessus ; `--markdown` |
 | `pilot_release_check.sh` | oui | Readonly + ecarts + preflight ; `--with-e2e-key` optionnel |
 | `pilot_kc06_coverage.py` | oui | Vague 1 : `kc06_ready` par fiche (`pilot_kc06_coverage.v1.json`) |
 | `pilot_vague1_priorities.py` | oui | File revue vague 1 + contexte E-15/SD (`pilot_vague1_priorities.v1.json`) |

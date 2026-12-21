@@ -19,7 +19,10 @@
           "dated_expiry:past_due",
           "sd_adr_0024:decision_pending",
           "sd_adr_0024:accepted_for_pilot",
-          "e15_journal:pending"
+          "e15_journal:pending",
+          "kc_publication:worksheets_missing",
+          "kc_publication:worksheets_incomplete",
+          "kc_publication:worksheets_s52_complete"
         ]
       }
     }

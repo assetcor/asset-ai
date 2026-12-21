@@ -41,3 +41,23 @@ def test_human_attention_clear():
         )
         == []
     )
+
+
+def test_human_attention_corpus_worksheets_complete():
+    tags = human_attention_tags(
+        dated_expiry={"severity": "ok"},
+        sd_decision={"status": "clear"},
+        e15_outillage={"review_decisions_pending": 0},
+        corpus_checklists={"all_present": True, "all_all_true": True},
+    )
+    assert tags == ["kc_publication:worksheets_s52_complete"]
+
+
+def test_human_attention_corpus_worksheets_missing():
+    tags = human_attention_tags(
+        dated_expiry={"severity": "ok"},
+        sd_decision={"status": "clear"},
+        e15_outillage={"review_decisions_pending": 0},
+        corpus_checklists={"all_present": False, "all_all_true": False},
+    )
+    assert tags == ["kc_publication:worksheets_missing"]

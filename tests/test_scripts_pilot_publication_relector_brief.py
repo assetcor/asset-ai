@@ -43,3 +43,5 @@ def test_relector_brief_on_deposited_corpus():
     assert result.returncode == 0, result.stderr
     assert "Brief relecteur" in result.stdout
     assert "ck.inflation.contribution_to_hicp" in result.stdout
+    assert "Checklist corpus" in result.stdout
+    assert "Toutes présentes" in result.stdout

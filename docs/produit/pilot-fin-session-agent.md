@@ -10,7 +10,8 @@ Outillage pilote + **commit initial `f979caa`** livrés (pytest **1041/16**, `pi
 export PYTHONPATH=src ASSET_IA_CORPUS_ROOT=~/Documents/asset-ia-corpus
 bash scripts/pilot_prochaines_actions.sh
 bash scripts/pilot_ecarts_e15_check.sh
-bash scripts/pilot_vague1_publication_preflight.sh   # avant validated KC
+bash scripts/pilot_release_check.sh
+bash scripts/pilot_vague1_corpus_checklists_status.sh --markdown   # worksheets S5.2 (≠ validated KC)
 ```
 
 ## Instructions qui relancent l’agent utilement

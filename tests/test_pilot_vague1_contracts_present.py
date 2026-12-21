@@ -15,6 +15,7 @@ _EXPECTED = (
     "pilot_vague1_dated_expiry_hint.v1.json",
     "pilot_vague1_sd_decision_hint.v1.json",
     "pilot_vague1_publication_preflight.v1.json",
+    "pilot_vague1_corpus_checklists_status.v1.json",
     "pilot_vague1_publication_packet_index.v1.json",
     "pilot_operator_dashboard.v1.json",
     "pilot_adr_0024_worksheet_template.v1.json",

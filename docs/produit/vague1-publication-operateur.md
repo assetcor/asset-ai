@@ -11,12 +11,15 @@ Lecture seule côté agent : **seul un relecteur humain** pose le statut **`vali
 | Gate E-15 | Journal **6/6**, `review_queue_remaining: 0` | `pilot_e15_post_dated_verify.sh` → phase **clear** |
 | File revue | Vide (replay journal) | `pilot_vague1_priorities.py` |
 | Outillage / tests | `ecarts.json` E-15 **1041/16** | `pilot_release_check.sh`, `pilot_ecarts_e15_check.sh` |
+| Worksheets S5.2 | **6/6** présentes ; **7/7 true** ≠ `validated` KC | `pilot_vague1_corpus_checklists_status.sh` ; détail `vague1-revue-checklists-corpus-etat.md` |
 
 ```bash
 export PYTHONPATH=src ASSET_IA_CORPUS_ROOT=~/Documents/asset-ia-corpus
 bash scripts/pilot_vague1_publication_preflight.sh --with-readonly
 # JSON seul :
 python3 scripts/pilot_vague1_publication_preflight.py | jq '.ready_for_kc_publication_review, .kc_pending_validation_keys'
+python3 scripts/pilot_operator_dashboard.py | python3 -c "import json,sys; print(json.load(sys.stdin)['dashboard_attention'])"
+# attendu post-E-15 : … kc_publication:worksheets_s52_complete (recouper écran avant validated KC)
 ```
 
 ## Ordre suggéré (six fiches)
@@ -44,7 +47,7 @@ Candidats thème (hors six) : `no_causality`, `no_recommendation` — `vague1-re
 
 1. Ouvrir le guide de la ligne (table ci-dessus).
 2. Confirmer `packet_hash` = empreinte sur l’écran déposé et dans `pilot_review_journal.jsonl` pour cette clé (ligne `complements` du cycle E-15).
-3. Remplir une checklist S5.2 complète (tous les axes assumés) — **pas** la fixture « tout false » réservée aux tests E-15.
+3. Worksheet S5.2 : `python3 scripts/pilot_vague1_corpus_checklists_status.py` (chemins et 7/7 sur corpus déposé) ; recouper chaque `true` avec l’écran — corriger le JSON sur le corpus si besoin (`vague1-revue-checklists-corpus-etat.md`). **Pas** la fixture « tout false » réservée aux tests E-15.
 4. Si besoin d’échange : nouveau cycle `complements` + nouvelle version paquet ; **ne pas** valider sur une empreinte obsolète.
 5. Décision **`validated`** : acteur **validation** / KC (hors `pilot_review_decision.py` journal pilote, qui n’accepte que `complements` et `rejeter`).
 6. Après chaque validation KC : revérifier `publishable` et l’absence de régression (`pilot_ipch_readonly_suite.sh`).

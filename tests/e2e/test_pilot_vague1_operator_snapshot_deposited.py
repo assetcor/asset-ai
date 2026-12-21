@@ -58,6 +58,8 @@ def test_vague1_operator_snapshot_deposited(deposited_corpus):
         ["sd_adr_0024:decision_pending"],
         ["sd_adr_0024:accepted_for_pilot"],
     )
+    kc_ws = [t for t in tags if t.startswith("kc_publication:worksheets_")]
+    assert kc_ws == ["kc_publication:worksheets_s52_complete"]
     post_e15 = deposited_post_e15_gate_clear(deposited_corpus)
     if post_e15:
         assert "e15_journal:pending" not in tags

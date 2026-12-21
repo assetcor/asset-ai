@@ -27,6 +27,16 @@ if e15_row.get("item_id"):
 tags = d.get("dashboard_attention") or []
 if tags:
     print("pilot_operator_dashboard: attention " + " ".join(tags), file=sys.stderr)
+s52 = (d.get("vague1") or {}).get("corpus_checklists_s52") or {}
+if s52:
+    print(
+        "pilot_operator_dashboard: corpus_checklists_s52 "
+        + "present="
+        + str(s52.get("all_present"))
+        + " all_true="
+        + str(s52.get("all_all_true")),
+        file=sys.stderr,
+    )
 na = (d.get("vague1") or {}).get("next_action") or {}
 act = na.get("action") or {}
 if act.get("canonical_key"):

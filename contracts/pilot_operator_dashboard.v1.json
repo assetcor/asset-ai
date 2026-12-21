@@ -30,6 +30,7 @@
       "additionalProperties": false,
       "required": [
         "human_attention",
+        "corpus_checklists_s52",
         "review_queue_count",
         "dated_expiry_severity",
         "sd_decision_status",
@@ -38,6 +39,15 @@
       ],
       "properties": {
         "human_attention": { "type": "array", "items": { "type": "string" } },
+        "corpus_checklists_s52": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["all_present", "all_all_true"],
+          "properties": {
+            "all_present": { "type": "boolean" },
+            "all_all_true": { "type": "boolean" }
+          }
+        },
         "review_queue_count": { "type": "integer", "minimum": 0 },
         "dated_expiry_severity": {
           "type": "string",

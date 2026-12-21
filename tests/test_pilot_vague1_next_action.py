@@ -1,5 +1,8 @@
 """Prochaine action vague 1 depuis priorités synthétiques."""
 
+import json
+from pathlib import Path
+
 from asset_ia.product.pilot_vague1_next_action import (
     default_checklist_fixture,
     vague1_next_action_from_priorities,
@@ -33,6 +36,30 @@ def test_default_checklist_fixtures():
     assert default_checklist_fixture(
         "ck.inflation.contribution_to_hicp"
     ).endswith("contribution_worksheet.json")
+
+
+def test_default_checklist_prefers_corpus_worksheet(tmp_path: Path) -> None:
+    rel = "notes/pilot_checklist_complements_classification_break_2026-12-16.json"
+    path = tmp_path / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(
+        json.dumps(
+            {
+                "provenance": True,
+                "qualite_source": True,
+                "coherence": True,
+                "reproductibilite": True,
+                "limites": True,
+                "date_validite": True,
+                "separation_faits": True,
+            }
+        ),
+        encoding="utf-8",
+    )
+    chosen = default_checklist_fixture(
+        "ck.inflation.classification_break", corpus_root=tmp_path
+    )
+    assert chosen == rel
 
 
 def test_next_action_empty_queue():

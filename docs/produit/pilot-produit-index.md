@@ -32,7 +32,8 @@ Lecture opérateur : `scripts/README.md`, index CLI `pilot-e15-cli-index.md`.
 | `scripts/pilot_post_e15_e2e_key.sh` | Sous-ensemble e2e post-E-15 (~5 min) |
 | `scripts/pilot_release_check.sh` | Readonly + ecarts + preflight (avant KC / tag) |
 | `vague1-revue-index.md` + guides `vague1-revue-*.md` | Six fiches et hors file |
-| `vague1-revue-fiche1-checklist-corpus.md` / `vague1-revue-fiche6-checklist-corpus.md` | Worksheets corpus #1 / #6 |
+| `vague1-revue-checklists-corpus-etat.md` | Six worksheets S5.2 (`pilot_vague1_corpus_checklists_status.sh`, contrat `pilot_vague1_corpus_checklists_status.v1.json`) |
+| `vague1-revue-fiche1-checklist-corpus.md` / `vague1-revue-fiche6-checklist-corpus.md` | Détail append #1 / #6 |
 
 ## E-15 outillage
 

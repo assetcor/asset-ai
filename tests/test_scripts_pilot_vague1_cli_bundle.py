@@ -19,6 +19,7 @@ _CLIS = (
     "pilot_vague1_next_action.py",
     "pilot_vague1_sd_decision_worksheet_template.py",
     "pilot_vague1_publication_preflight.py",
+    "pilot_vague1_corpus_checklists_status.py",
 )
 
 

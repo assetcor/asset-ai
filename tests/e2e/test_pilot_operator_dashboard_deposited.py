@@ -53,6 +53,14 @@ def test_operator_dashboard_deposited(deposited_corpus):
     if post_e15:
         assert payload["review_queue_head"]["aligned"] is False
         assert payload["vague1"]["next_action"]["action"] is None
+        assert (
+            "kc_publication:worksheets_s52_complete"
+            in payload["dashboard_attention"]
+        )
+        assert payload["vague1"]["corpus_checklists_s52"] == {
+            "all_present": True,
+            "all_all_true": True,
+        }
     else:
         assert payload["review_queue_head"]["aligned"] is True
         assert (
@@ -78,5 +86,6 @@ def test_operator_dashboard_shell(deposited_corpus):
     )
     assert result.returncode == 0, result.stderr
     assert "pilot_operator_dashboard: OK" in result.stdout
+    assert "corpus_checklists_s52 present=True" in result.stderr
     post_e15 = deposited_post_e15_gate_clear(deposited_corpus)
     assert f"phase={'clear' if post_e15 else 'review_decision'}" in result.stderr

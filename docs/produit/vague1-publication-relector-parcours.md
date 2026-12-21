@@ -25,7 +25,7 @@ Hub : `pilot-handoff-publication-kc.md`, détail `vague1-publication-operateur.m
 
 Après **chaque** `validated` KC : `bash scripts/pilot_ipch_readonly_suite.sh`.
 
-Checklist champs : `pilot-checklist-s52-fr.md`.
+Checklist champs : `pilot-checklist-s52-fr.md`. Worksheets déposées : `vague1-revue-checklists-corpus-etat.md` (colonne dans `pilot_vague1_publication_relector_brief.py`).
 
 ## Fiche datée (hors six)
 

@@ -5,8 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 
 from asset_ia.contracts import validate
-from asset_ia.product.pilot_adr_0024_corpus_worksheet import (
-    contribution_checklist_relative_path,
+from asset_ia.product.pilot_vague1_corpus_checklists import (
+    signed_checklist_relative_path,
 )
 from asset_ia.product.pilot_vague1_priorities import CONTRIBUTION_KEY, vague1_priorities_payload
 
@@ -32,11 +32,11 @@ _REVIEW_GUIDES: dict[str, str] = {
 def default_checklist_fixture(
     canonical_key: str, *, corpus_root: Path | None = None
 ) -> str:
+    if corpus_root is not None:
+        signed = signed_checklist_relative_path(corpus_root, canonical_key)
+        if signed is not None:
+            return signed
     if canonical_key == CONTRIBUTION_KEY:
-        if corpus_root is not None:
-            signed = contribution_checklist_relative_path(corpus_root)
-            if signed is not None:
-                return signed
         return _CONTRIBUTION_CHECKLIST
     if canonical_key == "ck.inflation.hicp_euro_area":
         return _DEFINITION_CHECKLIST

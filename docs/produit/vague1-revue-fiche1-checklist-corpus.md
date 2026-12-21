@@ -1,12 +1,12 @@
-# Fiche #1 — checklist sur corpus (brouillon)
+# Fiche #1 — checklist sur corpus
 
-Fichier cible (à cocher après revue écran) :
+Fichier :
 
 `$ASSET_IA_CORPUS_ROOT/notes/pilot_checklist_complements_biens_hors_energie_label_2026-12-15.json`
 
-Tant que tous les champs S5.2 restent `false`, **ne pas** `--write` sur `review_step`.
+État déposé : voir `vague1-revue-checklists-corpus-etat.md` (relecteur : vérifier les `true` sur l’écran 17/12 avant `validated` KC).
 
-Append quand signé :
+Journal E-15 déjà **`clear`** : append `complements` ci-dessous = workflow historique uniquement si file rouverte :
 
 ```bash
 bash scripts/pilot_vague1_review_step.sh \

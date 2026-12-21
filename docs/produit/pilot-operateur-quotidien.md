@@ -19,19 +19,20 @@ bash scripts/pilot_e15_verify_outillage.sh
 ## Avant campagne `validated` KC (post-E-15)
 
 ```bash
-bash scripts/pilot_vague1_publication_preflight.sh --with-readonly
+bash scripts/pilot_release_check.sh
+python3 scripts/pilot_vague1_corpus_checklists_status.py --markdown
 ```
 
-Guide : `vague1-publication-operateur.md`.
+Guide : `vague1-publication-operateur.md` ; brief complet (~1 min) : `pilot_vague1_publication_relector_brief.py`.
 
 ## Avant tag / release
 
 ```bash
-bash scripts/pilot_pytest_quick.sh    # ~1040/16 ; ignorer six dry-run e2e
+bash scripts/pilot_pytest_quick.sh    # ~1049/16 (mesure 21/12/2026) ; sans six dry-run e2e
 bash scripts/pilot_pytest_full.sh     # ~1041/16 (~25–40 min)
 ```
 
-Logs : `.pytest-quick-last.log`, `.pytest-full-last.log` (ne pas enchaîner `| tail` seul). e2e : `pilot-pytest-e2e-lents.md`. Collecte : **1048** tests (`pytest --collect-only -q`).
+Logs : `.pytest-quick-last.log`, `.pytest-full-last.log` (ne pas enchaîner `| tail` seul). e2e : `pilot-pytest-e2e-lents.md`. Collecte : **1068** tests (`pytest --collect-only -q`, 21/12/2026). **Une** suite pytest à la fois sur le corpus (quick + e2e en parallèle ≈ progression bloquée ~6 %).
 
 Tableau détaillé : **`pilot-prochaines-actions-humaines.md`**.
 

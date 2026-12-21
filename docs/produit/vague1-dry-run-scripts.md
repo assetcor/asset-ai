@@ -30,7 +30,7 @@ bash scripts/pilot_vague1_metier_dry_run.sh --prefix 2026121514                 
 bash scripts/pilot_vague1_six_dry_run.sh --prefix 2026121514                     # les six
 ```
 
-Checklists par défaut : worksheet **générique** (règles), **définition**, **contribution** (`pilot_vague1_next_action.py`).
+Checklists par défaut : si présente sur corpus, worksheet signée dans `notes/` (`pilot_vague1_corpus_checklists.py`) ; sinon fixture **générique** / **définition** / **contribution** (`pilot_vague1_next_action.py`).
 
 ## Distinction E-15
 
@@ -42,6 +42,7 @@ Journal réel : `pilot_vague1_review_step.sh --write` ou append manuel — **hum
 
 ```bash
 bash scripts/pilot_vague1_readonly_suite.sh
+bash scripts/pilot_vague1_corpus_checklists_status.sh --markdown
 bash scripts/pilot_vague1_readonly_suite.sh --with-six-dry-run --prefix 2026121514
 ```
 
