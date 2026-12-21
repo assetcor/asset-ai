@@ -39,4 +39,4 @@ Checklist champs : `pilot-checklist-s52-fr.md`. Worksheets déposées : `vague1-
 
 ## Pytest / ecarts (référence)
 
-`ecarts.json` E-15 : **1041/16** full (mesure 18/12/2026). Relancer `pilot_pytest_full.sh` après changement de tests.
+`ecarts.json` E-15 : **1049/16** quick (21/12/2026). Relancer `pilot_pytest_quick.sh` / `pilot_pytest_full.sh` après changement de tests.

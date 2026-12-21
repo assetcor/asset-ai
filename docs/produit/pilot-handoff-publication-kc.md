@@ -10,7 +10,7 @@ bash scripts/pilot_release_check.sh
 # optionnel ~5 min : bash scripts/pilot_release_check.sh --with-e2e-key
 ```
 
-Attendu : `ready_for_kc_publication_review: true`, empreintes ×6 **complete**, ecarts **1041/16**, `publishable` false.
+Attendu : `ready_for_kc_publication_review: true`, empreintes ×6 **complete**, ecarts **1049/16** (quick, 21/12), `publishable` false.
 
 ## Campagne relecture
 
