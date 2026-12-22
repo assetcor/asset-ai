@@ -53,6 +53,8 @@ Candidats thème (hors six) : `no_causality`, `no_recommendation` — `vague1-re
 5. Décision **`validated`** : acteur **validation** / KC — journal dédié **`notes/pilot_kc_validation_journal.jsonl`** (ADR-0025 option A), **hors** `pilot_review_decision.py` (E-15 : `complements` | `rejeter` seulement). Dry-run puis append : `pilot_kc_validation_decision.py` + `pilot_kc_validation_journal_append.py` (procédure complète dans l’ADR-0025).
 6. Après chaque validation KC : revérifier `publishable` et l’absence de régression (`pilot_ipch_readonly_suite.sh`).
 
+**Ordre KC (dépendances)** : valider **`ck.inflation.hicp_euro_area`** (fiche **5** du tableau) **avant** **`ck.inflation.contribution_to_hicp`** (fiche **3**) ; sinon `dépendance non résolue`. Les quatre règles (#1, #2, #4, #6) n’ont pas de dépendance entre elles dans le lot six.
+
 ## Dry-run (file vide)
 
 Quand `review_queue_remaining == 0`, les scripts batch sortent en OK sans rejouer les dry-run :

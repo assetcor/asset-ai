@@ -25,6 +25,8 @@ Lecture opérateur : `scripts/README.md`, index CLI `pilot-e15-cli-index.md`.
 | `vague1-publication-operateur.md` | Après E-15 : ordre et contrôles avant `validated` KC |
 | `pilot-premier-commit-git.md` | Premier commit du dépôt (hors corpus) sur ordre humain |
 | `scripts/pilot_vague1_publication_preflight.sh` | Gates avant campagne `validated` KC (JSON + exit code) |
+| `scripts/pilot_kc_validation_decision.py` | Message `valider` → journal `pilot_kc_validation_journal.jsonl` (ADR-0025) |
+| `scripts/pilot_kc_validation_journal_append.py` | Append validation KC sur corpus (`--dry-run` d’abord) |
 | `scripts/pilot_vague1_publication_packet_index.py` | Empreintes journal E-15 ×6 vs écran déposé |
 | `scripts/pilot_vague1_publication_relector_brief.py` | Brief Markdown campagne relecteur KC |
 | `vague1-publication-relector-parcours.md` | Parcours 1→6 + datée (empreintes écran 17/12) |

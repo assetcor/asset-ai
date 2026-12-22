@@ -21,6 +21,7 @@ fi
   "${ROOT}/tests/e2e/test_pilot_vague1_operator_snapshot_deposited.py" \
   "${ROOT}/tests/e2e/test_pilot_e15_gate_checks_bundle_deposited.py" \
   "${ROOT}/tests/test_pilot_e15_progress_journal_replay.py" \
-  "${ROOT}/tests/e2e/test_pilot_vague1_publication_packet_index_deposited.py"
+  "${ROOT}/tests/e2e/test_pilot_vague1_publication_packet_index_deposited.py" \
+  "${ROOT}/tests/e2e/test_pilot_kc_validation_decision_deposited.py"
 
 echo "pilot_post_e15_e2e_key: OK"
