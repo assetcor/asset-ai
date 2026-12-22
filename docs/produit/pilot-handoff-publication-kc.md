@@ -19,7 +19,7 @@ Attendu : `ready_for_kc_publication_review: true`, empreintes ×6 **complete**, 
 3. Fiche datée `ck.inflation.ea_energy_aat_neig_services_2025_2026` : règle **`vague1-revue-dated.md`** (hors journal E-15).
 4. SD ADR-0024 : option A documentée ; 2 `transcription_gaps` stables sur **contribution** — décision avant ou pendant revue.
 5. Après chaque `validated` KC : `bash scripts/pilot_ipch_readonly_suite.sh`.
-6. **Blocage outillage** : persistance `valider` sur corpus déposé — voir **ADR-0025** (proposé, 22/12) ; jusqu’à acceptation, relecture + worksheets suffisent côté dépôt mais `kc_validated_count` ne bouge pas.
+6. **Validation KC** : **ADR-0025 option A** — `pilot_kc_validation_decision.py` puis `pilot_kc_validation_journal_append.py` (dry-run d’abord) ; fichier corpus `notes/pilot_kc_validation_journal.jsonl`.
 
 ## Hors scope agent (sauf ordre explicite)
 

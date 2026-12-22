@@ -271,11 +271,6 @@ def build_pilot_candidates(
     candidates = sorted(
         key for key, item in knowledge.items.items() if item["status"] == "candidate"
     )
-    validated = [
-        key for key, item in knowledge.items.items() if item["status"] == "validated"
-    ]
-    if validated:
-        raise AssetError(PRECONDITION_FAILED, "une fiche a été validée")
     served = unvalidated_served(knowledge)
     calculation = rerun_while_in_review(governance, knowledge)
     notes = _review_notes(calculation)
@@ -313,16 +308,24 @@ def build_pilot_candidates(
             journal_path(Path(corpus_root)),
             review_digests=pre_replay_digests,
         )
+        from asset_ia.product.pilot_kc_validation_journal import (
+            journal_path as kc_validation_journal_path,
+            replay_pilot_kc_validation_journal,
+        )
+
+        replay_pilot_kc_validation_journal(
+            knowledge,
+            kc_validation_journal_path(Path(corpus_root)),
+            review_digests=pre_replay_digests,
+        )
         for row in coverage:
             row["status"] = knowledge.items[row["canonical_key"]]["status"]
         candidates = sorted(
             key for key, item in knowledge.items.items() if item["status"] == "candidate"
         )
-        validated = [
-            key for key, item in knowledge.items.items() if item["status"] == "validated"
-        ]
-        if validated:
-            raise AssetError(PRECONDITION_FAILED, "une fiche a été validée")
+    fiches_validated = sorted(
+        key for key, item in knowledge.items.items() if item["status"] == "validated"
+    )
     in_review = sorted(
         key
         for key, item in knowledge.items.items()
@@ -352,7 +355,7 @@ def build_pilot_candidates(
         "dated_documents_linked": len(dated),
         "snapshots_linked": len(restored),
         "documents_linked": len(documents),
-        "fiches_validated": [],
+        "fiches_validated": fiches_validated,
         "review_html": review_html,
         "served_as_validated": served,
         "calculation": calculation,
@@ -565,6 +568,115 @@ def pilot_review_decision_from_corpus(
         decision=decision,
         checklist=checklist,
     )
+
+
+def pilot_kc_validation_apply(
+    knowledge,
+    item_id: str,
+    *,
+    checklist: dict,
+    packet_hash: str,
+    actor: str = "validation",
+) -> None:
+    """Pose `validated` sur empreinte écran déposée (ADR-0025), y compris post-complements E-15."""
+    from asset_ia.akb.knowledge.vocab import CHECKLIST_KEYS
+
+    if not RELEASE_PINS or not SCREEN_DIGESTS:
+        raise AssetError(PRECONDITION_FAILED, "validation KC écran réservée au pilote déposé")
+    screen = SCREEN_DIGESTS.get(item_id)
+    if screen is None or packet_hash != screen:
+        raise AssetError(PRECONDITION_FAILED, "empreinte différente de l'écran déposé")
+    if not all(checklist.get(key) is True for key in CHECKLIST_KEYS):
+        raise AssetError(PRECONDITION_FAILED, "checklist incomplète pour valider")
+    item_status = knowledge.items[item_id]["status"]
+    if item_status == "validated":
+        return
+    if item_status == "candidate":
+        knowledge.submit_review(
+            item_id,
+            actor="investigation",
+            reviewer="validation",
+        )
+    elif item_status != "under_review":
+        raise AssetError(PRECONDITION_FAILED, "fiche hors candidate pour validation KC")
+    live = knowledge._current_packet_hash(item_id)
+    if live == packet_hash:
+        knowledge.decide_review(
+            item_id,
+            actor=actor,
+            decision="valider",
+            checklist=checklist,
+            packet_hash=packet_hash,
+        )
+        return
+    original = knowledge._current_packet_hash
+
+    def pinned_current(iid: str) -> str:
+        if iid == item_id:
+            return packet_hash
+        return original(iid)
+
+    knowledge._current_packet_hash = pinned_current  # type: ignore[method-assign]
+    try:
+        knowledge.decide_review(
+            item_id,
+            actor=actor,
+            decision="valider",
+            checklist=checklist,
+            packet_hash=packet_hash,
+        )
+    finally:
+        knowledge._current_packet_hash = original  # type: ignore[method-assign]
+
+
+def pilot_kc_validation_decision_from_corpus(
+    corpus_root: Path,
+    *,
+    item_id: str,
+    task_id: str,
+    checklist: dict,
+) -> dict:
+    from asset_ia.akb.knowledge.vocab import CHECKLIST_KEYS
+    from asset_ia.clock import iso_utc
+    from asset_ia.contracts import validate
+    from asset_ia.ids import new_object_id
+    from asset_ia.messages import accept, build_message
+
+    validate("pilot_review_checklist.v1.json", checklist)
+    if not all(checklist.get(key) is True for key in CHECKLIST_KEYS):
+        raise AssetError(PRECONDITION_FAILED, "checklist incomplète pour valider")
+    if item_id not in SCREEN_DIGESTS:
+        raise AssetError(PRECONDITION_FAILED, "fiche hors écran déposé vague 1")
+    status = build_pilot_candidates(pilot_governance(), corpus_root=corpus_root)
+    knowledge = status["knowledge"]
+    if item_id not in knowledge.items:
+        raise AssetError(PRECONDITION_FAILED, "fiche absente du registre")
+    item_status = knowledge.items[item_id]["status"]
+    if item_status == "validated":
+        raise AssetError(PRECONDITION_FAILED, "fiche déjà validée KC")
+    if item_status not in {"candidate", "under_review"}:
+        raise AssetError(PRECONDITION_FAILED, "fiche hors candidate pour validation KC")
+    screen = SCREEN_DIGESTS[item_id]
+    payload = pilot_review_decision_payload(
+        knowledge,
+        item_id,
+        decision="valider",
+        checklist=checklist,
+        require_screen_digest=False,
+    )
+    payload["packet_hash"] = screen
+    validate("knowledge_review_decision.v1.json", payload)
+    now = knowledge.governance.clock.now()
+    message = build_message(
+        message_type="knowledge.review.decision",
+        message_id=new_object_id("msg-", now=now),
+        task_id=task_id,
+        sent_at=iso_utc(now),
+        sender="validation",
+        payload=payload,
+    )
+    accept(message)
+    return message
 
 
 def pilot_review_decision_message(
