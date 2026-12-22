@@ -25,6 +25,8 @@ Hub : `pilot-handoff-publication-kc.md`, détail `vague1-publication-operateur.m
 
 Après **chaque** `validated` KC : `bash scripts/pilot_ipch_readonly_suite.sh`.
 
+Validation KC (append corpus) : `bash scripts/pilot_kc_validation_step.sh --item-id <clé> --task-id <task-…>` puis `--write` (ADR-0025).
+
 Checklist champs : `pilot-checklist-s52-fr.md`. Worksheets déposées : `vague1-revue-checklists-corpus-etat.md` (colonne dans `pilot_vague1_publication_relector_brief.py`).
 
 ## Fiche datée (hors six)
