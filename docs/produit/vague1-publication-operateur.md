@@ -10,6 +10,7 @@ Lecture seule côté agent : **seul un relecteur humain** pose le statut **`vali
 | Paramètre daté | `expires_on` **2027-01-19**, source 17/12 | `dated_parametre_ipch.json`, `pilot_vague1_dated_expiry_hint.py` |
 | Gate E-15 | Journal **6/6**, `review_queue_remaining: 0` | `pilot_e15_post_dated_verify.sh` → phase **clear** |
 | File revue | Vide (replay journal) | `pilot_vague1_priorities.py` |
+| Statut rebuild | Six fiches **`candidate`** (journal `complements` rejoué) ; **≠** `validated` KC | `pilot_vague1_publication_preflight.py` → `six_fiches[].status` ; `kc_validated_count` reste **0** (ADR-0022) |
 | Outillage / tests | `ecarts.json` E-15 **1049/16** quick (21/12) | `pilot_release_check.sh`, `pilot_ecarts_e15_check.sh` |
 | Worksheets S5.2 | **6/6** présentes ; **7/7 true** ≠ `validated` KC | `pilot_vague1_corpus_checklists_status.sh` ; détail `vague1-revue-checklists-corpus-etat.md` |
 
@@ -49,7 +50,7 @@ Candidats thème (hors six) : `no_causality`, `no_recommendation` — `vague1-re
 2. Confirmer `packet_hash` = empreinte sur l’écran déposé et dans `pilot_review_journal.jsonl` pour cette clé (ligne `complements` du cycle E-15).
 3. Worksheet S5.2 : `python3 scripts/pilot_vague1_corpus_checklists_status.py` (chemins et 7/7 sur corpus déposé) ; recouper chaque `true` avec l’écran — corriger le JSON sur le corpus si besoin (`vague1-revue-checklists-corpus-etat.md`). **Pas** la fixture « tout false » réservée aux tests E-15.
 4. Si besoin d’échange : nouveau cycle `complements` + nouvelle version paquet ; **ne pas** valider sur une empreinte obsolète.
-5. Décision **`validated`** : acteur **validation** / KC — enregistrement dans la **revue connaissances** (statut `ck_items.status`, spec `AKB_Module3_Core_Knowledge.md` §8.3), **hors** `pilot_review_decision.py` (journal pilote : `complements` | `rejeter` uniquement).
+5. Décision **`validated`** : acteur **validation** / KC — enregistrement dans la **revue connaissances** (statut `ck_items.status`, spec `AKB_Module3_Core_Knowledge.md` §8.3), **hors** `pilot_review_decision.py` (journal pilote : `complements` | `rejeter` uniquement). Tant qu’**ADR-0025** n’est pas accepté, aucun outillage corpus ne persiste `valider` — `kc_validated_count` reste 0 au preflight ([`docs/decisions/ADR-0025-kc-validation-pilote-depose.md`](../decisions/ADR-0025-kc-validation-pilote-depose.md)).
 6. Après chaque validation KC : revérifier `publishable` et l’absence de régression (`pilot_ipch_readonly_suite.sh`).
 
 ## Dry-run (file vide)

@@ -1,6 +1,6 @@
 # Vague 1 — revue des règles d’affichage (#1, #2, #4, #6)
 
-Brouillon opérateur ; **aucune** décision posée. KC-06 **atteint** sur le dépôt pour ces fiches `under_review`. Checklist de départ : `tests/fixtures/pilot_checklist_complements_generic_worksheet.json` (à remplir).
+Brouillon opérateur ; **aucune** décision posée. KC-06 **atteint** sur le dépôt. Post-E-15 (gate **clear**) : statut rebuild **`candidate`** pour les quatre règles ci-dessous ; worksheets signées sur corpus (`vague1-revue-checklists-corpus-etat.md`). Checklist générique tests : `tests/fixtures/pilot_checklist_complements_generic_worksheet.json`.
 
 | # | Clé | À relire sur l’écran |
 |---|-----|----------------------|

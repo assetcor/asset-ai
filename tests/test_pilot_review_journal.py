@@ -84,6 +84,41 @@ def test_replay_journal_rejeter_leaves_fewer_under_review(tmp_path: Path):
         pilot.SCREEN_DIGESTS = screens
 
 
+def test_build_syncs_coverage_status_after_journal_replay(tmp_path: Path):
+    pilot, original, pins, snapshots, documents, screens = _pilot_fixture(tmp_path)
+    governance = Governance(Clock(datetime(2026, 11, 25, 9, 0, tzinfo=timezone.utc)))
+    try:
+        status = build_pilot_candidates(governance, corpus_root=tmp_path)
+        pilot.SCREEN_DIGESTS = dict(status["review_digests"])
+        key = "ck.inflation.contribution_to_hicp"
+        message = pilot_review_decision_message(
+            status["knowledge"],
+            task_id="task-202611250906",
+            canonical_key=key,
+            decision="complements",
+            checklist={name: True for name in CHECKLIST_KEYS},
+        )
+        append_journal_entry(
+            tmp_path,
+            message,
+            recorded_at="2026-11-25T09:06:00Z",
+        )
+        rebuilt = build_pilot_candidates(
+            Governance(Clock(datetime(2026, 11, 25, 9, 0, tzinfo=timezone.utc))),
+            corpus_root=tmp_path,
+        )
+        assert rebuilt["knowledge"].items[key]["status"] == "candidate"
+        row = next(r for r in rebuilt["coverage"] if r["canonical_key"] == key)
+        assert row["status"] == "candidate"
+        assert key not in rebuilt["in_review"]
+    finally:
+        pilot.DIFFERENTIAL = original
+        pilot.RELEASE_PINS = pins
+        pilot.SNAPSHOT_PINS = snapshots
+        pilot.DOCUMENT_PINS = documents
+        pilot.SCREEN_DIGESTS = screens
+
+
 def test_build_replays_journal_on_second_rebuild(tmp_path: Path):
     pilot, original, pins, snapshots, documents, screens = _pilot_fixture(tmp_path)
     governance = Governance(Clock(datetime(2026, 11, 25, 9, 0, tzinfo=timezone.utc)))

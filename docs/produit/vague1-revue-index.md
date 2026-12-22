@@ -1,6 +1,6 @@
 # Vague 1 — index des revues (six fiches)
 
-Lecture seule. Ordre = file pilote `under_review` (`pilot_vague1_priorities.py`). **Aucune** `validated` par l’agent.
+Lecture seule. Ordre file pilote : `pilot_vague1_priorities.py` (vide post-E-15) ; campagne publication KC : ordre des six fiches dans `vague1-publication-operateur.md` / `pilot_vague1_publication_relector_brief.py`. **Aucune** `validated` par l’agent.
 
 | # | Clé | Type | Guide / focus |
 |---|-----|------|----------------|

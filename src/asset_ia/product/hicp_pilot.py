@@ -313,6 +313,16 @@ def build_pilot_candidates(
             journal_path(Path(corpus_root)),
             review_digests=pre_replay_digests,
         )
+        for row in coverage:
+            row["status"] = knowledge.items[row["canonical_key"]]["status"]
+        candidates = sorted(
+            key for key, item in knowledge.items.items() if item["status"] == "candidate"
+        )
+        validated = [
+            key for key, item in knowledge.items.items() if item["status"] == "validated"
+        ]
+        if validated:
+            raise AssetError(PRECONDITION_FAILED, "une fiche a été validée")
     in_review = sorted(
         key
         for key, item in knowledge.items.items()
