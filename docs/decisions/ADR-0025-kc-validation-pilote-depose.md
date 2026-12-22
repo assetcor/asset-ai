@@ -42,7 +42,12 @@ Après rejeu journal `complements`, le paquet courant peut **différer** de l’
 
 ```bash
 export PYTHONPATH=src ASSET_IA_CORPUS_ROOT=~/Documents/asset-ia-corpus
-# worksheet 7/7 sur corpus pour la clé
+# raccourci (worksheet corpus auto) :
+bash scripts/pilot_kc_validation_step.sh \
+  --item-id ck.inflation.biens_hors_energie_label \
+  --task-id task-YYYYMMDDhhmm
+# puis --write après dry-run OK
+# ou manuellement :
 python3 scripts/pilot_kc_validation_decision.py \
   --item-id ck.inflation.biens_hors_energie_label \
   --task-id task-YYYYMMDDhhmm \

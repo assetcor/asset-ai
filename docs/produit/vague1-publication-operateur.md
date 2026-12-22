@@ -50,7 +50,7 @@ Candidats thème (hors six) : `no_causality`, `no_recommendation` — `vague1-re
 2. Confirmer `packet_hash` = empreinte sur l’écran déposé et dans `pilot_review_journal.jsonl` pour cette clé (ligne `complements` du cycle E-15).
 3. Worksheet S5.2 : `python3 scripts/pilot_vague1_corpus_checklists_status.py` (chemins et 7/7 sur corpus déposé) ; recouper chaque `true` avec l’écran — corriger le JSON sur le corpus si besoin (`vague1-revue-checklists-corpus-etat.md`). **Pas** la fixture « tout false » réservée aux tests E-15.
 4. Si besoin d’échange : nouveau cycle `complements` + nouvelle version paquet ; **ne pas** valider sur une empreinte obsolète.
-5. Décision **`validated`** : acteur **validation** / KC — journal dédié **`notes/pilot_kc_validation_journal.jsonl`** (ADR-0025 option A), **hors** `pilot_review_decision.py` (E-15 : `complements` | `rejeter` seulement). Dry-run puis append : `pilot_kc_validation_decision.py` + `pilot_kc_validation_journal_append.py` (procédure complète dans l’ADR-0025).
+5. Décision **`validated`** : acteur **validation** / KC — journal dédié **`notes/pilot_kc_validation_journal.jsonl`** (ADR-0025 option A), **hors** `pilot_review_decision.py` (E-15 : `complements` | `rejeter` seulement). Raccourci : `bash scripts/pilot_kc_validation_step.sh --item-id <clé> --task-id <task-…>` puis `--write` ; ou CLI séparées (ADR-0025).
 6. Après chaque validation KC : revérifier `publishable` et l’absence de régression (`pilot_ipch_readonly_suite.sh`).
 
 **Ordre KC (dépendances)** : valider **`ck.inflation.hicp_euro_area`** (fiche **5** du tableau) **avant** **`ck.inflation.contribution_to_hicp`** (fiche **3**) ; sinon `dépendance non résolue`. Les quatre règles (#1, #2, #4, #6) n’ont pas de dépendance entre elles dans le lot six.

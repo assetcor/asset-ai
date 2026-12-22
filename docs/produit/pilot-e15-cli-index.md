@@ -48,6 +48,7 @@
 | `pilot_vague1_publication_relector_brief.py` | oui | Brief Markdown (~1 min rebuild) : statuts, checklist corpus, empreintes |
 | `pilot_kc_validation_decision.py` | oui | Message `valider` KC (journal séparé, ADR-0025) ; checklist 7/7 |
 | `pilot_kc_validation_journal_append.py` | oui | Append `notes/pilot_kc_validation_journal.jsonl` ; `--dry-run` d’abord |
+| `pilot_kc_validation_step.sh` | oui | Une fiche : decision `valider` + append KC (`--write` pour corpus) |
 | `pilot_vague1_corpus_checklists_status.py` | oui | Worksheets S5.2 ×6 sans rebuild (`pilot_vague1_corpus_checklists_status.v1.json`) |
 | `pilot_vague1_corpus_checklists_status.sh` | oui | Wrapper du script ci-dessus ; `--markdown` |
 | `pilot_release_check.sh` | oui | Readonly + ecarts + preflight ; `--with-e2e-key` optionnel |
