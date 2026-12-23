@@ -11,7 +11,10 @@ import pytest
 
 from asset_ia.product.hicp_pilot import SCREEN_PATH
 
+from asset_ia.product.pilot_vague1_publication_preflight import VAGUE1_PUBLICATION_SIX_KEYS
+
 from tests.e2e.pilot_deposited_helpers import deposited_post_e15_gate_clear
+from tests.e2e.test_pilot_kc_validation_decision_deposited import _candidate_key_for_kc_dry_run
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = REPO_ROOT / "scripts" / "pilot_kc_validation_step.sh"
@@ -35,12 +38,13 @@ def test_kc_validation_step_dry_run_fiche1(deposited_corpus):
         "PYTHONPATH": str(REPO_ROOT / "src"),
         "ASSET_IA_CORPUS_ROOT": str(deposited_corpus),
     }
+    item_id = _candidate_key_for_kc_dry_run(deposited_corpus)
     result = subprocess.run(
         [
             "bash",
             str(SCRIPT),
             "--item-id",
-            "ck.inflation.biens_hors_energie_label",
+            item_id,
             "--task-id",
             "task-202612221600",
         ],

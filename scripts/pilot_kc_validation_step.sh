@@ -77,8 +77,13 @@ if [[ "${DRY_RUN}" -eq 1 ]]; then
 fi
 
 python3 "${ROOT}/scripts/pilot_kc_validation_journal_append.py" --message "${TMP}"
-python3 "${ROOT}/scripts/pilot_vague1_publication_preflight.py" | python3 -c "
+if ! python3 "${ROOT}/scripts/pilot_vague1_publication_preflight.py" >"${TMP}.preflight.json"; then
+  echo "preflight échoué après append KC" >&2
+  cat "${TMP}.preflight.json" >&2 || true
+  exit 1
+fi
+python3 -c "
 import json, sys
-p = json.load(sys.stdin)
+p = json.load(open(sys.argv[1], encoding='utf-8'))
 print('kc_validated_count', p['kc_validated_count'])
-"
+" "${TMP}.preflight.json"

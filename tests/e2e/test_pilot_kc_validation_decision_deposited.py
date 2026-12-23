@@ -18,7 +18,7 @@ from tests.e2e.pilot_deposited_helpers import deposited_post_e15_gate_clear
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DECISION = REPO_ROOT / "scripts" / "pilot_kc_validation_decision.py"
 APPEND = REPO_ROOT / "scripts" / "pilot_kc_validation_journal_append.py"
-FICHE1 = "ck.inflation.biens_hors_energie_label"
+from asset_ia.product.pilot_vague1_publication_preflight import VAGUE1_PUBLICATION_SIX_KEYS
 
 
 @pytest.fixture()
@@ -31,10 +31,22 @@ def deposited_corpus():
     return root
 
 
+def _candidate_key_for_kc_dry_run(corpus_root):
+    from asset_ia.product.pilot_vague1_publication_preflight import publication_preflight_payload
+
+    pre = publication_preflight_payload(corpus_root)
+    for key in VAGUE1_PUBLICATION_SIX_KEYS:
+        row = next(r for r in pre["six_fiches"] if r["canonical_key"] == key)
+        if row["status"] != "validated":
+            return key
+    pytest.skip("toutes les fiches publication sont déjà validées KC")
+
+
 def test_kc_validation_decision_and_append_dry_run_fiche1(deposited_corpus, tmp_path: Path):
     if not deposited_post_e15_gate_clear(deposited_corpus):
         pytest.skip("corpus pas en état post-E-15 gate clear")
-    rel = signed_checklist_relative_path(deposited_corpus, FICHE1)
+    item_id = _candidate_key_for_kc_dry_run(deposited_corpus)
+    rel = signed_checklist_relative_path(deposited_corpus, item_id)
     assert rel is not None
     env = {
         **os.environ,
@@ -47,7 +59,7 @@ def test_kc_validation_decision_and_append_dry_run_fiche1(deposited_corpus, tmp_
             sys.executable,
             str(DECISION),
             "--item-id",
-            FICHE1,
+            item_id,
             "--task-id",
             "task-202612221600",
             "--checklist",

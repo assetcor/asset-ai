@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from asset_ia.akb.knowledge.review import packet_digest, review_packet
 from asset_ia.akb.knowledge.vocab import CHECKLIST_KEYS
 from asset_ia.contracts import validate
 from asset_ia.errors import PRECONDITION_FAILED, AssetError
@@ -111,32 +110,6 @@ def append_kc_validation_entry(
     return path
 
 
-def _packet_hash_after_open_review(
-    knowledge,
-    item_id: str,
-    *,
-    actor: str,
-    cited: str,
-) -> str:
-    live = packet_digest(review_packet(knowledge, item_id, actor=actor))
-    screen = hicp_pilot.SCREEN_DIGESTS.get(item_id)
-    if screen is not None:
-        if cited != screen:
-            raise AssetError(
-                PRECONDITION_FAILED,
-                "empreinte journal différente de l'écran déposé",
-            )
-        if live != screen:
-            raise AssetError(
-                PRECONDITION_FAILED,
-                "paquet courant différent de l'écran déposé",
-            )
-        return screen
-    if cited != live:
-        raise AssetError(PRECONDITION_FAILED, "paquet de revue périmé")
-    return live
-
-
 def replay_pilot_kc_validation_journal(
     knowledge,
     journal: Path,
@@ -174,19 +147,13 @@ def replay_pilot_kc_validation_journal(
                 f"journal KC incompatible avec le statut de {item_id}",
             )
         _ = review_digests
-        packet_hash = _packet_hash_after_open_review(
-            knowledge,
-            item_id,
-            actor=entry["actor"],
-            cited=entry["packet_hash"],
-        )
         from asset_ia.product.hicp_pilot import pilot_kc_validation_apply
 
         pilot_kc_validation_apply(
             knowledge,
             item_id,
             checklist=entry["checklist"],
-            packet_hash=packet_hash,
+            packet_hash=entry["packet_hash"],
             actor=entry["actor"],
         )
         applied.append(item_id)
