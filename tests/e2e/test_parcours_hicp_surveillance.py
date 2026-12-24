@@ -24,6 +24,8 @@ from asset_ia.product.pilot_preflight import preflight_public
 
 from tests.e2e.pilot_deposited_helpers import (
     PILOT_POST_E15_JOURNAL_LINES,
+    assert_review_packets_screen_alignment,
+    deposited_kc_six_validated,
     deposited_post_e15_gate_clear,
 )
 
@@ -73,6 +75,8 @@ def test_orchestrator_hicp_surveillance_matches_deposited_screen_digests(deposit
     assert len(packets) == len(SCREEN_DIGESTS)
     if post_e15:
         assert preflight_public(deposited_corpus)["screen_digests_aligned"] is True
+        if deposited_kc_six_validated(deposited_corpus):
+            assert_review_packets_screen_alignment(packets)
     else:
         assert all(row["aligned_with_screen"] for row in packets)
     validate("knowledge_snapshot.v1.json", payload["coverage"]["knowledge_snapshot"])

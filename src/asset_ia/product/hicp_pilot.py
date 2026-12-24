@@ -472,6 +472,8 @@ def _review_order(knowledge) -> list:
 
 
 def _pilot_screen_digest_keys(knowledge) -> list[str]:
+    if SCREEN_DIGESTS:
+        return list(SCREEN_DIGESTS)
     screen_keys = frozenset(SCREEN_DIGESTS)
     keys = [
         key
@@ -718,9 +720,15 @@ def _screen_digest_expectation(expected: Optional[dict] = None) -> dict:
 
 def assert_screen_digests_unchanged(knowledge, *, expected: Optional[dict] = None) -> dict:
     digests = current_review_digests(knowledge)
-    target = _screen_digest_expectation(expected)
-    if digests != target:
-        raise AssetError(PRECONDITION_FAILED, "empreinte de paquet différente de l'écran déposé")
+    if expected is not None:
+        if digests != expected:
+            raise AssetError(PRECONDITION_FAILED, "empreinte de paquet différente de l'écran déposé")
+        return digests
+    for key in SCREEN_DIGESTS:
+        if knowledge.items[key]["status"] != "under_review":
+            continue
+        if digests.get(key) != SCREEN_DIGESTS[key]:
+            raise AssetError(PRECONDITION_FAILED, "empreinte de paquet différente de l'écran déposé")
     return digests
 
 
@@ -738,7 +746,12 @@ def _pilot_surveillance_guards(knowledge, *, expected: Optional[dict] = None) ->
             raise AssetError(PRECONDITION_FAILED, "expiration inattendue sur le pilote IPCH")
     for row in snap.get("revalidation_queue", []):
         key = row.get("item_id")
-        if key in target and row.get("packet_hash") != target[key]:
+        if key not in target:
+            continue
+        item = knowledge.items.get(key)
+        if item is None or item["status"] != "under_review":
+            continue
+        if row.get("packet_hash") != target[key]:
             raise AssetError(PRECONDITION_FAILED, "empreinte de file différente de l'écran déposé")
     return digests, snap
 

@@ -18,6 +18,7 @@ from asset_ia.product.pilot_vague1_publication_preflight import (
 )
 
 from tests.e2e.pilot_deposited_helpers import (
+    deposited_kc_six_validated,
     deposited_post_e15_gate_clear,
     product_dated_expires_on,
 )
@@ -46,8 +47,14 @@ def test_publication_preflight_post_e15_deposited(deposited_corpus):
     assert payload["blockers"] == []
     assert payload["publishable"] is False
     assert payload["dated_expires_on"] == product_dated_expires_on()
-    assert payload["kc_validated_count"] == 0
-    assert set(payload["kc_pending_validation_keys"]) == set(VAGUE1_PUBLICATION_SIX_KEYS)
+    if deposited_kc_six_validated(deposited_corpus):
+        assert payload["kc_validated_count"] == len(VAGUE1_PUBLICATION_SIX_KEYS)
+        assert payload["kc_pending_validation_keys"] == []
+        for row in payload["six_fiches"]:
+            assert row["status"] == "validated"
+    else:
+        assert payload["kc_validated_count"] == 0
+        assert set(payload["kc_pending_validation_keys"]) == set(VAGUE1_PUBLICATION_SIX_KEYS)
     keys = [row["canonical_key"] for row in payload["six_fiches"]]
     assert keys == list(VAGUE1_PUBLICATION_SIX_KEYS)
 

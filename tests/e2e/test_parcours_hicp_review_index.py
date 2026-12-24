@@ -19,7 +19,11 @@ from asset_ia.product.hicp_pilot import (
     pilot_governance,
 )
 
-from tests.e2e.pilot_deposited_helpers import deposited_post_e15_gate_clear
+from tests.e2e.pilot_deposited_helpers import (
+    assert_review_packets_screen_alignment,
+    deposited_kc_six_validated,
+    deposited_post_e15_gate_clear,
+)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -57,6 +61,7 @@ def test_pilot_review_index_cli_matches_rebuild(deposited_corpus):
     assert cli["publishable"] == status["publishable"]
     assert cli["dated_blocked"] == status["blocked"]
     post_e15 = deposited_post_e15_gate_clear(deposited_corpus)
+    kc_done = deposited_kc_six_validated(deposited_corpus)
     assert len(cli["in_review"]) == (0 if post_e15 else PILOT_DEPOSITED_IN_REVIEW_COUNT)
     assert len(cli["review_packets"]) == len(SCREEN_DIGESTS)
     if not post_e15:
@@ -64,3 +69,5 @@ def test_pilot_review_index_cli_matches_rebuild(deposited_corpus):
         for key, expected in SCREEN_DIGESTS.items():
             row = next(r for r in cli["review_packets"] if r["canonical_key"] == key)
             assert row["screen_digest"] == expected
+    elif kc_done:
+        assert_review_packets_screen_alignment(cli["review_packets"])
