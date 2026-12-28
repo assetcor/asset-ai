@@ -10,16 +10,20 @@ bash scripts/pilot_ipch_readonly_suite.sh
 
 Affiche : parcours datée, phase E-15, gate technique, `dashboard_attention`.
 
-## Option A — jusqu’au cycle **19/01/2027** (~2 min, hebdo suffit)
+## Option A — jusqu’au cycle **19/01/2027** (automatisé)
 
-KC **6/6** validées ; **`publishable` false** inchangé. Pas d’append journal ni levée publication.
+KC **6/6** validées ; **`publishable` false** inchangé. Point d’entrée unique :
 
 ```bash
-python3 scripts/pilot_vague1_dated_expiry_hint.py
-bash scripts/pilot_prochaines_actions.sh   # lien doc priorités
+bash scripts/pilot_option_a_surveillance.sh --quick    # quotidien (~1 min)
+bash scripts/pilot_option_a_surveillance.sh --weekly  # hebdo (~6 min, défaut)
+bash scripts/pilot_option_a_surveillance.sh --full    # avant merge (~10 min)
+bash scripts/pilot_option_a_surveillance.sh --install-cron   # lignes crontab suggérées
 ```
 
-Alerte datée : sévérité **alert** / **past_due** sur le hint (≤ 3 j UTC avant échéance).
+Code sortie **1** si `severity` datée **alert** / **past_due** / **missing** ou blockers preflight. **Cron** (exemple) : `pilot_option_a_surveillance.sh --install-cron`.
+
+Alternative **Cursor Automation** (agents planifiés) : même commande `--weekly` avec `ASSET_IA_CORPUS_ROOT` et `PYTHONPATH=src` sur ce dépôt — log vers `~/Library/Logs/pilot-option-a-weekly.log`.
 
 ## Hebdomadaire / avant merge
 

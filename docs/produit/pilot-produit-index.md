@@ -12,6 +12,7 @@ Lecture opérateur : `scripts/README.md`, index CLI `pilot-e15-cli-index.md`.
 | `pilot_ipch_readonly_suite.sh` | E-15 smoke + vague 1 dashboard |
 | `pilot_operator_dashboard.py` | JSON `dashboard_attention`, `review_queue_head` |
 | `pilot_prochaines_actions.sh` | Dashboard + lien doc priorités |
+| `pilot_option_a_surveillance.sh` | Option A : surveillance `--quick` / `--weekly` / `--full` |
 
 ## Vague 1 / KC-06
 

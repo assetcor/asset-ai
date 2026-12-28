@@ -13,6 +13,7 @@
 | `pilot_operator_dashboard.py` | oui | E-15 + vague 1 + `dashboard_attention` (`pilot_operator_dashboard.v1.json`) |
 | `pilot_operator_dashboard.sh` | oui | Résumé stderr du dashboard |
 | `pilot_prochaines_actions.sh` | oui | Dashboard stderr + chemin `pilot-prochaines-actions-humaines.md` |
+| `pilot_option_a_surveillance.sh` | oui | Option A : `--quick` / `--weekly` / `--full` ; `--install-cron` |
 | `pilot_status_json.sh` | oui | Même JSON que `pilot_operator_dashboard.py` (stdout seul) |
 | `pilot_ipch_readonly_suite.sh` | oui | E-15 smoke + `pilot_vague1_readonly_suite` |
 | `pilot_vague1_sd_decision_worksheet_template.py` | oui | Modèle JSON décision ADR-0024 + état SD courant |
