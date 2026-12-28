@@ -35,13 +35,37 @@ if [[ -z "${ASSET_IA_CORPUS_ROOT:-}" ]]; then
 fi
 
 if [[ "${MODE}" == "install-cron" ]]; then
+  CORPUS="${ASSET_IA_CORPUS_ROOT:-~/Documents/asset-ia-corpus}"
+  HOME_DIR="${HOME}"
   cat <<EOF
-# Pilote IPCH option A — exemples (adapter chemins) :
-# Quotidien 08:00 hint seul :
-# 0 8 * * * cd ${ROOT} && export PYTHONPATH=src ASSET_IA_CORPUS_ROOT=~/Documents/asset-ia-corpus && bash scripts/pilot_option_a_surveillance.sh --quick >> ~/Library/Logs/pilot-option-a-quick.log 2>&1
-# Hebdo lundi 09:00 :
-# 0 9 * * 1 cd ${ROOT} && export PYTHONPATH=src ASSET_IA_CORPUS_ROOT=~/Documents/asset-ia-corpus && bash scripts/pilot_option_a_surveillance.sh --weekly >> ~/Library/Logs/pilot-option-a-weekly.log 2>&1
-# Avant merge (manuel ou CI local) :
+# Pilote IPCH option A — planification locale (macOS recommandé : launchd)
+
+## launchd (copier, remplacer REPO_ROOT / CORPUS_ROOT / HOME dans les plist exemples)
+
+  sed -e 's|REPO_ROOT|${ROOT}|g' \\
+      -e 's|CORPUS_ROOT|${CORPUS}|g' \\
+      -e 's|HOME|${HOME_DIR}|g' \\
+    scripts/com.asset-ia.pilot-option-a-quick.plist.example \\
+    > ~/Library/LaunchAgents/com.asset-ia.pilot-option-a-quick.plist
+
+  sed -e 's|REPO_ROOT|${ROOT}|g' \\
+      -e 's|CORPUS_ROOT|${CORPUS}|g' \\
+      -e 's|HOME|${HOME_DIR}|g' \\
+    scripts/com.asset-ia.pilot-option-a-weekly.plist.example \\
+    > ~/Library/LaunchAgents/com.asset-ia.pilot-option-a-weekly.plist
+
+  launchctl bootstrap "gui/\$(id -u)" ~/Library/LaunchAgents/com.asset-ia.pilot-option-a-quick.plist
+  launchctl bootstrap "gui/\$(id -u)" ~/Library/LaunchAgents/com.asset-ia.pilot-option-a-weekly.plist
+
+Logs : ~/Library/Logs/pilot-option-a-quick.log , pilot-option-a-weekly.log
+
+## crontab (alternative)
+
+# 0 8 * * * cd ${ROOT} && export PYTHONPATH=src ASSET_IA_CORPUS_ROOT=${CORPUS} && bash scripts/pilot_option_a_surveillance.sh --quick >> ~/Library/Logs/pilot-option-a-quick.log 2>&1
+# 0 9 * * 1 cd ${ROOT} && export PYTHONPATH=src ASSET_IA_CORPUS_ROOT=${CORPUS} && bash scripts/pilot_option_a_surveillance.sh --weekly >> ~/Library/Logs/pilot-option-a-weekly.log 2>&1
+
+## manuel avant merge
+
 # bash scripts/pilot_option_a_surveillance.sh --full
 EOF
   exit 0

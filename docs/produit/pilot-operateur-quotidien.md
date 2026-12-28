@@ -21,7 +21,9 @@ bash scripts/pilot_option_a_surveillance.sh --full    # avant merge (~10 min)
 bash scripts/pilot_option_a_surveillance.sh --install-cron   # lignes crontab suggérées
 ```
 
-Code sortie **1** si `severity` datée **alert** / **past_due** / **missing** ou blockers preflight. **Cron** (exemple) : `pilot_option_a_surveillance.sh --install-cron`.
+Code sortie **1** si `severity` datée **alert** / **past_due** / **missing** ou blockers preflight.
+
+**Planifier (macOS)** : `bash scripts/pilot_option_a_surveillance.sh --install-cron` — instructions **launchd** + crontab ; plist exemples sous `scripts/com.asset-ia.pilot-option-a-*.plist.example`.
 
 Alternative **Cursor Automation** (agents planifiés) : même commande `--weekly` avec `ASSET_IA_CORPUS_ROOT` et `PYTHONPATH=src` sur ce dépôt — log vers `~/Library/Logs/pilot-option-a-weekly.log`.
 
