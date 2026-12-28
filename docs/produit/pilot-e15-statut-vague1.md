@@ -17,7 +17,7 @@ Lecture seule ; aucune date ni décision inventée par l’agent.
 | `expires_on` fiche datée | **2027-01-19** (`dated_parametre_ipch.json`) |
 | Phase playbook | **`clear`** |
 | Journal revue E-15 | **6/6** (`complements`) |
-| `publishable` pilote | **false** (aucune fiche `validated` KC) |
+| `publishable` pilote | **false** (option A : brouillon interne jusqu’au **19/01/2027** ; KC six fiches **`validated`**) |
 | `human_blockers_remaining` | **false** |
 | File `under_review` | **vide** |
 
@@ -27,9 +27,9 @@ Les dry-runs `pilot_vague1_six_dry_run.sh` / `review_step` avec `under_review` *
 
 ## Suite opérateur
 
-1. **Publication KC** : selon specs (relecteur humain → `validated` si assumé).
-2. **Surveillance datée** : `pilot_vague1_dated_expiry_hint.py` jusqu’à **2027-01-19**.
-3. **ADR-0024** : option A documentée ; SD worksheet signée si relecture contribution.
+1. **Publication KC (six fiches)** : **terminée** (23/12/2026, journal `notes/pilot_kc_validation_journal.jsonl`).
+2. **Option A** : pas de levée `publishable` avant cycle **19/01/2027** ; routine `pilot_ipch_readonly_suite.sh` + hint datée.
+3. **ADR-0024** : option A ; 2 `transcription_gaps` stables — rien sauf ordre B.
 
 ```bash
 export PYTHONPATH=src ASSET_IA_CORPUS_ROOT=~/Documents/asset-ia-corpus

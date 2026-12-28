@@ -10,17 +10,17 @@ Lecture seule côté agent : **seul un relecteur humain** pose le statut **`vali
 | Paramètre daté | `expires_on` **2027-01-19**, source 17/12 | `dated_parametre_ipch.json`, `pilot_vague1_dated_expiry_hint.py` |
 | Gate E-15 | Journal **6/6**, `review_queue_remaining: 0` | `pilot_e15_post_dated_verify.sh` → phase **clear** |
 | File revue | Vide (replay journal) | `pilot_vague1_priorities.py` |
-| Statut rebuild | Six fiches **`candidate`** (journal `complements` rejoué) ; **≠** `validated` KC | `pilot_vague1_publication_preflight.py` → `six_fiches[].status` ; `kc_validated_count` reste **0** (ADR-0022) |
-| Outillage / tests | `ecarts.json` E-15 **1049/16** quick (21/12) | `pilot_release_check.sh`, `pilot_ecarts_e15_check.sh` |
+| Statut rebuild KC | Six fiches **`validated`** (journal KC **6/6**, ADR-0025) ; empreintes figées = écran 17/12 | `pilot_vague1_publication_preflight.py` → `kc_validated_count: 6`, `kc_pending_validation_keys: []` |
+| Outillage / tests | `ecarts.json` E-15 **1051/18** quick (24/12) | `pilot_release_check.sh`, `pilot_ecarts_e15_check.sh` |
 | Worksheets S5.2 | **6/6** présentes ; **7/7 true** ≠ `validated` KC | `pilot_vague1_corpus_checklists_status.sh` ; détail `vague1-revue-checklists-corpus-etat.md` |
 
 ```bash
 export PYTHONPATH=src ASSET_IA_CORPUS_ROOT=~/Documents/asset-ia-corpus
 bash scripts/pilot_vague1_publication_preflight.sh --with-readonly
 # JSON seul :
-python3 scripts/pilot_vague1_publication_preflight.py | jq '.ready_for_kc_publication_review, .kc_pending_validation_keys'
+python3 scripts/pilot_vague1_publication_preflight.py | jq '.ready_for_kc_publication_review, .kc_validated_count, .publishable'
 python3 scripts/pilot_operator_dashboard.py | python3 -c "import json,sys; print(json.load(sys.stdin)['dashboard_attention'])"
-# attendu post-E-15 : … kc_publication:worksheets_s52_complete (recouper écran avant validated KC)
+# attendu (déc. 2026, option A) : kc_validated_count 6, publishable false, surveillance jusqu'au cycle 19/01/2027
 ```
 
 ## Ordre suggéré (six fiches)
