@@ -2,7 +2,7 @@
 
 L’outillage **lecture seule** et les garde-fous (**verify**, **ecarts**, dry-run, docs) sont livrés.  
 **17/12/2026** : gate E-15 **levée** (journal 6/6, cycle daté + écran `2026-12-17` en place).  
-Outillage pilote + **commit initial `f979caa`** livrés. **21/12/2026** : worksheets S5.2 corpus (`pilot_vague1_corpus_checklists_status`), tags dashboard KC, ecarts **1049/16** quick — commits **`02d15ca`**, **`a7f74b9`**. Suite humaine : **`pilot-handoff-publication-kc.md`** (`validated` KC) ; push remote sur demande ; surveillance `expires_on` **2027-01-19**.
+Outillage pilote + **commit initial `f979caa`** livrés. **21–24/12/2026** : worksheets S5.2, campagne **`validated` KC 6/6** (journal corpus ADR-0025), ecarts quick **1051/18**, e2e post-KC alignés. **28/12/2026** : **option A** — brouillon interne jusqu’au cycle **2027-01-19** ; agent hors levée `publishable`. Handoff : **`pilot-handoff-publication-kc.md`**.
 
 ## Vérifier l’état (2–3 min)
 

@@ -12,7 +12,7 @@
 
 Suite complète : `bash scripts/pilot_pytest_full.sh` (~**25–40 min**, **1041/16**) — écrit `.pytest-full-last.log` et `EXIT:…`. Long blocage possible ~6 % (1er e2e lourd).
 
-**Quick officiel** : `bash scripts/pilot_pytest_quick.sh` (~**1049/16**, mesure 21/12/2026) — `.pytest-quick-last.log`. Écart **E-15** documente le dernier quick ; re-mesure **full** avant tag si souhaité.
+**Quick officiel** : `bash scripts/pilot_pytest_quick.sh` (~**1051/18**, mesure 24/12/2026) — `.pytest-quick-last.log`. Écart **E-15** documente le dernier quick ; re-mesure **full** avant tag si souhaité.
 
 `--no-log` : sortie directe (CI) ; sinon le script **propage le code retour** pytest (contrairement à `pytest | tee | tail`).
 

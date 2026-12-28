@@ -64,7 +64,7 @@ Index des six revues : `vague1-revue-index.md`. Détail **méthode contributions
 1. Lire couverture KC-06 (`pilot_kc06_coverage.py`) et l’écran déposé.
 2. Trancher les écarts SD signalés par `pilot_hicp_reverify_deposited_sd.py` (arrondi vs erreur).
 3. Pour chaque fiche en revue : checklist S5.2 (`pilot-checklist-s52-fr.md`) + décision **hors** CLI `valider` (workflow `pilot-revue-workflow.md`).
-4. Quand E-15 sera levé : journal pilote aligné ; `publishable` pilote peut rester **false** tant qu’aucune fiche n’est validée au sens KC.
+4. **Déc. 2026** : E-15 **levé** ; KC six fiches **`validated`** (journal corpus ADR-0025) ; **option A** : `publishable` pilote reste **false** jusqu’au cycle **19/01/2027**.
 
 ## Références
 
