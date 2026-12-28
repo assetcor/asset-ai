@@ -8,7 +8,7 @@
 	<array>
 		<string>/bin/bash</string>
 		<string>-lc</string>
-		<string>cd REPO_ROOT &amp;&amp; export PYTHONPATH=src ASSET_IA_CORPUS_ROOT=CORPUS_ROOT &amp;&amp; bash scripts/pilot_option_a_surveillance.sh --quick</string>
+		<string>cd @REPO_ROOT@ &amp;&amp; export PYTHONPATH=src ASSET_IA_CORPUS_ROOT=@CORPUS@ &amp;&amp; bash scripts/pilot_option_a_surveillance.sh --quick</string>
 	</array>
 	<key>StartCalendarInterval</key>
 	<dict>
@@ -18,8 +18,8 @@
 		<integer>0</integer>
 	</dict>
 	<key>StandardOutPath</key>
-	<string>HOME/Library/Logs/pilot-option-a-quick.log</string>
+	<string>@LOGHOME@/Library/Logs/pilot-option-a-quick.log</string>
 	<key>StandardErrorPath</key>
-	<string>HOME/Library/Logs/pilot-option-a-quick.log</string>
+	<string>@LOGHOME@/Library/Logs/pilot-option-a-quick.log</string>
 </dict>
 </plist>

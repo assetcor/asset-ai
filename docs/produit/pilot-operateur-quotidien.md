@@ -23,7 +23,14 @@ bash scripts/pilot_option_a_surveillance.sh --install-cron   # lignes crontab su
 
 Code sortie **1** si `severity` datée **alert** / **past_due** / **missing** ou blockers preflight.
 
-**Planifier (macOS)** : `bash scripts/pilot_option_a_surveillance.sh --install-cron` — instructions **launchd** + crontab ; plist exemples sous `scripts/com.asset-ia.pilot-option-a-*.plist.example`.
+**Planifier (macOS)** :
+
+```bash
+export ASSET_IA_CORPUS_ROOT=~/Documents/asset-ia-corpus
+bash scripts/pilot_option_a_install_launchd.sh
+```
+
+Agents `com.asset-ia.pilot-option-a-quick` (08:00) et `-weekly` (lundi 09:00). Si le log affiche **Operation not permitted** : macOS bloque l’accès **Bureau** / **Documents** pour `launchd` — accorder **Accès complet au disque** à **Terminal** (ou exécuter la même commande via **cron** en session ouverte, ou **Cursor Automation** hebdo).
 
 Alternative **Cursor Automation** (agents planifiés) : même commande `--weekly` avec `ASSET_IA_CORPUS_ROOT` et `PYTHONPATH=src` sur ce dépôt — log vers `~/Library/Logs/pilot-option-a-weekly.log`.
 

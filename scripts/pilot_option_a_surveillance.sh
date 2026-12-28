@@ -36,26 +36,11 @@ fi
 
 if [[ "${MODE}" == "install-cron" ]]; then
   CORPUS="${ASSET_IA_CORPUS_ROOT:-~/Documents/asset-ia-corpus}"
-  HOME_DIR="${HOME}"
   cat <<EOF
-# Pilote IPCH option A — planification locale (macOS recommandé : launchd)
+# Pilote IPCH option A — planification macOS (recommandé)
 
-## launchd (copier, remplacer REPO_ROOT / CORPUS_ROOT / HOME dans les plist exemples)
-
-  sed -e 's|REPO_ROOT|${ROOT}|g' \\
-      -e 's|CORPUS_ROOT|${CORPUS}|g' \\
-      -e 's|HOME|${HOME_DIR}|g' \\
-    scripts/com.asset-ia.pilot-option-a-quick.plist.example \\
-    > ~/Library/LaunchAgents/com.asset-ia.pilot-option-a-quick.plist
-
-  sed -e 's|REPO_ROOT|${ROOT}|g' \\
-      -e 's|CORPUS_ROOT|${CORPUS}|g' \\
-      -e 's|HOME|${HOME_DIR}|g' \\
-    scripts/com.asset-ia.pilot-option-a-weekly.plist.example \\
-    > ~/Library/LaunchAgents/com.asset-ia.pilot-option-a-weekly.plist
-
-  launchctl bootstrap "gui/\$(id -u)" ~/Library/LaunchAgents/com.asset-ia.pilot-option-a-quick.plist
-  launchctl bootstrap "gui/\$(id -u)" ~/Library/LaunchAgents/com.asset-ia.pilot-option-a-weekly.plist
+  export ASSET_IA_CORPUS_ROOT=${CORPUS}
+  bash scripts/pilot_option_a_install_launchd.sh
 
 Logs : ~/Library/Logs/pilot-option-a-quick.log , pilot-option-a-weekly.log
 
