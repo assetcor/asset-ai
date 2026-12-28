@@ -1,6 +1,6 @@
 # Vague 1 — publication KC (après cycle 17/12)
 
-Lecture seule côté agent : **seul un relecteur humain** pose le statut **`validated`** au sens base de connaissances. Le journal pilote E-15 (`complements` ×6) **ne suffit pas** : `publishable` pilote reste **false** tant qu’aucune fiche n’est validée KC.
+Lecture seule côté agent : **seul un relecteur humain** pose le statut **`validated`** au sens base de connaissances (journal KC **ADR-0025**, pas le journal E-15 `complements` seul). Même avec **six** fiches `validated` KC, le flag **`publishable` pilote** peut rester **false** : brouillon interne / chaîne publication distincte (voir handoff **`pilot-handoff-publication-kc.md`** post 6/6).
 
 ## Prérequis (état déc. 2026)
 

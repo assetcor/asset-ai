@@ -1,6 +1,6 @@
 # Handoff agent → relecteur KC (vague 1, déc. 2026)
 
-Chaîne **outillage** close côté agent. Prochaine étape **métier humaine** uniquement.
+Chaîne **outillage** close côté agent. Campagne **`validated` KC × six** **clôturée** (23/12/2026, journal `notes/pilot_kc_validation_journal.jsonl`). Prochaine étape **métier humaine** : publication pilote / `publishable`, hors agent sauf ordre.
 
 ## Vert technique (re-vérif ~5 min)
 
@@ -8,18 +8,25 @@ Chaîne **outillage** close côté agent. Prochaine étape **métier humaine** u
 export PYTHONPATH=src ASSET_IA_CORPUS_ROOT=~/Documents/asset-ia-corpus
 bash scripts/pilot_release_check.sh
 # optionnel ~5 min : bash scripts/pilot_release_check.sh --with-e2e-key
+python3 scripts/pilot_vague1_publication_preflight.py | jq '.kc_validated_count, .publishable, .blockers'
 ```
 
-Attendu : `ready_for_kc_publication_review: true`, empreintes ×6 **complete**, ecarts **1049/16** (quick, 21/12), `publishable` false.
+Attendu : `ready_for_kc_publication_review: true`, `kc_validated_count: 6`, `kc_pending_validation_keys: []`, ecarts **1051/18** quick (24/12), **`publishable` false** (note / brouillon pilote — pas levé par le journal KC seul).
 
-## Campagne relecture
+## Après campagne KC 6/6 — check-list opérateur
 
-1. Parcours imprimable : **`vague1-publication-relector-parcours.md`** ; table vivante : **`vague1-publication-operateur.md`**.
-2. Worksheets S5.2 seules (rapide) : `python3 scripts/pilot_vague1_corpus_checklists_status.py`. Table complète (~1 min) : `pilot_vague1_publication_relector_brief.py` ; JSON empreintes : `pilot_vague1_publication_packet_index.py`.
-3. Fiche datée `ck.inflation.ea_energy_aat_neig_services_2025_2026` : règle **`vague1-revue-dated.md`** (hors journal E-15).
-4. SD ADR-0024 : option A documentée ; 2 `transcription_gaps` stables sur **contribution** — décision avant ou pendant revue.
-5. Après chaque `validated` KC : `bash scripts/pilot_ipch_readonly_suite.sh`.
-6. **Validation KC** : **ADR-0025 option A** — `pilot_kc_validation_decision.py` puis `pilot_kc_validation_journal_append.py` (dry-run d’abord) ; fichier corpus `notes/pilot_kc_validation_journal.jsonl`.
+1. Sauvegarde corpus : `notes/backups/2026-12-24-kc-validation-closure/` (zip + `MANIFEST.json`).
+2. Brief à jour : `python3 scripts/pilot_vague1_publication_relector_brief.py` ; empreintes E-15 : `pilot_vague1_publication_packet_index.py`.
+3. **Ne pas** append journal KC sauf nouvelle version de paquet (empreinte ≠ écran 17/12).
+4. Fiche datée `ck.inflation.ea_energy_aat_neig_services_2025_2026` : **`vague1-revue-dated.md`** (hors lot six).
+5. SD ADR-0024 : option **A** ; 2 `transcription_gaps` stables — rien sauf ordre **B**.
+6. **Option A retenue (déc. 2026)** : la note reste **brouillon interne** jusqu’au cycle Eurostat **19/01/2027** ; **ne pas** lever `publishable` ni modifier le pilote déposé d’ici là (surveillance `expires_on` + routine readonly seulement).
+7. Décision **`publishable` / dépôt externe** (après janv. 2027 si ordonné) : specs module 3 + produit ; le rebuild pilote force encore `publishable: false` et `PUBLICATION = interne_brouillon` dans la note IPCH tant qu’aucune procédure publication n’est ordonnée.
+
+## Campagne relecture (archive — terminée)
+
+1. Parcours : **`vague1-publication-relector-parcours.md`** ; **`vague1-publication-operateur.md`**.
+2. Validation KC : **ADR-0025** — `pilot_kc_validation_step.sh` (6 lignes `valider` sur corpus déposé).
 
 ## Hors scope agent (sauf ordre explicite)
 

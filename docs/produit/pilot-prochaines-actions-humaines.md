@@ -15,7 +15,7 @@ Vérification : `bash scripts/pilot_prochaines_actions.sh` (dashboard + lien doc
 | 6 | **Gate E-15 outillage** | Phase **clear**, post-datée OK | **Terminé** (`ecarts.json` E-15 `code_aligne`) | `pilot-e15-apres-saisie-datee.md` |
 | 7 | **Publication KC (six fiches)** | Journal KC **6/6** (`notes/pilot_kc_validation_journal.jsonl`) ; rebuild **6× `validated`** ; `kc_validated_count` **6** ; `publishable` pilote **false** | **Terminé** (23/12/2026) ; pas de nouvel append KC sauf nouvelle version paquet ; suite = décision **publication externe** / `publishable` (humain, hors agent) | **`vague1-publication-operateur.md`**, sauvegarde corpus `notes/backups/2026-12-24-kc-validation-closure/` |
 | 8 | **Dépôt git `asset-ai`** | **`main`** sur GitHub (fix rejeu KC **24/12**) | Pousser après commits locaux post-KC / pytest | remote `origin` → `assetcor/asset-ai` |
-| 9 | **Publication pilote (`publishable`)** | Six fiches KC validées ; note / chaîne publication inchangée | Trancher procédure produit (spec module 3) avant tout dépôt externe ; `pilot_release_check.sh` reste OK | `vague1-publication-operateur.md`, `pilot-handoff-publication-kc.md` |
+| 9 | **Publication pilote (`publishable`)** | **Option A** : brouillon interne jusqu’au cycle **19/01/2027** ; KC 6/6 validées ; `publishable` **false** inchangé | **Rien** sur `publishable` / corpus avant janv. ; surveillance `pilot_vague1_dated_expiry_hint.py` + `pilot_ipch_readonly_suite.sh` | `pilot-handoff-publication-kc.md`, `vague1-dated-expiry-operateur.md` |
 
 ## Ordre recommandé (cycle daté 17/12 — fait)
 
